@@ -6,6 +6,7 @@
 - [results](results.md): measured numbers only, linked to run notes and labeled pilot/final and ID/pseudo-OOD/OOD. Never copy illustrative charts. No OOD results before protocol freeze.
 - [decisions](decisions.md): dated deviations, reasons, alternatives, decision maker. [data](data.md): generator versions, table hashes, and audit outcomes.
 - [artifacts](artifacts.md): recommended shared-drive layout and actual upload status.
+- Implementation ledgers: [first milestone](milestone-plan.md), [bounded solver pilot](pilot-plan.md), [solver diagnostic](solver-diagnostic-plan.md).
 - End: rewrite status with verified state, problems, exact next steps per owner, open questions, and blockers.
 - Commit code, small metrics/summaries, and notes together. No merge without full CPU tests, notes, and Sohail's review. Never add tool/AI attribution to commit messages or PR descriptions.
 - Checkpoints and large traces are ignored. Copy to the agreed shared drive and record the actual location; until supplied, mark location pending. Never invent an upload or a commit SHA.

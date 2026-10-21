@@ -26,3 +26,8 @@
 - Accepted 2400/169344 attempts, acceptance 0.01417233560090703; rejections {'degree_completion_failed': 0, 'no_query_at_depth': 160087, 'wrong_partition': 6857}. Low acceptance is a performance limit to review before large datasets.
 - Limit: degree-constrained, insertion-order-dependent graph ensemble; no uniform-sampling claim, no proof of absence of leakage. OOD depths not generated.
 - Earlier v2 audit `20261020-225241-d7595b21` failed during generation at the 10,000-attempt limit; no classifier metrics exist. Failure retained, sampler replaced rather than raising limit.
+
+## Current-source audit repeat · 2026-10-21
+- [20261020-235958-61207493](runs/20261020-235958-61207493.md), started before midnight, completed after midnight: unchanged degree-matched-flow-v3, seed, tables, samples, thresholds and counts. Repeated because the original audit snapshot predates final smoke-resolution/device guard fixes; no new data version or tuning.
+- Gate passed (`screened`). Logistic accuracy 0.16583333333333333, bootstrap [0.1475,0.18916666666666668], permutation p=0.5; forest 0.1525, bootstrap [0.13164583333333332,0.17333333333333334], p=0.92; oracle 1.0. Same measured statistics as earlier; not independent replication.
+- Accepted 2400/169344 attempts, acceptance 0.01417233560090703. Source hash `709c2955017c3457e04ae16afadae1b6a3a9e84ae557919d565590bbd5fceda6`. Current solver/audit/data fingerprints now satisfy the pilot prerequisite. Restricted-ensemble and shallow-screening limits remain; OOD stays sealed.

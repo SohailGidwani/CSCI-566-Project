@@ -1,0 +1,5 @@
+config: configs/calibration_mps.yaml
+purpose: After 007 passes, measure 500 synchronized FP32 training steps at width 128, batch 32, cap 8 on MPS
+owner: Sohail Haresh Gidwani
+expected_wall_time: 5 minutes (provisional; MPS unmeasured)
+task: calibrate

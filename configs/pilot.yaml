@@ -42,7 +42,7 @@ model:
   recurrence_index_embedding: false
   dropout: 0.0
 training:
-  device: auto
+  device: mps
   dtype: float32
   batch_size: 32
   optimizer: adamw
@@ -50,9 +50,15 @@ training:
   weight_decay: 0.01
   gradient_clip_norm: 1.0
   max_steps: 8
-  steps: 0
+  steps: 2000
+  check_every: 250
   cpu_threads: 1
   calibration_steps: 500
+prerequisites:
+  audit: 20261020-235958-61207493
+  overfit: 20261020-230301-2940a518
+  mps_smoke: 20261020-234525-4cb9a268
+  calibration: 20261020-234554-3b19a205
 evaluation:
   caps:
   - 8

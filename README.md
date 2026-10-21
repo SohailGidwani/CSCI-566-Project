@@ -5,7 +5,7 @@ Midterm due **9 November 2026, 11:59 pm Pacific**.
 
 Read [notes/status.md](notes/status.md) and [notes/README.md](notes/README.md) first. The authoritative design is [the v3 HTML](csci566_adaptive_thinking_v3.html); its unmodified JSON is [configs/project_spec_v3.json](configs/project_spec_v3.json).
 
-This first milestone supplies paired graph data, independent symbolic checks, a shallow leakage audit, run infrastructure, and a tiny shared recurrent solver. Learned halting, confidence exits, warm-start training, publication figures, and broad pilot training remain explicit stubs for the next evidence gate. No mathematical loop lower bound or method novelty is claimed.
+This repository supplies paired graph data, independent symbolic checks, a shallow leakage audit, run infrastructure, a tiny shared recurrent solver and an evidence-gated non-halting pilot. Learned halting, confidence exits, warm-start training and publication figures remain explicit stubs for the next evidence gate. No mathematical loop lower bound or method novelty is claimed.
 
 ```sh
 python3 -m venv .venv
@@ -31,7 +31,9 @@ Data contract: 24 nodes, 32 directed edges, one unique query path, exactly 100 a
 
 Model signatures are frozen in [notes/milestone-plan.md](notes/milestone-plan.md). Each recurrence applies the same pre-norm Transformer layer with original input injection. Initial state is zero; token/position embedding is pointwise. No loop-index embedding or per-example depth budget exists. The smoke baseline samples one horizon uniformly from 1–8 per batch and uses final-step CE. The tiny memorization diagnostic uses a fixed four-loop horizon, separately in each core condition.
 
-Each `runs/<id>/` holds the resolved config, source/config hashes, environment, status and metrics. New runs also snapshot source files because Git is unavailable in the current sandbox. `notes/runs/<id>.md` copies metrics and records interpretation, wall time and process peak RSS. CPU RSS includes imports/earlier runs in that process; it is not an accelerator-memory measurement. Full forced traces execute every loop up to the cap. Expected halting compute is not implemented or reported as a saving.
+Each `runs/<id>/` holds the resolved config, source/config hashes, environment, status and metrics. New runs also snapshot source files, including uncommitted changes. `notes/runs/<id>.md` copies metrics and records interpretation, wall time and process peak RSS. CPU RSS includes imports/earlier runs in that process; it is not an accelerator-memory measurement. Full forced traces execute every loop up to the cap. Expected halting compute is not implemented or reported as a saving.
+
+The first real pilot uses configs/pilot.yaml and queue request 009. It trains on depths 1–4 and selects the checkpoint by cap-8 ID validation cross-entropy. Depths 5–6 are reported as pseudo-OOD after selection, separately from ID. See [pilot plan](notes/pilot-plan.md) for the measured budget rationale. A completed screening job does not establish convergence.
 
 Checkpoints, datasets, full traces, manifests, source snapshots and `drive-upload/` are ignored. The shared Drive location and upload verification are recorded in [notes/artifacts.md](notes/artifacts.md). Small metrics, summaries, and matching notes should be committed together when Git is available; commits and PRs must have no tool/AI attribution.
 

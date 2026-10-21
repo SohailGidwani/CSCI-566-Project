@@ -1,0 +1,5 @@
+config: configs/pilot.yaml
+purpose: First bounded depths-1–4 sampled-horizon solver screen, both paired core conditions; ID-only checkpoint selection
+owner: Sohail Haresh Gidwani
+expected_wall_time: 10–15 minutes estimated including generation and validation; measured fixed-cap training projection about 3.7 minutes total
+task: pilot

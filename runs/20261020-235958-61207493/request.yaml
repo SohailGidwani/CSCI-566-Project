@@ -1,0 +1,5 @@
+config: configs/audit.yaml
+purpose: Revalidate unchanged v3 leakage gate with current audit implementation before the source-gated solver pilot
+owner: Sohail Haresh Gidwani
+expected_wall_time: 6 minutes estimated from previous full CPU audit
+task: audit

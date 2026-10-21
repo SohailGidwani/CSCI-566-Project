@@ -1,0 +1,5 @@
+config: configs/smoke_mps.yaml
+purpose: Explicit MPS end-to-end smoke for both core conditions before accelerator calibration
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes (provisional; MPS unmeasured)
+task: smoke

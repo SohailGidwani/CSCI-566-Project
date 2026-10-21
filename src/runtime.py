@@ -6,6 +6,7 @@ import hashlib
 from functools import lru_cache
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import platform
 import random
@@ -142,7 +143,7 @@ class Run:
                            config_path=str(config_path) if config_path else None, seed=config.get('seed'),
                            ran_by=f'ran by Sohail for {owner}' if member == LEAD else f'ran by {member} for {owner}',
                            stage=config.get('stage'), device='not started', dtype=config.get('training', {}).get('dtype'),
-                           shared_drive_location='pending: team has not supplied a location',
+                           shared_drive_location='pending upload; see notes/artifacts.md for destination',
                            interpretation='See metrics and gate status; no scientific conclusion from smoke checks.',
                            follow_ups='Review gates before advancing; keep depths 7–12 sealed.')
 
@@ -165,6 +166,7 @@ class Run:
                 versions[pkg] = 'not installed'
         write_json(self.path/'environment.json', dict(python=sys.version, platform=platform.platform(),
                    hardware=hardware_info(), packages=versions, mps_available=torch.backends.mps.is_available(),
+                   mps_cpu_fallback_requested=os.environ.get('PYTORCH_ENABLE_MPS_FALLBACK', 'unset'),
                    cpu_threads=torch.get_num_threads(), deterministic_algorithms=torch.are_deterministic_algorithms_enabled()))
         self.save()
         return self

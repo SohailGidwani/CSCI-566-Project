@@ -1,0 +1,35 @@
+# Bounded non-halting pilot implementation plan
+
+**Goal:** Execute section 09's first depths-1–4 solver pilot after the measured MPS gates, without opening sealed depths or claiming convergence.
+**Spec:** csci566_adaptive_thinking_v3.html sections 08/09; configs/project_spec_v3.json. The user's supplied design and instruction to proceed through staged gates authorize this work.
+**Architecture:** Extend the existing training loop and queue task, retaining one shared block and per-batch sampled horizons. Select the best cap-8 checkpoint by depths-1–4 validation CE; report depths 5–6 separately after selection.
+**Stack:** Existing PyTorch, YAML/JSON, unittest; no dependencies or new training framework.
+
+## Global constraints and decisions
+- Width 128, 4 heads, FFN 512, FP32, batch 32, AdamW LR 0.0003; train horizons uniformly 1–8 independent of depth; final-step CE.
+- Separate models, paired inputs/seeds; metadata stays outside the model. Depths 7–12 remain sealed.
+- First screen: 2,000 optimizer steps per condition, validate every 250 steps, 1,200 train examples and 600 validation examples (balanced across depths 1–6). This is an agent-chosen bounded screening budget, not a convergence guarantee or final experiment budget.
+- Based on logged MPS calibration 0.056081330488203095 seconds/step, projected fixed-cap training for both conditions is about 224.33 seconds. Sampled horizons, generation, evaluation and checkpointing change actual wall time; record actual timing separately.
+- Real execution requires Sohail's verified M4 Pro plus successful audit, tiny overfit, MPS smoke and calibration records matching relevant source hashes. CPU-bounded smoke exercises the same pilot path without these heavy-run requirements.
+- Best checkpoint supports evaluation/warm-start; final checkpoint additionally stores optimizer/RNG state. No automatic halting training follows this screen.
+
+## Review focus
+- Pseudo-OOD examples must never select a solver checkpoint; test the saved selection split and sample counts.
+- Perfect training accuracy must not stop validation-monitored pilot training early; test all requested steps execute.
+- Failed/stale leakage evidence must reject before data generation; test gate and source mismatch.
+- Failed/killed jobs retain existing Run/queue provenance; retain existing regression tests.
+- CPU smoke stays bounded and OOD stays sealed; exercise a tiny real pilot integration and reject invalid pilot settings.
+
+## Tasks
+- [x] Reconcile MPS logs/config/source/checkpoint hashes and copy measured numbers into results; record pending uploads truthfully.
+- [x] Write failing tests for validation-monitored training, prerequisite rejection and a tiny CPU pilot with best/final checkpoints; implement the smallest extension in src/train.py and scripts/run_queue.py.
+- [x] Set configs/pilot.yaml to the bounded MPS screen; queue 009 with measured-budget rationale and document execution.
+- [x] Run the full CPU suite and a logged pilot smoke, inspect artifacts, review the complete change and update session notes/status. Do not launch real MPS training from Codex.
+
+Ruling: continue in the existing user-authorized workspace; Git metadata writes have been sandbox-restricted. Leave code/configs/notes together for Sohail's commit; do not invent a commit.
+
+Review ruling: require true 64-example overfit evidence and fingerprint solver/audit/calibrator implementations. The original audit's source predates smoke guard fixes; rerun unchanged full audit as 008c and use its ID. CPU full suite after fixes: 30 tests, 29 passed, 1 MPS skip (25.495 s). Logged CPU pilot-path smoke: 20261020-235545-5212507a, 39.483332625 s. Real solver pilot had not yet executed at that verification point.
+
+Fresh current-source audit 20261020-235958-61207493 passed in 320.874201125 CPU seconds; unchanged statistical values and thresholds, not independent replication. This cleared request 009 for Sohail's MPS Terminal.
+
+Subsequently Sohail executed 009 as 20261021-000948-0b8e5e48: both ID-selected checkpoints were step 250, ID cap-8 accuracies 0.1550000011920929 / 0.17000000178813934. The solver learning gate remains unmet. Selected/final checkpoint diagnostic 010 is pending; see notes/status.md and notes/solver-diagnostic-plan.md.

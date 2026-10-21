@@ -1,0 +1,5 @@
+config: configs/solver_diagnostic.yaml
+purpose: Diagnose failed solver learning by evaluating step-250 selected and step-2000 final checkpoints on identical training and ID examples; no training
+owner: Sohail Haresh Gidwani
+expected_wall_time: 3–5 minutes estimated including exact data regeneration
+task: diagnose_solver

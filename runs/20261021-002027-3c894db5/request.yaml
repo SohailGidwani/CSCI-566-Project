@@ -1,0 +1,5 @@
+config: configs/solver_diagnostic_smoke.yaml
+purpose: Bounded CPU smoke of selected/final checkpoint replay on the saved tiny source manifests; no training
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes (smoke bound)
+task: diagnose_solver

@@ -7,10 +7,13 @@
 - Limits: remote file bytes/checksums and external viewer/teammate access were not tested. No sharing or permission settings were changed. Sohail manages teammate invitations directly by email.
 
 ## Layout and provenance
-- Each run lives at `artifacts/<run_id>/`; all 9 local run records and run notes now point to the actual artifact parent URL.
+- Each uploaded run lives at `artifacts/<run_id>/`; the original 9 local run records and run notes point to the actual artifact parent URL.
 - Local `drive-upload/` is a frozen, git-ignored upload snapshot: 174 hash-verified files, 8 checkpoints, 7,421,379 bytes (7.08 MiB), plus checksum index/guide. It includes failed runs, run notes, configs, environment, metrics, existing traces/manifests/source snapshots. Early source snapshots are partial as documented.
 - Uploaded metadata reflects the snapshot taken before the link was recorded. Current location/verification updates are in local `runs/*/run.json` and `notes/runs/*.md`; no re-upload is required just to preserve the original snapshot.
 - Original files and the upload checksum index remain unchanged. Local copy verification does not constitute remote hash verification.
+- Five later runs remain local and await manual upload: `20261020-233110-9f76f3c6` (pre-push smoke), `20261020-234525-4cb9a268` (MPS smoke), `20261020-234554-3b19a205` (MPS calibration), `20261020-235545-5212507a` (CPU pilot-path smoke), `20261020-235958-61207493` (current-source audit repeat). Do not infer these are in the original frozen upload snapshot. Large artifacts remain git-ignored.
+- Two additional local runs also await upload: `20261021-000948-0b8e5e48` (MPS solver pilot) and `20261021-002027-3c894db5` (CPU checkpoint diagnostic smoke); seven later runs total. No new upload or remote checksum verification claimed.
+- Latest push-readiness smoke `20261021-011250-59631da4` is local too: eight later runs await upload. It ran in an isolated Git-eligible checkout; full run/note/source snapshot copied back with recorded provenance intact. The temporary checkout had no Git metadata, so its unavailable commit field is intentional.
 
 ## Connection history
 - The Google Drive plugin is disabled by the USC administrator; it remains unavailable. No Google Drive desktop mount was present.

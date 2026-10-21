@@ -10,4 +10,18 @@ expected_wall_time: 2 minutes
 task: smoke
 ```
 
-Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
+Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `pilot`, `diagnose_solver`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
+
+For requests 007/008, use Sohail's Mac Terminal with the Conda environment that reports MPS available:
+
+```sh
+python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani' --limit 1
+```
+
+Run once for 007 (MPS smoke). Only after `DONE 007-mps-smoke.yaml` and `{'done': 1, 'failed': 0}`, repeat the same command for 008 (500 measured calibration steps after 20 warm-up steps). Both configs explicitly require MPS. Do not run the whole queue together: the runner continues to later requests after a failure. If either fails, inspect its run note and fix the failure before proceeding; completed filenames cannot be reused.
+
+The logger saves device, package versions, config, source snapshot, metrics and a run note automatically. Calibration measures a repeated preloaded batch and synchronized training steps; it excludes data generation and does not measure validation accuracy or peak accelerator memory. Use its actual timing before choosing a solver training budget. Depths 7–12 remain sealed.
+
+Request 009 is the first solver pilot: 2,000 steps per core condition, train depths 1–4, validate every 250 steps, select by cap-8 depths-1–4 validation CE. Depths 5–6 are reported separately after selection. It requires the successful, source-matched evidence listed in configs/pilot.yaml. Best `<condition>.pt` checkpoints support evaluation/warm-start; `<condition>-last.pt` stores final model/optimizer/RNG state. Full selected-checkpoint validation logits and raw halting outputs through loop 16 go in ignored `traces/`. `execution_passed` means the job finished; convergence is not certified. For CPU integration, the same `pilot` task accepts bounded configs/smoke.yaml without real-run evidence.
+
+Request 010 evaluates the selected and final checkpoints from 009 on exactly regenerated training/ID examples. `diagnostic_source_run` names the source; model/data/seed/config and full replayed manifest must agree, and checkpoint hashes are checked. The inherited `training.steps` describes the source run; this task performs zero optimizer steps. No pseudo-OOD result selects the remedy. Bounded CPU source replay is exercised by 009b; real 010 requires Sohail's M4 Pro and MPS. Inspect its training-versus-ID gap before choosing any next training job or starting halting.

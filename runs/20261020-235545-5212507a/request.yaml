@@ -1,0 +1,5 @@
+config: configs/smoke.yaml
+purpose: CPU integration of validation-monitored pilot, best/final checkpoints and raw forced traces before MPS pilot request 009
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes (smoke bound)
+task: pilot

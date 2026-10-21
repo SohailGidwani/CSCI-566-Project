@@ -16,6 +16,9 @@ def execute_task(task, config, run, member):
     if task == 'calibrate':
         from scripts.calibrate import calibrate
         return calibrate(config, run, member)
+    if task == 'diagnose_solver':
+        from src.evaluate import diagnose_solver
+        return diagnose_solver(config, run, member)
     from src.train import run_training
     return run_training(config, run, member, task)
 
@@ -55,7 +58,7 @@ def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
                         raise ValueError('All request fields must be nonempty strings')
                     run.record.update(purpose=req['purpose'], owner=req['owner'],
                                       ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
-                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate']:
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'pilot', 'diagnose_solver']:
                         raise ValueError('Unknown task; arbitrary commands are forbidden')
                     path = (ROOT/req['config']).resolve()
                     if not path.is_relative_to(ROOT/'configs'):
