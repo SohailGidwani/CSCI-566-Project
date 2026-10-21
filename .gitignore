@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 .superpowers/
 /drive-upload/
+/drive-upload-next/
 build/
 dist/
 runs/**/checkpoints/

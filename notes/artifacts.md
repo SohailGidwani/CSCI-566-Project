@@ -15,6 +15,12 @@
 - Two additional local runs also await upload: `20261021-000948-0b8e5e48` (MPS solver pilot) and `20261021-002027-3c894db5` (CPU checkpoint diagnostic smoke); seven later runs total. No new upload or remote checksum verification claimed.
 - Latest push-readiness smoke `20261021-011250-59631da4` is local too: eight later runs await upload. It ran in an isolated Git-eligible checkout; full run/note/source snapshot copied back with recorded provenance intact. The temporary checkout had no Git metadata, so its unavailable commit field is intentional.
 
+## Prepared next upload · 2026-10-21
+- Local `drive-upload-next/` contains exactly the eight newer run folders listed above plus `SHA256SUMS-20261021.txt` and `UPLOAD-20261021.md`: ten top-level items. Drag those contents into the existing Drive `artifacts` folder so run IDs sit directly under it.
+- Payload: 353 files, 14 checkpoint files, 21,758,796 bytes (20.750804901123047 MiB); guide and checksum index are additional support files. Complete run folders include raw traces/manifests/source snapshots when present, configs, environment, metrics, provenance and a copied run note.
+- Every payload copy matches its original SHA256; checksum index reverified. Original `drive-upload/` snapshot remains byte-identical. `.gitignore` excludes both upload bundles; metrics bytes unchanged when updating pending-location metadata.
+- This is local preparation only. No new cloud upload or remote hash verification has happened. Confirm upload completion before marking the eight runs uploaded. Working code/configs/tests and small metrics/notes belong in GitHub.
+
 ## Connection history
 - The Google Drive plugin is disabled by the USC administrator; it remains unavailable. No Google Drive desktop mount was present.
 - Sohail uploaded by drag and drop. The browser-native read-only check confirms the folder listing and completion notification; no connector is required for that check.

@@ -15,7 +15,7 @@
   "ran_by": "ran by Sohail for Sohail Haresh Gidwani",
   "run_id": "20261021-011250-59631da4",
   "seed": 566,
-  "shared_drive_location": "pending upload; see notes/artifacts.md for destination",
+  "shared_drive_location": "pending upload to https://drive.google.com/drive/folders/1ES3p3Sx-CvDdcBCc24AHiSsv47A4x7n2; prepared locally in drive-upload-next/20261021-011250-59631da4; no remote copy verified",
   "source_files": {
     "configs/audit.yaml": "6c8d93fe74490c3c5975cd9aecb601d7915963a3c557f79367a19d219d53f851",
     "configs/calibration.yaml": "652d01e4ada4d544b11ba12feb217bffd655ac00724fb2d1336b4d2eeeca9d4f",
