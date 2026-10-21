@@ -1,0 +1,5 @@
+config: configs/overfit.yaml
+purpose: Tiny fixed-recurrence 64-example memorization checks for both core conditions; leakage gate still blocks serious training
+owner: Sohail Haresh Gidwani
+expected_wall_time: 5 minutes on CPU fallback
+task: overfit

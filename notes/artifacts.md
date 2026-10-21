@@ -1,0 +1,17 @@
+# Shared artifacts
+
+- Project folder (viewer link supplied by Sohail): https://drive.google.com/drive/folders/1M6J7Fy9HRAJQqug43n-GdUzVrUYatHBo
+- Actual `artifacts` folder, opened in Chrome: https://drive.google.com/drive/folders/1ES3p3Sx-CvDdcBCc24AHiSsv47A4x7n2
+- Status: **browser-confirmed upload completion**. Drive showed “11 uploads complete”; all 9 expected run folders, `SHA256SUMS.txt`, and `UPLOAD.md` were visible.
+- Verification used Chrome’s native app interface in the existing signed-in USC owner session. Browser-tab automation and the web fetch had failed earlier; native Chrome works.
+- Limits: remote file bytes/checksums and external viewer/teammate access were not tested. No sharing or permission settings were changed. Sohail manages teammate invitations directly by email.
+
+## Layout and provenance
+- Each run lives at `artifacts/<run_id>/`; all 9 local run records and run notes now point to the actual artifact parent URL.
+- Local `drive-upload/` is a frozen, git-ignored upload snapshot: 174 hash-verified files, 8 checkpoints, 7,421,379 bytes (7.08 MiB), plus checksum index/guide. It includes failed runs, run notes, configs, environment, metrics, existing traces/manifests/source snapshots. Early source snapshots are partial as documented.
+- Uploaded metadata reflects the snapshot taken before the link was recorded. Current location/verification updates are in local `runs/*/run.json` and `notes/runs/*.md`; no re-upload is required just to preserve the original snapshot.
+- Original files and the upload checksum index remain unchanged. Local copy verification does not constitute remote hash verification.
+
+## Connection history
+- The Google Drive plugin is disabled by the USC administrator; it remains unavailable. No Google Drive desktop mount was present.
+- Sohail uploaded by drag and drop. The browser-native read-only check confirms the folder listing and completion notification; no connector is required for that check.

@@ -1,0 +1,5 @@
+config: configs/overfit.yaml
+purpose: Tiny 64-example memorization checks on repaired degree-matched v3 data; not a generalization result
+owner: Sohail Haresh Gidwani
+expected_wall_time: 5 minutes on CPU fallback
+task: overfit

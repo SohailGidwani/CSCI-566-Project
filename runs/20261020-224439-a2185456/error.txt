@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/src/audit.py", line 152, in <module>
+    run_audit(cfg, run)
+  File "/Users/sohail/Documents/CSCI-566-Project/src/audit.py", line 140, in run_audit
+    raise RuntimeError(f'Leakage gate failed: {leaks}; see metrics.json')
+RuntimeError: Leakage gate failed: ['logistic', 'forest']; see metrics.json

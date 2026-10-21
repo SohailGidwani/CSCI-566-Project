@@ -1,0 +1,17 @@
+# Private GitHub pre-push check · 2026-10-20
+
+- Verdict: ready to push **the first milestone**. No blocking findings. This is not a claim that the full semester project is finished.
+- Reviewed: source/data/model/evaluation/run infrastructure, tests, configs, packaging, CPU workflow, documentation, artifact exclusions and run-note provenance. Expected use is four teammates developing on CPUs and one M4 Pro executing real jobs.
+- Used a temporary bare Git index/work-tree view to apply the actual `.gitignore`, without changing this project’s Git state. Initial inventory: 116 eligible files, 709,808 bytes. No checkpoints, traces, manifests, source snapshots, bytecode or drive-upload files were eligible. A fresh verification run/report adds small metadata/notes afterward.
+- Heuristic checks found no credential filenames, private-key blocks or common AWS/GitHub/OpenAI token patterns in eligible text. This is a pattern scan, not a guarantee against every secret format.
+- Copied only eligible files into an isolated checkout; excluded local artifacts could not hide missing checkout files.
+- `python3 -m unittest discover -v` in that checkout: **25 tests, 24 passed, 1 MPS skip**, 20.724 seconds. Full output: `/private/tmp/csci566-prepush-ffy0flt7/tests.log`.
+- `python3 -m scripts.smoke --config configs/smoke.yaml --member 'Sohail Haresh Gidwani'` there: passed both core conditions on CPU, wall 29.333238667 seconds. Saved actual run and note as [20261020-233110-9f76f3c6](runs/20261020-233110-9f76f3c6.md). This is pre-push integration verification, not a new learning result. New local artifacts have not been uploaded to Drive.
+- Package built with `/Users/sohail/miniconda3/bin/python3 -m pip wheel --no-deps --no-build-isolation --no-index --wheel-dir ../wheels .` using setuptools 80.9.0. Inspected wheel: correct project name/version, source/scripts included, six declared dependencies. Runtime tests used Python 3.9.6 with installed project dependencies; no fresh dependency download or remote Linux run was performed.
+- An earlier diagnostic build deliberately bypassed build isolation using the system’s setuptools 58.0.4, below declared `setuptools>=61`, and produced an empty UNKNOWN wheel. It is not a valid project build. The rerun with a supported backend produced the correct wheel; no packaging workaround added to source.
+- CPU workflow parsed successfully: push and pull_request trigger the full suite and smoke. Remote GitHub Actions remains unrun until push.
+- Checked agent-instruction equality, exact embedded-spec extraction, resolved-config hashes, all previous metrics versus copied run-note JSON, and terminal queue state. All matched.
+- Corrected one stale README sentence: shared artifact destination/verification now points to notes/artifacts.md. No production code changed during this review.
+- Deliberate next-stage stubs: learned/confidence stopping, warm-start, halting math/triggers, policy comparisons, latency and figures. Main pilots and OOD are not started; depths 7–12 remain sealed.
+- Existing limits remain: constrained graph ensemble with low acceptance; MPS unavailable here; initial run provenance is uncommitted. See notes/status.md and notes/decisions.md.
+- Git is still uninitialized in this project because prior initialization was sandbox-denied. User will create a private GitHub repository and push with Git so `.gitignore` applies. No commit/push, remote privacy check or branch-setting change was performed.

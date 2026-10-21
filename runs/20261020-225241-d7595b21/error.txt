@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 68, in run_pending
+    (execute or execute_task)(req['task'], config, run, member)
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 15, in execute_task
+    return run_audit(config, run)
+  File "/Users/sohail/Documents/CSCI-566-Project/src/audit.py", line 78, in run_audit
+    heldout = make_dataset(n, depths, config['seed'], 'validation')
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 128, in make_dataset
+    data = [generate(depths[i % len(depths)], namespace_seed(seed, f'{split}:example:{i}'), split) for i in range(n)]
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 128, in <listcomp>
+    data = [generate(depths[i % len(depths)], namespace_seed(seed, f'{split}:example:{i}'), split) for i in range(n)]
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 119, in generate
+    raise RuntimeError(f'Generator exhausted attempts: {rejects}')
+RuntimeError: Generator exhausted attempts: {'no_query_at_depth': 9980, 'wrong_partition': 20}

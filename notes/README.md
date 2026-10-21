@@ -1,0 +1,23 @@
+# Team memory
+
+- Start: read this file, [status](status.md), and the latest `log/YYYY-MM-DD.md`. Ask which member the session serves. Use that member's name and “via Codex” or “via Claude Code” in logs.
+- After meaningful changes append time, member, files, exact commands and outcomes, commit SHA, and next step to the daily log. Never rewrite earlier entries.
+- Every audit, training, evaluation, calibration, failed, or killed run gets `runs/<run_id>.md`. Include purpose, owner, status, exact command, resolved config path, commit, seed, device, dtype, wall time, peak memory, metrics copied from `runs/<run_id>/metrics.json`, interpretation, and follow-ups.
+- [results](results.md): measured numbers only, linked to run notes and labeled pilot/final and ID/pseudo-OOD/OOD. Never copy illustrative charts. No OOD results before protocol freeze.
+- [decisions](decisions.md): dated deviations, reasons, alternatives, decision maker. [data](data.md): generator versions, table hashes, and audit outcomes.
+- [artifacts](artifacts.md): recommended shared-drive layout and actual upload status.
+- End: rewrite status with verified state, problems, exact next steps per owner, open questions, and blockers.
+- Commit code, small metrics/summaries, and notes together. No merge without full CPU tests, notes, and Sohail's review. Never add tool/AI attribution to commit messages or PR descriptions.
+- Checkpoints and large traces are ignored. Copy to the agreed shared drive and record the actual location; until supplied, mark location pending. Never invent an upload or a commit SHA.
+- Real jobs are YAML requests in `queue/`; only Sohail's M4 Pro executes training, calibration, latency, or at-scale evaluation. CPU smoke tests work everywhere. Full-scale generation and audits are CPU-light and allowed anywhere.
+- Depths 7–12 remain sealed. Pilot proxy: train 1–4, pseudo-OOD 5–6; final training/validation: 1–6. The first milestone cannot unseal OOD.
+
+Run-note template (automatically filled by the run logger):
+
+```text
+Purpose / Owner / Ran by / Status
+Command / Config / Commit + dirty state + source hash / Seed
+Device / dtype / wall seconds / peak RSS (and measurement scope)
+Metrics copied verbatim from metrics.json
+Interpretation / Follow-ups / Shared-drive location
+```

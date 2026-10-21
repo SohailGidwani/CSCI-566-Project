@@ -1,0 +1,92 @@
+"""Claim and execute YAML requests; no arbitrary shell commands."""
+import argparse
+import os
+from pathlib import Path
+import shlex
+
+import yaml
+
+from src.runtime import LEAD, ROOT, Run, load_config
+
+
+def execute_task(task, config, run, member):
+    if task == 'audit':
+        from src.audit import run_audit
+        return run_audit(config, run)
+    if task == 'calibrate':
+        from scripts.calibrate import calibrate
+        return calibrate(config, run, member)
+    from src.train import run_training
+    return run_training(config, run, member, task)
+
+
+def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
+    root = Path(root)
+    queue = root/'queue'
+    queue.mkdir(parents=True, exist_ok=True)
+    for folder in ['running', 'done', 'failed']:
+        (queue/folder).mkdir(exist_ok=True)
+    lock = queue/'.runner.lock'
+    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    os.close(fd)
+    totals = {'done': 0, 'failed': 0}
+    try:
+        pending = sorted(queue.glob('*.yaml'))
+        for request in pending[:limit] if limit is not None else pending:
+            claimed = queue/'running'/request.name
+            if claimed.exists() or (queue/'done'/request.name).exists() or (queue/'failed'/request.name).exists():
+                raise FileExistsError(f'Request name already used: {request.name}')
+            request.rename(claimed)
+            cfg = {'request_path': f'queue/{request.name}'}
+            try:
+                command = ['python3', '-m', 'scripts.run_queue', '--member', member]
+                if limit is not None:
+                    command += ['--limit', str(limit)]
+                with Run(cfg, 'queue request (validation pending)', member, shlex.join(command),
+                         root=root, member=member) as run:
+                    run.record['request_path'] = f'queue/{request.name}'
+                    raw_bytes = claimed.read_bytes()
+                    (run.path/'request.yaml').write_bytes(raw_bytes)
+                    raw = raw_bytes.decode('utf-8')
+                    req = yaml.safe_load(raw)
+                    if not isinstance(req, dict) or set(req) != {'config', 'purpose', 'owner', 'expected_wall_time', 'task'}:
+                        raise ValueError('Request needs exactly config, purpose, owner, expected_wall_time, task')
+                    if any(not isinstance(v, str) or not v.strip() for v in req.values()):
+                        raise ValueError('All request fields must be nonempty strings')
+                    run.record.update(purpose=req['purpose'], owner=req['owner'],
+                                      ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate']:
+                        raise ValueError('Unknown task; arbitrary commands are forbidden')
+                    path = (ROOT/req['config']).resolve()
+                    if not path.is_relative_to(ROOT/'configs'):
+                        raise ValueError('Config must be inside configs/')
+                    config = load_config(path)
+                    run.config = config
+                    run.record.update(config_path=str(path.relative_to(ROOT)), seed=config['seed'], stage=config['stage'])
+                    (run.path/'config.yaml').write_text(yaml.safe_dump(config, sort_keys=False))
+                    from src.runtime import digest
+                    run.record['config_hash'] = digest(config)
+                    (execute or execute_task)(req['task'], config, run, member)
+            except BaseException as exc:
+                claimed.rename(queue/'failed'/request.name)
+                totals['failed'] += 1
+                print(f'FAILED {request.name}: {type(exc).__name__}: {exc}', flush=True)
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    raise
+            else:
+                claimed.rename(queue/'done'/request.name)
+                totals['done'] += 1
+                print(f'DONE {request.name}', flush=True)
+    finally:
+        lock.unlink()
+    return totals
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--member', required=True)
+    parser.add_argument('--limit', type=int)
+    args = parser.parse_args()
+    result = run_pending(member=args.member, limit=args.limit)
+    print(result)
+    raise SystemExit(bool(result['failed']))

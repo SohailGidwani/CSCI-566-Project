@@ -1,0 +1,5 @@
+config: configs/smoke.yaml
+purpose: First end-to-end model and run-queue smoke on ID only
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes
+task: smoke

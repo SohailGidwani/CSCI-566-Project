@@ -1,0 +1,5 @@
+config: configs/smoke.yaml
+purpose: End-to-end smoke on degree-matched generator v3
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes
+task: smoke

@@ -1,0 +1,67 @@
+{
+  "ablations": {
+    "global_degrees": {
+      "forest": 0.20333333333333334,
+      "logistic": 0.21583333333333332
+    },
+    "positions": {
+      "forest": 0.195,
+      "logistic": 0.16583333333333333
+    },
+    "query_degrees": {
+      "forest": 0.24833333333333332,
+      "logistic": 0.24916666666666668
+    },
+    "token_counts_unique_ids": {
+      "forest": 0.17333333333333334,
+      "logistic": 0.15833333333333333
+    }
+  },
+  "diagnostic_only": true,
+  "query_degree_means_by_depth": {
+    "1": [
+      1.01,
+      2.395,
+      2.445,
+      0.905
+    ],
+    "2": [
+      0.585,
+      2.48,
+      2.57,
+      0.59
+    ],
+    "3": [
+      0.355,
+      2.805,
+      2.495,
+      0.465
+    ],
+    "4": [
+      0.31,
+      2.315,
+      2.53,
+      0.39
+    ],
+    "5": [
+      0.295,
+      2.28,
+      2.34,
+      0.28
+    ],
+    "6": [
+      0.245,
+      2.255,
+      2.035,
+      0.22
+    ]
+  },
+  "query_degree_order": [
+    "source_in",
+    "source_out",
+    "target_in",
+    "target_out"
+  ],
+  "split": "ID",
+  "stage": "pilot"
+}

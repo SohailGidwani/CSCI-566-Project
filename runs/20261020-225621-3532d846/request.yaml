@@ -1,0 +1,5 @@
+config: configs/audit.yaml
+purpose: Unchanged held-out nuisance audit of constructive degree-matched generator v3 after v1 leakage and v2 sampling failure
+owner: Aditya Raj Vepamaninti
+expected_wall_time: 5 minutes on CPU
+task: audit

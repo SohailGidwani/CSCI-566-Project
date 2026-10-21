@@ -1,0 +1,22 @@
+name: CPU tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e .
+      - run: python -m unittest discover -v
+      - run: python -m scripts.smoke --config configs/smoke.yaml --member 'CI smoke'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-records
+          path: |
+            runs/
+            notes/runs/

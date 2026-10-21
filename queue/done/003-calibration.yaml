@@ -1,0 +1,5 @@
+config: configs/calibration.yaml
+purpose: Measure 500 FP32 training steps at width 128 batch 32 cap 8 on verified M4 Pro; CPU fallback logged explicitly
+owner: Tyler Davis
+expected_wall_time: 10 minutes on CPU fallback
+task: calibrate

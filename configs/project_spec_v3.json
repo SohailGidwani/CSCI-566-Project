@@ -1,0 +1,528 @@
+{
+  "spec_version": "3.0",
+  "spec_date": "2026-10-20",
+  "status": "proposed_implementation_spec_nothing_implemented_no_experiments_run",
+  "course": "CSCI 566 Deep Learning",
+  "team": [
+    "Sohail Haresh Gidwani",
+    "Manaswi Kalyan",
+    "Aditya Raj Vepamaninti",
+    "Tyler Davis"
+  ],
+  "deadlines": {
+    "pre_proposal": {
+      "status": "submitted",
+      "grade": "4.75/5"
+    },
+    "midterm_report": {
+      "due": "2026-11-09T23:59:00-08:00",
+      "internal_draft": "2026-11-06",
+      "internal_freeze": "2026-11-08"
+    }
+  },
+  "research_question": "Does learned recurrent computation respond to composition structure on matched reasoning inputs and generalize beyond trained reasoning depths?",
+  "source_priority": [
+    "user team information",
+    "TA feedback on pre-proposal",
+    "submitted pre-proposal",
+    "v2 brief and corrections",
+    "explicit v3 proposed defaults"
+  ],
+  "ta_feedback_response": {
+    "halting_stability": [
+      "warm_start_from_nonhalting",
+      "halting_train_cap_12_or_uniform_8_to_12",
+      "proxy_extrapolation_split_pilot_only",
+      "preregistered_collapse_triggers",
+      "log_survival_at_8_12_16"
+    ],
+    "impact_extension": [
+      "tier1_add_sub_mod6_controls",
+      "tier2_clrs_derived_bfs_dfs_fixed_size_stretch"
+    ],
+    "not_adopted": "full CLRS benchmark protocol, because its graph-size extrapolation conflicts with the fixed 100-token control"
+  },
+  "data": {
+    "nodes": 24,
+    "edges": 32,
+    "classes": 6,
+    "tokens": 100,
+    "vocab_size": 32,
+    "edge_encoding": [
+      "source_entity",
+      "relation",
+      "target_entity"
+    ],
+    "query_encoding": [
+      "QUERY",
+      "source_entity",
+      "target_entity",
+      "READOUT"
+    ],
+    "train_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "validation_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ood_depths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "proxy_split_pilot_only": {
+      "train_depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pseudo_ood_depths": [
+        5,
+        6
+      ]
+    },
+    "unique_directed_path": true,
+    "acyclic": true,
+    "paired_conditions": true,
+    "split_unit": "canonical base graph family before augmentations and condition pairing",
+    "forbidden_model_inputs": [
+      "depth",
+      "path_edge_ids",
+      "gold_answer",
+      "true_distractor_count",
+      "generator_seed",
+      "condition_metadata"
+    ]
+  },
+  "operators": {
+    "semantics": "table[left][right]; left fold of ordered answer-path labels; depth k has k labels and k-1 operations",
+    "parallel": {
+      "role": "core",
+      "family": "S3, lexicographic permutations, a composed with b = a(b(i))",
+      "associative": true,
+      "table": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          0,
+          4,
+          5,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          3,
+          2,
+          5,
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          5,
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "sequential": {
+      "role": "core",
+      "family": "fixed candidate non-associative Latin square; no neural sequential lower bound claimed",
+      "associative": false,
+      "table": [
+        [
+          0,
+          4,
+          3,
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          0,
+          4,
+          5,
+          1,
+          3
+        ],
+        [
+          4,
+          5,
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          5,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    "add": {
+      "role": "v3 arithmetic control",
+      "family": "Z6 addition, associative and commutative",
+      "associative": true,
+      "table": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        [
+          3,
+          4,
+          5,
+          0,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "sub": {
+      "role": "v3 decoy",
+      "family": "Z6 subtraction; non-associative (144 of 216 triples differ) but left fold equals r1 - sum(r2..rk) mod 6",
+      "associative": false,
+      "table": [
+        [
+          0,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          5,
+          4,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          5,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          0,
+          5
+        ],
+        [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "model": {
+    "framework": "PyTorch",
+    "device_preference": "MPS when supported, else CPU",
+    "dtype": "float32",
+    "width": 128,
+    "heads": 4,
+    "ffn_width": 512,
+    "layers_per_loop": 1,
+    "input_injection": true,
+    "recurrence_index_embedding": false,
+    "encoder": "pointwise token + position embedding",
+    "recurrence": "h_t = SharedBlock(LN(h_previous + W_in e))",
+    "readout": "last READOUT token",
+    "halting_head_input": "concat(z_t, e_READOUT)",
+    "separate_model_per_condition": true
+  },
+  "training": {
+    "cap": 8,
+    "depth_conditioned_budget": false,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "batch_size": 32,
+    "gradient_clip_norm": 1.0,
+    "calibration_steps": 500,
+    "learned_loss": "sum_t p_t CE(q_t,y) + beta KL(p||g)",
+    "prior_alpha": 0.2,
+    "beta_candidates": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "terminal_handling": "p_T=S_T; g_T=(1-alpha)^(T-1)",
+    "nonhalting_baseline": "sample horizon uniformly 1..8 independently of sample depth, final-step CE"
+  },
+  "halting_v3": {
+    "init": "warm_start_from_nonhalting",
+    "stages": [
+      "frozen_backbone_head",
+      "optional_joint_finetune"
+    ],
+    "joint_finetune_lr_scale": 0.1,
+    "train_cap_options": [
+      12,
+      "uniform_8_to_12"
+    ],
+    "prior_tail_mass_alpha_0_2": {
+      "cap_8": 0.2097,
+      "cap_12": 0.0859,
+      "cap_16": 0.0352
+    },
+    "prior_mean_alpha_0_2": {
+      "cap_8": 4.161,
+      "cap_12": 4.656,
+      "cap_16": 4.859
+    },
+    "from_scratch": "ablation, 1 seed per condition",
+    "collapse_triggers": {
+      "early_collapse": "mass at t=1 > 0.80 on depth >= 4 ID validation",
+      "cap_saturation": "cap-hit > 0.30",
+      "proxy_failure": "pseudo-OOD cap-hit > 2x ID cap-hit"
+    },
+    "log_survival_at": [
+      8,
+      12,
+      16
+    ]
+  },
+  "evaluation": {
+    "caps": [
+      8,
+      16
+    ],
+    "fixed_steps": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "confidence": "KL(q_t||q_prev)<epsilon and entropy(q_t)<H_star; two consecutive checks; start t=2",
+    "learned_primary": "sample conditional Bernoulli hazard, return argmax at exit",
+    "learned_deterministic_companion": "first CDF crossing tau selected on ID validation",
+    "selection": "ID validation only; proxy split for halting settings in pilots; no OOD tuning",
+    "final_seeds": [
+      566,
+      567,
+      568
+    ],
+    "same_checkpoint_policy_comparison": true,
+    "metrics": [
+      "accuracy by depth and condition",
+      "macro OOD accuracy",
+      "expected steps",
+      "executed steps",
+      "within-condition Spearman",
+      "paired structure compute difference",
+      "decoy compute difference (sub minus add)",
+      "cap-hit and survival mass",
+      "halting health and triggers fired",
+      "forced-loop accuracy, true-class probability, logit margin",
+      "overthinking flips",
+      "accuracy-compute frontier",
+      "batch1 latency and batched throughput"
+    ]
+  },
+  "owners_proposed": {
+    "Sohail Haresh Gidwani": "lead; repo skeleton and interfaces, models, halting, training, warm-start, review of all merges, executes run queue",
+    "Manaswi Kalyan": "data: operators, generator, independent solver, encoder, grouped and proxy splits",
+    "Aditya Raj Vepamaninti": "leakage audit, then evaluation and plots",
+    "Tyler Davis": "run logger, seeding, env capture, CI, run queue, notes protocol, calibration and latency code, add/sub control track, CLRS-derived go/no-go note"
+  },
+  "compute_plan": {
+    "training_machine": "Sohail's M4 Pro (24 GB) only",
+    "others": "laptop CPU with configs/smoke.yaml, about 2 minutes end to end",
+    "ci": "GitHub Actions CPU, full test suite on every push",
+    "full_scale_anywhere": [
+      "data generation",
+      "leakage audit"
+    ],
+    "m4_pro_only": [
+      "training",
+      "calibration",
+      "latency",
+      "at-scale evaluation"
+    ],
+    "run_requests": "queue/<request>.yaml with config, purpose, owner, expected time; executed by scripts/run_queue.py",
+    "large_artifacts": "checkpoints and big traces git-ignored, stored in one shared drive folder, location recorded in run note",
+    "fallback": "cloud GPU notebook for some runs if week-2 calibration shows the budget does not fit"
+  },
+  "notes_protocol": {
+    "agent_instruction_files": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "layout": {
+      "notes/README.md": "how notes work and index",
+      "notes/status.md": "living current state, rewritten each session",
+      "notes/log/YYYY-MM-DD.md": "append-only session log",
+      "notes/runs/<run_id>.md": "one note per run including failures",
+      "notes/results.md": "only numbers copied from logged runs, labeled and linked",
+      "notes/decisions.md": "dated decisions and deviations from the brief",
+      "notes/data.md": "generator versions, table hashes, audit outcomes"
+    },
+    "session_start": "read README, status, latest log; ask which member the session is for",
+    "session_end": "rewrite status.md with state, verified items, breakage, next steps per owner, blockers",
+    "same_commit_as_code": true,
+    "merge_rule": "no merge without tests, a notes update, and lead review"
+  },
+  "first_milestone": [
+    "create AGENTS.md, CLAUDE.md and notes/ skeleton",
+    "scaffold repository, run directories and run logger",
+    "validate four tables",
+    "implement generator and independent solver",
+    "enforce grouped splits and metadata boundary",
+    "run nuisance audit with oracle positive control",
+    "overfit 64 examples using fixed recurrence",
+    "calibrate 500 steps"
+  ],
+  "midterm_must_show": [
+    "revised question and feedback response",
+    "generator with verified tables",
+    "leakage audit with intervals and positive control",
+    "fixed recurrent solver ID accuracy on both core conditions",
+    "forced-loop curves on ID depths",
+    "measured throughput and budget",
+    "plan to final"
+  ],
+  "midterm_must_not_include": [
+    "any depth 7-12 result",
+    "illustrative charts presented as data"
+  ],
+  "deferred": [
+    "CLRS-derived BFS/DFS (tier 2 stretch)",
+    "alternate composition tables",
+    "standard Transformer baseline after core solver",
+    "local propagation diagnostic after main setup",
+    "CLUTRR"
+  ],
+  "excluded_core": [
+    "full CLRS benchmark protocol",
+    "graph-size extrapolation",
+    "large pretrained LMs"
+  ],
+  "prohibited_claims": [
+    "k edges mathematically require k Transformer loops with global attention",
+    "T=k is an oracle upper bound",
+    "full-trace mixture inference costs expected steps",
+    "fabricated chart values are experiment results",
+    "a near-chance nuisance audit proves no leakage",
+    "CLRS-derived tasks are the CLRS benchmark"
+  ]
+}
