@@ -4,9 +4,13 @@ import json
 from pathlib import Path
 import random
 import unittest
+from unittest import mock
 
+import networkx as nx
+
+from src.data import generator
 from src.data.operators import TABLES, fold, properties, table_hash
-from src.data.generator import generate, make_dataset, group_id, partition, augment, _degree_completion, DEGREE_SEED
+from src.data.generator import generate, make_dataset, group_id, partition, augment, _degree_completion, DEGREE_SEED, PAIRS
 from src.data.solver import solve
 from src.data.encode import encode, decode
 
@@ -136,3 +140,49 @@ class DataTests(unittest.TestCase):
         visible['query'] = {'source': 3, 'target': 0}
         with self.assertRaisesRegex(ValueError, 'unique'):
             solve(visible, TABLES['parallel'])
+
+
+def _reference_degree_completion(depth, rng):
+    # Unoptimized degree-matched-flow-v3 builder (plain nx.maximum_flow), kept as the comparison baseline.
+    outdeg = [sum(a == i for a,b in DEGREE_SEED) for i in range(24)]
+    indeg = [sum(b == i for a,b in DEGREE_SEED) for i in range(24)]
+    internal = [i for i in range(1,23) if indeg[i] and outdeg[i]]
+    path = [0, *sorted(rng.sample(internal, depth-1)), 23]
+    forced = set(zip(path, path[1:]))
+    for a,b in forced:
+        outdeg[a] -= 1; indeg[b] -= 1
+    graph = nx.DiGraph()
+    for i in range(24):
+        graph.add_edge('s', i, capacity=outdeg[i])
+        graph.add_edge(24+i, 't', capacity=indeg[i])
+    candidates = [(a,b) for a,b in PAIRS if (a,b) not in forced and not (a in path and b in path)]
+    rng.shuffle(candidates)
+    for a,b in candidates:
+        graph.add_edge(a, 24+b, capacity=1)
+    amount, flow = nx.maximum_flow(graph, 's', 't')
+    if amount != 32-depth:
+        return None
+    return sorted(forced | {(a,b) for a,b in candidates if flow[a].get(24+b, 0)})
+
+
+class GeneratorSpeedupTests(unittest.TestCase):
+    def test_fast_degree_completion_matches_reference_builds(self):
+        for depth in range(1, 7):
+            fast, reference = random.Random(566+depth), random.Random(566+depth)
+            for _ in range(200):
+                self.assertEqual(_degree_completion(depth, fast), _reference_degree_completion(depth, reference))
+
+    def test_fixed_seed_puzzles_identical_to_reference_generator(self):
+        for depth in range(1, 7):
+            for split in ['train', 'validation', 'id_test']:
+                for seed in [566, 7]:
+                    fast = generate(depth, seed, split)
+                    with mock.patch.object(generator, '_degree_completion', _reference_degree_completion):
+                        reference = generate(depth, seed, split)
+                    for name in TABLES:
+                        got, want = fast[name], reference[name]
+                        self.assertEqual(got['visible'], want['visible'])
+                        self.assertEqual(got['target'], want['target'])
+                        self.assertEqual(got['audit']['group_id'], want['audit']['group_id'])
+                        self.assertEqual(got['audit']['split'], want['audit']['split'])
+                    self.assertEqual(fast, reference)
