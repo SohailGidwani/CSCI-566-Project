@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 72, in run_pending
+    (execute or execute_task)(req['task'], config, run, member)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 23, in execute_task
+    return run_training(config, run, member, task)
+  File "/Users/sohail/Documents/CSCI-566-Project/src/train.py", line 139, in run_training
+    validation = make_dataset(data_cfg['validation_examples'], data_cfg['validation_depths'], config['seed'], 'validation')
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 156, in make_dataset
+    data = [generate(depths[i % len(depths)], namespace_seed(seed, f'{split}:example:{i}'), split) for i in range(n)]
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 115, in generate
+    pairs = _degree_completion(depth, rng)
+  File "/Users/sohail/Documents/CSCI-566-Project/src/data/generator.py", line 35, in _degree_completion
+    preflow_push(residual, 's', 't', residual=residual)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<class 'networkx.utils.decorators.argmap'> compilation 4", line 3, in argmap_preflow_push_1
+    import gzip
+            ^^^
+  File "/Users/sohail/miniconda3/lib/python3.13/site-packages/networkx/utils/backends.py", line 535, in _call_if_no_backends_installed
+    return self.orig_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/miniconda3/lib/python3.13/site-packages/networkx/algorithms/flow/preflowpush.py", line 422, in preflow_push
+    R = preflow_push_impl(G, s, t, capacity, residual, global_relabel_freq, value_only)
+  File "/Users/sohail/miniconda3/lib/python3.13/site-packages/networkx/algorithms/flow/preflowpush.py", line 102, in preflow_push_impl
+    push(s, u, flow)
+    ~~~~^^^^^^^^^^^^
+  File "/Users/sohail/miniconda3/lib/python3.13/site-packages/networkx/algorithms/flow/preflowpush.py", line 93, in push
+    R_succ[v][u]["flow"] -= flow
+    ~~~~~~^^^
+  File "/Users/sohail/miniconda3/lib/python3.13/site-packages/networkx/classes/coreviews.py", line 81, in __getitem__
+    def __getitem__(self, name):
+
+KeyboardInterrupt

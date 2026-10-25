@@ -1,0 +1,5 @@
+config: configs/overfit.yaml
+purpose: Retry the accidentally interrupted post-merge 64-example memorization check; preserve 012 and use the same config and seed for both core conditions
+owner: Sohail Haresh Gidwani
+expected_wall_time: 3 minutes estimated on the M4 Pro; initial data generation may be silent
+task: overfit

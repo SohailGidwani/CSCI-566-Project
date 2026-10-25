@@ -1,0 +1,5 @@
+config: configs/smoke_mps.yaml
+purpose: Refresh explicit MPS end-to-end smoke evidence for both core conditions with the merged generator source
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes estimated; earlier explicit MPS smoke completed in about 24 seconds
+task: smoke
