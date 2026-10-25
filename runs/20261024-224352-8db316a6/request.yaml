@@ -1,0 +1,5 @@
+config: configs/overfit.yaml
+purpose: Refresh the 64-example memorization gate for both core conditions with the merged generator source; not a generalization result
+owner: Sohail Haresh Gidwani
+expected_wall_time: 3 minutes estimated on the M4 Pro; stop at the configured memorization gate
+task: overfit

@@ -57,7 +57,8 @@ def dataset_statistics(pairs):
 def run_statistics(config, run):
     run.record.update(device='cpu', dtype='n/a (no model)', stage='data_statistics')
     data = config['data']
-    # Same calls as src/train.py, so these describe exactly the pilot's training/validation puzzles.
+    # Same calls as src/train.py. Sampled puzzles can differ across Python/NetworkX environments (notes/data.md),
+    # so this matches the pilot's data exactly only in the pilot's environment.
     datasets = dict(train=make_dataset(data['train_examples'], data['train_depths'], config['seed'], 'train'),
                     validation=make_dataset(data['validation_examples'], data['validation_depths'], config['seed'], 'validation'))
     train_groups = {p['parallel']['audit']['group_id'] for p in datasets['train']}

@@ -1,0 +1,90 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: pilot
+seed: 566
+conditions:
+- parallel
+- sequential
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  validation_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  train_examples: 1200
+  validation_examples: 600
+  proxy_split:
+    train_depths:
+    - 1
+    - 2
+    - 3
+    - 4
+    pseudo_ood_depths:
+    - 5
+    - 6
+model:
+  width: 128
+  attention_heads: 4
+  ffn_width: 512
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: mps
+  dtype: float32
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  max_steps: 8
+  steps: 2000
+  check_every: 250
+  cpu_threads: 1
+  calibration_steps: 500
+prerequisites:
+  audit: 20261020-235958-61207493
+  overfit: 20261020-230301-2940a518
+  mps_smoke: 20261020-234525-4cb9a268
+  calibration: 20261020-234554-3b19a205
+evaluation:
+  caps:
+  - 8
+  - 16
+  select_on: id_validation_only
+audit:
+  examples_per_split: 240
+  bootstrap_samples: 200
+  permutations: 19
+halting:
+  init: warm_start_from_nonhalting
+  joint_finetune_lr_scale: 0.1
+  train_cap_options:
+  - 12
+  - uniform_8_to_12
+  prior_alpha: 0.2
+  beta_candidates:
+  - 0.001
+  - 0.01
+  - 0.1
+  collapse_triggers:
+    early_collapse: 0.8
+    cap_saturation: 0.3
+    proxy_failure_ratio: 2
+  log_survival_at:
+  - 8
+  - 12
+  - 16
+diagnostic_source_run: 20261021-000948-0b8e5e48

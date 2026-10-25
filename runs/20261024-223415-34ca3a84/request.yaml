@@ -1,0 +1,5 @@
+config: configs/audit.yaml
+purpose: Refresh the unchanged full ID leakage audit after merging the same-output generator speed-up; no threshold or seed tuning
+owner: Sohail Haresh Gidwani
+expected_wall_time: 6 minutes estimated from the earlier full CPU audit
+task: audit
