@@ -8,6 +8,7 @@ import json
 import random
 
 import networkx as nx
+from networkx.algorithms.flow import preflow_push
 
 from src.data.operators import TABLES, fold, table_hash
 from src.data.solver import solve
@@ -28,18 +29,32 @@ def _degree_completion(depth, rng):
     forced = set(zip(path, path[1:]))
     for a,b in forced:
         outdeg[a] -= 1; indeg[b] -= 1
-    graph = nx.DiGraph()
-    for i in range(24):
-        graph.add_edge('s', i, capacity=outdeg[i])
-        graph.add_edge(24+i, 't', capacity=indeg[i])
     candidates = [(a,b) for a,b in PAIRS if (a,b) not in forced and not (a in path and b in path)]
     rng.shuffle(candidates)
-    for a,b in candidates:
-        graph.add_edge(a, 24+b, capacity=1)
-    amount, flow = nx.maximum_flow(graph, 's', 't')
-    if amount != 32-depth:
+    residual = _residual_network(outdeg, indeg, candidates)
+    preflow_push(residual, 's', 't', residual=residual)
+    if residual.graph['flow_value'] != 32-depth:
         return None
-    return sorted(forced | {(a,b) for a,b in candidates if flow[a].get(24+b, 0)})
+    return sorted(forced | {(a,b) for a,b in candidates if residual[a][24+b]['flow'] > 0})
+
+
+def _residual_network(outdeg, indeg, candidates):
+    # Speed-only: same result as nx.maximum_flow on the graph s->i (outdeg), i->24+b (1, shuffled order),
+    # 24+i->t (indeg), but builds the residual network directly in build_residual_network's node/edge
+    # order (flow choices depend on that order). tests/test_data.py compares against the plain version.
+    nodes, edges = ['s'], [('s', i, outdeg[i]) for i in range(24) if outdeg[i] > 0]
+    for i in range(24):
+        nodes += [i, 24+i] + (['t'] if i == 0 else [])
+    for i in range(24):
+        edges += [(a, 24+b, 1) for a,b in candidates if a == i]
+        if indeg[i] > 0:
+            edges.append((24+i, 't', indeg[i]))
+    residual = nx.DiGraph()
+    residual.__networkx_cache__ = None
+    residual.add_nodes_from(nodes)
+    residual.add_edges_from(e for u,v,c in edges for e in ((u, v, {'capacity': c}), (v, u, {'capacity': 0})))
+    residual.graph['inf'] = 3*sum(c for _,_,c in edges) or 1
+    return residual
 
 
 def namespace_seed(seed, namespace):
