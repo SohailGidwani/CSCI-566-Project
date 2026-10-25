@@ -10,6 +10,7 @@
 ## Manaswi onboarding · 2026-10-21 16:00 PDT (via Claude Code)
 - Manaswi's MacBook Air M4 is set up: `.venv` (Python 3.12.10), `pip install -e .` resolved torch 2.14.1 (Sohail verified 2.9.1). Full suite: 31/31 passed, 0 skips (MPS test ran), 42.548 s. Smoke [20261021-155908-94931851](runs/20261021-155908-94931851.md) ok in 40.43 s; `device: auto` chose MPS on the Air. No code changes. New run is local only, uncommitted, not uploaded.
 - 2026-10-22: Manaswi's same-output generator speed-up is on branch `manaswi/generator-speedup` (PR for Sohail; **do not merge before diagnostic 010**). Puzzles byte-identical to v3 (new fixed-seed comparison tests; 33/33 tests pass), ~1.2–1.3× faster. After merge, pilot prerequisites (audit, overfit, MPS smoke) need rerunning because generator.py's source hash changes. Map repair deferred until a dataset budget (v3 brief: ~100k–500k eventually, not committed) is agreed.
+- 2026-10-24: pilot dataset statistics run [20261024-194130-1f8dcd6f](runs/20261024-194130-1f8dcd6f.md) (see [data](data.md)): balanced depths, all shapes distinct, degree signature identical, answers consistent with uniform. Validation puzzles cost ~5× train per puzzle at the same depth (partition rejections). Code on branch `manaswi/dataset-stats` (stacked on PR #1).
 - Open question: should configs/smoke.yaml force CPU so "CPU smoke" is literally CPU on Apple-silicon laptops, and should torch be pinned to match Sohail's 2.9.1? Decision for Sohail/Tyler.
 
 ## Verified

@@ -1,0 +1,21 @@
+{
+  "cpu_threads": 4,
+  "deterministic_algorithms": false,
+  "hardware": {
+    "chip_type": "Apple M4",
+    "machine_name": "MacBook Air",
+    "physical_memory": "16 GB"
+  },
+  "mps_available": true,
+  "mps_cpu_fallback_requested": "unset",
+  "packages": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1"
+  },
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]"
+}
