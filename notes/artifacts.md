@@ -15,6 +15,7 @@
 - Two additional local runs also await upload: `20261021-000948-0b8e5e48` (MPS solver pilot) and `20261021-002027-3c894db5` (CPU checkpoint diagnostic smoke); seven later runs total. No new upload or remote checksum verification claimed.
 - Latest push-readiness smoke `20261021-011250-59631da4` is local too: eight later runs await upload. It ran in an isolated Git-eligible checkout; full run/note/source snapshot copied back with recorded provenance intact. The temporary checkout had no Git metadata, so its unavailable commit field is intentional.
 - Manaswi's onboarding smoke `20261021-155908-94931851` (MacBook Air M4, MPS via device auto) is local only and not in either upload bundle; location pending.
+- Tyler's runtime/smoke verification runs `20261025-225712-18a45331` and `20261025-225839-bd067a16` (both MPS, bounded smoke) are local and await manual upload. Their run notes and records retain the actual status and provenance; no upload is claimed.
 
 ## Prepared next upload · 2026-10-21
 - Local `drive-upload-next/` contains exactly the eight newer run folders listed above plus `SHA256SUMS-20261021.txt` and `UPLOAD-20261021.md`: ten top-level items. Drag those contents into the existing Drive `artifacts` folder so run IDs sit directly under it.
