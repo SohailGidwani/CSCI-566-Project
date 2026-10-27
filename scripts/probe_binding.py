@@ -2,9 +2,11 @@
 
 Not a leakage-gate clearance and not a solver-architecture diagnosis.
 Requires depth-1 configs. Asserts deterministic direct query-edge lookup first.
+Logged through the shared Run recorder.
 """
 import argparse
-from pathlib import Path
+import shlex
+import sys
 
 import numpy as np
 
@@ -13,7 +15,7 @@ from sklearn.linear_model import LogisticRegression
 from src.audit import _classifier, input_features
 from src.data.encode import encode
 from src.data.generator import VERSION, make_dataset
-from src.runtime import load_config, seed_all, write_json
+from src.runtime import Run, load_config, require_smoke_limits, seed_all, write_json
 
 
 def query_edge_label(visible):
@@ -73,8 +75,12 @@ def _probe_set(name, x_train, y_train, x_test, y_test, seed, chance, constant_ac
     )
 
 
-def probe_binding(config, out_dir, member):
-    seed_all(config['seed'])
+def probe_binding(config, run):
+    """Run the shallow visible probe and write metrics into the active Run."""
+    if config['stage'] == 'smoke':
+        require_smoke_limits(config)
+    seed_all(config['seed'], config['training'].get('cpu_threads', 1))
+    run.record.update(device='cpu', dtype='float64 (scikit-learn)')
     data_cfg = config['data']
     depths_train = list(data_cfg['train_depths'])
     depths_val = list(data_cfg['validation_depths'])
@@ -120,8 +126,6 @@ def probe_binding(config, out_dir, member):
                                     config['seed'], chance, constant_accuracy)
         print(f'binding probe surface {name}: accuracy={surface[name]["accuracy"]:.4f}', flush=True)
         print(f'binding probe shuffled-label {name}: accuracy={shuffled[name]["accuracy"]:.4f}', flush=True)
-    # Positive control: one-hot query-edge features. Deterministic argmax must be exact;
-    # logistic is the sklearn check (forest is omitted: min_samples_leaf fails on tiny n).
     det_pred = x_bind_test.argmax(axis=1)
     det_acc = float((det_pred == y_test).mean())
     positive['deterministic_argmax'] = dict(
@@ -131,7 +135,6 @@ def probe_binding(config, out_dir, member):
         accuracy_by_class={str(k): float((det_pred == y_test)[y_test == k].mean())
                            for k in np.unique(y_test)},
     )
-    # Unscaled high-C logistic on one-hot labels (StandardScaler hurts tiny-n one-hots).
     log_pred = (LogisticRegression(C=1e6, max_iter=2000, random_state=config['seed'])
                 .fit(x_bind_train, y_train).predict(x_bind_test))
     log_acc = float((log_pred == y_test).mean())
@@ -154,14 +157,11 @@ def probe_binding(config, out_dir, member):
                         'Descriptive only; not leakage-gate clearance and not evidence about the '
                         'recurrent solver architecture. Direct-edge 400/400 on the real retrieval '
                         'run is from Sohail\'s logged review of saved tokens, not this probe.'),
-        member=member,
         generator_version=VERSION,
         feature_contract={
             'surface': 'visible input only via src.audit.input_features (180-d)',
             'positive_control': 'one-hot of unique visible query-edge relation (6-d)',
         },
-        device='cpu',
-        dtype='float64 (scikit-learn)',
         seed=config['seed'],
         train_depths=depths_train,
         validation_depths=depths_val,
@@ -181,12 +181,15 @@ def probe_binding(config, out_dir, member):
         },
         probes={'surface': surface, 'shuffled_label': shuffled, 'positive_control': positive},
     )
-
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / 'binding_probe.json'
-    write_json(path, result)
-    print(f'binding probe: wrote {path}', flush=True)
+    run.metrics.update(result)
+    run.record['interpretation'] = result['interpretation']
+    run.record['follow_ups'] = (
+        'Keep this descriptive; interpret trained-checkpoint binding separately via the Sohail '
+        'intervention probe. Preserve the earlier notes/probes/retrieval_smoke artifact as historical '
+        'pre-logger output without inventing missing timings.')
+    write_json(run.path/'binding_probe.json', result)
+    run.save()
+    print(f'binding probe: wrote runs/{run.run_id}/binding_probe.json and run note', flush=True)
     return result
 
 
@@ -194,6 +197,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', default='configs/retrieval_smoke.yaml')
     parser.add_argument('--member', required=True)
-    parser.add_argument('--out', required=True, help='Directory for binding_probe.json')
     args = parser.parse_args()
-    probe_binding(load_config(args.config), args.out, args.member)
+    cfg = load_config(args.config)
+    command = shlex.join([sys.executable, '-m', 'scripts.probe_binding', *sys.argv[1:]])
+    with Run(cfg, 'CPU visible-only shallow binding probe', args.member, command,
+             config_path=args.config, member=args.member) as run:
+        probe_binding(cfg, run)

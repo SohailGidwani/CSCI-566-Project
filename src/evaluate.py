@@ -113,17 +113,32 @@ def _final_from_diagnostic(role):
 
 
 def _as_count_list(counts):
-    """Normalize training class counts to a length-6 list when possible."""
-    if isinstance(counts, list) and len(counts) == 6:
-        return [int(x) for x in counts]
-    if isinstance(counts, dict):
-        return [int(counts.get(str(i), counts.get(i, 0))) for i in range(6)]
-    return counts
+    """Normalize training class counts to six nonnegative ints; reject invalid types."""
+    if isinstance(counts, list):
+        values = counts
+    elif isinstance(counts, dict):
+        values = [counts.get(str(i), counts.get(i)) for i in range(6)]
+    else:
+        return None
+    if len(values) != 6:
+        return None
+    out = []
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        if isinstance(value, float) and not value.is_integer():
+            return None
+        number = int(value)
+        if number < 0:
+            return None
+        out.append(number)
+    if sum(out) <= 0:
+        return None
+    return out
 
 
 def _majority_class(counts):
     """Training-selected class: argmax of counts; smallest index on ties."""
-    counts = _as_count_list(counts)
     if not isinstance(counts, list) or len(counts) != 6:
         return None
     best, best_i = counts[0], 0
@@ -139,13 +154,8 @@ _CANONICAL_BASELINE_SELECTION = 'global training-answer counts; smallest class o
 def _training_selected_provenance(baseline):
     """Require canonical training-selection text and class↔counts consistency."""
     selection = str(baseline.get('selection') or '').strip().lower()
-    counts = baseline.get('training_counts')
+    counts = _as_count_list(baseline.get('training_counts'))
     if counts is None:
-        return False
-    counts = _as_count_list(counts)
-    if not isinstance(counts, list) or len(counts) != 6:
-        return False
-    if any(not isinstance(x, int) or isinstance(x, bool) for x in counts):
         return False
     # Allow empty selection (canonicalized on emit) or the exact canonical phrase only.
     if selection and selection != _CANONICAL_BASELINE_SELECTION:
@@ -171,9 +181,9 @@ def _constant_baseline(info, analysis=None):
         if 'training_answer_counts' not in analysis:
             return None, ['constant_baseline']
         counts = _as_count_list(analysis['training_answer_counts'])
-        expected = _majority_class(counts)
+        expected = _majority_class(counts) if counts is not None else None
         cls = analysis['training_selected_constant_class']
-        if not isinstance(cls, int) or isinstance(cls, bool) or expected is None or cls != expected:
+        if counts is None or not isinstance(cls, int) or isinstance(cls, bool) or expected is None or cls != expected:
             return None, ['constant_baseline']
         out = {'class': cls,
                'id_accuracy': analysis['training_selected_constant_id_accuracy'],
@@ -184,7 +194,7 @@ def _constant_baseline(info, analysis=None):
 
 
 def _validate_diagnostic(run_id, pilot_metrics, diagnostic_run_dir):
-    """Join a diagnostic only with matching provenance and selected-step agreement."""
+    """Join a diagnostic only with matching provenance and checkpoint agreement."""
     diag_dir = Path(diagnostic_run_dir)
     metrics = _load_json(diag_dir/'metrics.json')
     record = _load_json(diag_dir/'run.json') if (diag_dir/'run.json').is_file() else {}
@@ -192,6 +202,8 @@ def _validate_diagnostic(run_id, pilot_metrics, diagnostic_run_dir):
         raise ValueError(f'Diagnostic run status is not ok: {record.get("status")!r}')
     if metrics.get('diagnostic') != 'selected_vs_final_checkpoint_replay':
         raise ValueError(f'Diagnostic type unsupported for join: {metrics.get("diagnostic")!r}')
+    if metrics.get('manifest_replay_verified') is not True:
+        raise ValueError('Diagnostic join requires manifest_replay_verified=True')
     metric_source = metrics.get('source_run')
     record_source = record.get('source_run')
     if metric_source is None and record_source is None:
@@ -207,6 +219,7 @@ def _validate_diagnostic(run_id, pilot_metrics, diagnostic_run_dir):
         diag_cond = (metrics.get('conditions') or {}).get(name) or {}
         pilot_step = (pilot_info.get('selection') or {}).get('best_step')
         diag_selected = diag_cond.get('selected') or {}
+        diag_final = diag_cond.get('final') or {}
         diag_step = diag_selected.get('step')
         if pilot_step is not None and diag_step is not None and int(pilot_step) != int(diag_step):
             raise ValueError(
@@ -214,8 +227,16 @@ def _validate_diagnostic(run_id, pilot_metrics, diagnostic_run_dir):
         pilot_ckpt = pilot_info.get('checkpoint_id')
         diag_ckpt = diag_selected.get('checkpoint_id')
         if pilot_ckpt and diag_ckpt and pilot_ckpt != diag_ckpt:
+            raise ValueError(f'Diagnostic selected checkpoint_id mismatch for {name}')
+        if not pilot_ckpt or not diag_ckpt:
+            raise ValueError(f'Diagnostic join requires selected checkpoint_id on pilot and diagnostic for {name}')
+        pilot_last = pilot_info.get('last_checkpoint_id')
+        diag_final_ckpt = diag_final.get('checkpoint_id')
+        if not pilot_last or not diag_final_ckpt:
             raise ValueError(
-                f'Diagnostic selected checkpoint_id mismatch for {name}')
+                f'Diagnostic join requires final checkpoint_id and pilot last_checkpoint_id for {name}')
+        if pilot_last != diag_final_ckpt:
+            raise ValueError(f'Diagnostic final checkpoint_id mismatch for {name}')
     return metrics
 
 
@@ -270,8 +291,8 @@ def summarize_learning_failure(run_dir, diagnostic_run_dir=None):
     return summary
 
 
-def diagnose_solver(config, run, member):
-    """Replay selected/final checkpoints on identical training and ID examples."""
+def replay_source(config, run, member, source_task):
+    """Validate provenance and regenerate the unchanged source bank before inference."""
     if config['stage'] == 'smoke':
         require_smoke_limits(config)
     else:
@@ -283,8 +304,8 @@ def diagnose_solver(config, run, member):
     record = json.loads((source/'run.json').read_text())
     source_config = load_config(source/'config.yaml')
     source_metrics = json.loads((source/'metrics.json').read_text())
-    if record['status'] != 'ok' or source_metrics.get('diagnostic') != 'pilot':
-        raise ValueError('Diagnostic requires a completed non-halting pilot source')
+    if record['status'] != 'ok' or source_metrics.get('diagnostic') != source_task:
+        raise ValueError(f'Diagnostic requires a completed non-halting {source_task} source')
     for key in ['seed', 'model', 'data', 'conditions']:
         if config[key] != source_config[key]:
             raise ValueError(f'Diagnostic source config mismatch: {key}')
@@ -302,6 +323,13 @@ def diagnose_solver(config, run, member):
     original = [json.loads(line) for line in (source/'manifest.jsonl').read_text().splitlines()]
     if manifest != original:
         raise ValueError('Regenerated manifest does not match source examples/labels exactly')
+    return source, source_metrics, train, validation, device
+
+
+def diagnose_solver(config, run, member):
+    """Replay selected/final checkpoints on identical training and ID examples."""
+    source, source_metrics, train, validation, device = replay_source(config, run, member, 'pilot')
+    source_id, dc = config['diagnostic_source_run'], config['data']
     id_validation = [pair for pair in validation if pair['parallel']['audit']['depth'] in dc['train_depths']]
     run.metrics.update(stage='pilot', split='ID', diagnostic='selected_vs_final_checkpoint_replay',
                        source_run=source_id, manifest_replay_verified=True, optimizer_steps=0, conditions={})

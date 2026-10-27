@@ -45,7 +45,8 @@
             0.15000000596046448,
             0.15000000596046448
           ]
-        }
+        },
+        "checkpoint_id": "pilot-par-sel"
       },
       "final": {
         "step": 2000,
@@ -88,7 +89,8 @@
             0.1599999964237213,
             0.1550000011920929
           ]
-        }
+        },
+        "checkpoint_id": "pilot-par-last"
       }
     },
     "sequential": {
@@ -133,7 +135,8 @@
             0.16500000655651093,
             0.16500000655651093
           ]
-        }
+        },
+        "checkpoint_id": "pilot-seq-sel"
       },
       "final": {
         "step": 2000,
@@ -176,8 +179,10 @@
             0.20749999582767487,
             0.20749999582767487
           ]
-        }
+        },
+        "checkpoint_id": "pilot-seq-last"
       }
     }
-  }
+  },
+  "manifest_replay_verified": true
 }

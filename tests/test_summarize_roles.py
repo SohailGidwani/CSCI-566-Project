@@ -199,6 +199,72 @@ class SummarizeLearningFailureTests(unittest.TestCase):
             self.assertNotIn('constant_baseline', cond)
             self.assertIn('constant_baseline', cond['missing'])
 
+    def test_rejects_unverified_manifest_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp)/'no_replay'
+            shutil.copytree(FIXTURES/'mixed_diagnostic', bad)
+            metrics = json.loads((bad/'metrics.json').read_text())
+            metrics['manifest_replay_verified'] = False
+            (bad/'metrics.json').write_text(json.dumps(metrics))
+            with self.assertRaisesRegex(ValueError, 'manifest_replay_verified'):
+                summarize_learning_failure(FIXTURES/'mixed_pilot', diagnostic_run_dir=bad)
+
+    def test_rejects_final_checkpoint_id_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp)/'final_mismatch'
+            shutil.copytree(FIXTURES/'mixed_diagnostic', bad)
+            metrics = json.loads((bad/'metrics.json').read_text())
+            metrics['conditions']['parallel']['final']['checkpoint_id'] = 'wrong-final-hash'
+            (bad/'metrics.json').write_text(json.dumps(metrics))
+            with self.assertRaisesRegex(ValueError, 'final checkpoint_id'):
+                summarize_learning_failure(FIXTURES/'mixed_pilot', diagnostic_run_dir=bad)
+
+    def test_rejects_missing_checkpoint_ids_on_join(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pilot = Path(tmp)/'pilot'
+            shutil.copytree(FIXTURES/'mixed_pilot', pilot)
+            metrics = json.loads((pilot/'metrics.json').read_text())
+            del metrics['conditions']['parallel']['last_checkpoint_id']
+            (pilot/'metrics.json').write_text(json.dumps(metrics))
+            with self.assertRaisesRegex(ValueError, 'last_checkpoint_id|final checkpoint'):
+                summarize_learning_failure(pilot, diagnostic_run_dir=FIXTURES/'mixed_diagnostic')
+
+    def test_rejects_invalid_training_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp)/'bad_counts'
+            run_dir.mkdir()
+            (run_dir/'run.json').write_text(json.dumps({'run_id': 'bad-counts', 'status': 'ok'}))
+            base = {
+                'stage': 'retrieval',
+                'conditions': {
+                    'parallel': {
+                        'selection': {'best_step': 1, 'best_loss': 1.0},
+                        'selected_checkpoint_train_accuracy': 0.5,
+                        'train_accuracy': 0.5,
+                        'validation_id': {'accuracy_by_loop': [0.1] * 16},
+                        'constant_baseline': {
+                            'class': 0,
+                            'id_accuracy': 0.2,
+                            'selection': 'global training-answer counts; smallest class on ties',
+                            'training_counts': [10, 0, 0, 0, 0, 0],
+                        },
+                    }
+                },
+            }
+            for counts in (
+                [True, 0, 0, 0, 0, 0],
+                [1.5, 0, 0, 0, 0, 0],
+                [-1, 2, 0, 0, 0, 0],
+                'not-a-list',
+            ):
+                base['conditions']['parallel']['constant_baseline']['training_counts'] = counts
+                base['conditions']['parallel']['constant_baseline']['class'] = 0
+                (run_dir/'metrics.json').write_text(json.dumps(base))
+                cond = summarize_learning_failure(run_dir)['conditions']['parallel']
+                self.assertNotIn('constant_baseline', cond, msg=repr(counts))
+                self.assertIn('constant_baseline', cond['missing'], msg=repr(counts))
+
 
 if __name__ == '__main__':
     unittest.main()
+

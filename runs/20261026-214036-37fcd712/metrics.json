@@ -1,0 +1,57 @@
+{
+  "diagnostic": "binding_input_only_preflight",
+  "manifest_replay_verified": true,
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "source_examples": 1600,
+  "source_run": "20261026-211304-27430798",
+  "split": "ID",
+  "stage": "pilot",
+  "transformed_inputs": 640,
+  "versions": {
+    "training": {
+      "distractor_relation": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "edge_order": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "entity_names": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "original": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "query_relation": {
+        "changed_targets": 64,
+        "examples": 64
+      }
+    },
+    "validation_id": {
+      "distractor_relation": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "edge_order": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "entity_names": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "original": {
+        "changed_targets": 0,
+        "examples": 64
+      },
+      "query_relation": {
+        "changed_targets": 64,
+        "examples": 64
+      }
+    }
+  }
+}

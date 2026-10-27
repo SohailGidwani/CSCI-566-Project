@@ -47,7 +47,9 @@
         ],
         "examples": 400
       },
-      "final_loss": 0.16491810977458954
+      "final_loss": 0.16491810977458954,
+      "checkpoint_id": "pilot-par-sel",
+      "last_checkpoint_id": "pilot-par-last"
     },
     "sequential": {
       "steps": 2000,
@@ -94,7 +96,9 @@
         ],
         "examples": 400
       },
-      "final_loss": 0.05399966612458229
+      "final_loss": 0.05399966612458229,
+      "checkpoint_id": "pilot-seq-sel",
+      "last_checkpoint_id": "pilot-seq-last"
     }
   },
   "execution_passed": true
