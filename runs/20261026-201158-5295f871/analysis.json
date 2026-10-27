@@ -1,0 +1,73 @@
+{
+  "analysis_scope": "CPU postprocessing of saved traces/manifests only; no model inference or optimizer updates",
+  "conditions": {
+    "parallel": {
+      "id_mean_prediction_entropy_cap8": 1.775012493133545,
+      "id_prediction_counts_cap8": [
+        129,
+        0,
+        99,
+        0,
+        172,
+        0
+      ],
+      "optimizer_updates": 2000,
+      "reference_selected_id_cap8": 0.1550000011920929,
+      "sampled_training_loops": 8759,
+      "selected_id_cap16": 0.17499999701976776,
+      "selected_id_cap8": 0.17000000178813934,
+      "selected_id_ce": 1.793341040611267,
+      "selected_step": 1000,
+      "selected_training_cap8": 0.1915999948978424,
+      "trace_sha256": "4433c6f3541ad433852292089755b8f9577513d6cfd1db838d7e0ad5d28c13c6",
+      "training_answer_counts": {
+        "0": 1700,
+        "1": 1668,
+        "2": 1638,
+        "3": 1709,
+        "4": 1646,
+        "5": 1639
+      },
+      "training_horizons_match_reference": true,
+      "training_selected_constant_class": 3,
+      "training_selected_constant_id_accuracy": 0.1525000035762787
+    },
+    "sequential": {
+      "id_mean_prediction_entropy_cap8": 1.7719552516937256,
+      "id_prediction_counts_cap8": [
+        21,
+        0,
+        0,
+        0,
+        379,
+        0
+      ],
+      "optimizer_updates": 2000,
+      "reference_selected_id_cap8": 0.17000000178813934,
+      "sampled_training_loops": 8759,
+      "selected_id_cap16": 0.1599999964237213,
+      "selected_id_cap8": 0.16249999403953552,
+      "selected_id_ce": 1.8032563924789429,
+      "selected_step": 1000,
+      "selected_training_cap8": 0.1624000072479248,
+      "trace_sha256": "6292150b4138170e1dfec4984612bbdf4b1b4ef53e81e6bcfbd155fa8d005fe2",
+      "training_answer_counts": {
+        "0": 1717,
+        "1": 1680,
+        "2": 1600,
+        "3": 1705,
+        "4": 1612,
+        "5": 1686
+      },
+      "training_horizons_match_reference": true,
+      "training_selected_constant_class": 0,
+      "training_selected_constant_id_accuracy": 0.20999999344348907
+    }
+  },
+  "distinct_training_groups": 10000,
+  "id_examples": 400,
+  "reference_run": "20261021-000948-0b8e5e48",
+  "source_run": "20261026-201158-5295f871",
+  "training_examples": 10000,
+  "validation_manifest_matches_reference": true
+}

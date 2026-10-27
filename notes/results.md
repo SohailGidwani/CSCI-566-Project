@@ -45,3 +45,9 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
 ## Pilot · pseudo-OOD depths 5–6 · same selected solver checkpoints
 - [20261021-000948-0b8e5e48](runs/20261021-000948-0b8e5e48.md), S3 (200 examples): cap-8 accuracy 0.16500000655651093, cap-16 0.1850000023841858.
 - Same run, Latin (200 examples): cap-8 accuracy 0.14499999582767487, cap-16 0.1550000011920929. Reported after ID-only selection; these values do not establish the intended structure contrast or guide the next solver diagnostic. Sealed OOD depths remain untouched.
+
+## Pilot · ID · controlled 10000-example pool (learning gate not cleared)
+- [20261026-201158-5295f871](runs/20261026-201158-5295f871.md): MPS FP32, 2000 steps per condition, 265863 parameters, wall 384.77741429102025 seconds, process peak RSS 747.734375 MB. Execution passed; convergence_established=false. Same validation records and sampled training horizons as the original 1200-example screen; larger training pool at fixed updates, not equal epochs.
+- S3: selected step 1000 by minimum ID cap-8 CE 1.793341040611267. Selected training cap-8 accuracy 0.1915999948978424; held-out ID cap-8 0.17000000178813934, cap-16 0.17499999701976776. Final step-2000 minibatch CE 1.8227243423461914 describes a different checkpoint.
+- Latin: selected step 1000 by minimum ID cap-8 CE 1.8032563924789429. Selected training cap-8 accuracy 0.1624000072479248; held-out ID cap-8 0.16249999403953552, cap-16 0.1599999964237213. Final step-2000 minibatch CE 1.6870871782302856 describes a different checkpoint.
+- Interpretation: ID CE is lower than the original screen, but reliable solver learning remains unestablished. The fixed-update larger pool did not resolve the learning problem; this does not establish that more data or more optimization cannot help. Final-checkpoint whole-training-pool accuracy has not been evaluated. Halting remains deferred; depths 7–12 remain sealed.

@@ -1,0 +1,5 @@
+config: configs/pilot_data10k.yaml
+purpose: Test broader training coverage at fixed compute by changing only the paired training pool from 1200 to 10000 examples; compare with 20261021-000948-0b8e5e48 using ID-only selection
+owner: Sohail Haresh Gidwani
+expected_wall_time: 20 minutes estimated including generation and forced-loop evaluation; not a measured runtime
+task: pilot
