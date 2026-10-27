@@ -13,6 +13,7 @@ from src.data.operators import TABLES, fold, properties, table_hash
 from src.data.generator import generate, make_dataset, group_id, partition, augment, _degree_completion, DEGREE_SEED, PAIRS
 from src.data.solver import solve
 from src.data.encode import encode, decode
+from src.data.stats import dataset_statistics
 
 
 class OperatorTests(unittest.TestCase):
@@ -140,6 +141,19 @@ class DataTests(unittest.TestCase):
         visible['query'] = {'source': 3, 'target': 0}
         with self.assertRaisesRegex(ValueError, 'unique'):
             solve(visible, TABLES['parallel'])
+
+    def test_dataset_statistics_counts_are_consistent(self):
+        stats = dataset_statistics(self.records)
+        self.assertEqual(stats['examples'], 24)
+        self.assertEqual(stats['examples_by_depth'], {str(k): 4 for k in range(1, 7)})
+        self.assertTrue(stats['identical_degree_signature'])
+        self.assertEqual(stats['query_degrees'], [(0, 2, 2, 0)])
+        for name in TABLES:
+            self.assertEqual(sum(stats['answers'][name]['overall'].values()), 24)
+        self.assertEqual(sum(stats['edge_label_counts'].values()), 24*32)
+        self.assertEqual(sum(stats['path_label_counts'].values()), sum(4*k for k in range(1, 7)))
+        with self.assertRaises(ValueError):
+            dataset_statistics([])
 
 
 def _reference_degree_completion(depth, rng):
