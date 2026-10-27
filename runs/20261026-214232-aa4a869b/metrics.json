@@ -1,0 +1,168 @@
+{
+  "cap": 8,
+  "checkpoints": {
+    "final": {
+      "checkpoint_id": "7545ba969d154ec7cbed604c9b7d87a44be7511f00b8eb0dfa90f0af16ddc27c",
+      "step": 24,
+      "training": {
+        "distractor_relation": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.009730324149131775,
+          "prediction_agreement": 0.875,
+          "target_change_fraction": 0.0
+        },
+        "edge_order": {
+          "accuracy": 0.375,
+          "examples": 16,
+          "mean_probability_tv": 0.022416267544031143,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "entity_names": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.021038291975855827,
+          "prediction_agreement": 0.8125,
+          "target_change_fraction": 0.0
+        },
+        "original": {
+          "accuracy": 0.375,
+          "examples": 16,
+          "mean_probability_tv": 0.0,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "query_relation": {
+          "accuracy": 0.1875,
+          "examples": 16,
+          "mean_probability_tv": 0.008712141774594784,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 1.0
+        }
+      },
+      "validation_id": {
+        "distractor_relation": {
+          "accuracy": 0.25,
+          "examples": 16,
+          "mean_probability_tv": 0.0065717208199203014,
+          "prediction_agreement": 0.9375,
+          "target_change_fraction": 0.0
+        },
+        "edge_order": {
+          "accuracy": 0.1875,
+          "examples": 16,
+          "mean_probability_tv": 0.022190596908330917,
+          "prediction_agreement": 0.9375,
+          "target_change_fraction": 0.0
+        },
+        "entity_names": {
+          "accuracy": 0.25,
+          "examples": 16,
+          "mean_probability_tv": 0.018417222425341606,
+          "prediction_agreement": 0.9375,
+          "target_change_fraction": 0.0
+        },
+        "original": {
+          "accuracy": 0.1875,
+          "examples": 16,
+          "mean_probability_tv": 0.0,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "query_relation": {
+          "accuracy": 0.0,
+          "examples": 16,
+          "mean_probability_tv": 0.009088092483580112,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 1.0
+        }
+      }
+    },
+    "selected": {
+      "checkpoint_id": "c1688387dc540399f43a7e42482344b21673a163992112fc2e2bb077678185ff",
+      "step": 8,
+      "training": {
+        "distractor_relation": {
+          "accuracy": 0.0,
+          "examples": 16,
+          "mean_probability_tv": 0.002154313027858734,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "edge_order": {
+          "accuracy": 0.0,
+          "examples": 16,
+          "mean_probability_tv": 0.004000086337327957,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "entity_names": {
+          "accuracy": 0.0,
+          "examples": 16,
+          "mean_probability_tv": 0.008712864480912685,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "original": {
+          "accuracy": 0.0,
+          "examples": 16,
+          "mean_probability_tv": 0.0,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "query_relation": {
+          "accuracy": 0.0625,
+          "examples": 16,
+          "mean_probability_tv": 0.001801123609766364,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 1.0
+        }
+      },
+      "validation_id": {
+        "distractor_relation": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.001578713534399867,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "edge_order": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.005120530724525452,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "entity_names": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.007377756759524345,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "original": {
+          "accuracy": 0.3125,
+          "examples": 16,
+          "mean_probability_tv": 0.0,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 0.0
+        },
+        "query_relation": {
+          "accuracy": 0.125,
+          "examples": 16,
+          "mean_probability_tv": 0.0018095406703650951,
+          "prediction_agreement": 1.0,
+          "target_change_fraction": 1.0
+        }
+      }
+    }
+  },
+  "diagnostic": "input_binding_probe",
+  "examples_per_split": 16,
+  "manifest_replay_verified": true,
+  "optimizer_steps": 0,
+  "source_run": "20261026-210657-3f92149d",
+  "split": "ID",
+  "stage": "pilot"
+}

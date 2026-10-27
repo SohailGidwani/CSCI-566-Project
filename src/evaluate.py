@@ -11,8 +11,8 @@ from src.models.recurrent import RecurrentTransformer
 from src.runtime import ROOT, load_config, require_training_machine, require_smoke_limits, seed_all, select_device
 
 
-def diagnose_solver(config, run, member):
-    """Replay selected/final checkpoints on identical training and ID examples."""
+def replay_source(config, run, member, source_task):
+    """Validate provenance and regenerate the unchanged source bank before inference."""
     if config['stage'] == 'smoke':
         require_smoke_limits(config)
     else:
@@ -24,8 +24,8 @@ def diagnose_solver(config, run, member):
     record = json.loads((source/'run.json').read_text())
     source_config = load_config(source/'config.yaml')
     source_metrics = json.loads((source/'metrics.json').read_text())
-    if record['status'] != 'ok' or source_metrics.get('diagnostic') != 'pilot':
-        raise ValueError('Diagnostic requires a completed non-halting pilot source')
+    if record['status'] != 'ok' or source_metrics.get('diagnostic') != source_task:
+        raise ValueError(f'Diagnostic requires a completed non-halting {source_task} source')
     for key in ['seed', 'model', 'data', 'conditions']:
         if config[key] != source_config[key]:
             raise ValueError(f'Diagnostic source config mismatch: {key}')
@@ -43,6 +43,13 @@ def diagnose_solver(config, run, member):
     original = [json.loads(line) for line in (source/'manifest.jsonl').read_text().splitlines()]
     if manifest != original:
         raise ValueError('Regenerated manifest does not match source examples/labels exactly')
+    return source, source_metrics, train, validation, device
+
+
+def diagnose_solver(config, run, member):
+    """Replay selected/final checkpoints on identical training and ID examples."""
+    source, source_metrics, train, validation, device = replay_source(config, run, member, 'pilot')
+    source_id, dc = config['diagnostic_source_run'], config['data']
     id_validation = [pair for pair in validation if pair['parallel']['audit']['depth'] in dc['train_depths']]
     run.metrics.update(stage='pilot', split='ID', diagnostic='selected_vs_final_checkpoint_replay',
                        source_run=source_id, manifest_replay_verified=True, optimizer_steps=0, conditions={})
