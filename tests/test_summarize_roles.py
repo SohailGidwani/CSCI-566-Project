@@ -117,7 +117,7 @@ class SummarizeLearningFailureTests(unittest.TestCase):
             run_dir = Path(tmp)/'hostile'
             run_dir.mkdir()
             (run_dir/'run.json').write_text(json.dumps({'run_id': 'hostile', 'status': 'ok'}))
-            (run_dir/'metrics.json').write_text(json.dumps({
+            base = {
                 'stage': 'retrieval',
                 'conditions': {
                     'parallel': {
@@ -126,27 +126,53 @@ class SummarizeLearningFailureTests(unittest.TestCase):
                         'train_accuracy': 0.5,
                         'validation_id': {'accuracy_by_loop': [0.1] * 16},
                         'constant_baseline': {
-                            'class': 5,
+                            'class': 0,
                             'id_accuracy': 0.99,
                             'selection': 'validation-selected, not training-selected',
                             'training_counts': [10, 0, 0, 0, 0, 1],
                         },
                     }
                 },
-            }))
-            result = summarize_learning_failure(run_dir)
-            self.assertNotIn('constant_baseline', result['conditions']['parallel'])
+            }
+            (run_dir/'metrics.json').write_text(json.dumps(base))
+            self.assertNotIn('constant_baseline', summarize_learning_failure(run_dir)['conditions']['parallel'])
 
-            metrics = json.loads((run_dir/'metrics.json').read_text())
-            metrics['conditions']['parallel']['constant_baseline'] = {
+            for selection in (
+                'class selected not from training counts',
+                'holdout-selected despite training counts',
+                'dev-selected; training counts attached',
+                'training heldout counts',
+            ):
+                base['conditions']['parallel']['constant_baseline'] = {
+                    'class': 0,
+                    'id_accuracy': 0.99,
+                    'selection': selection,
+                    'training_counts': [10, 0, 0, 0, 0, 1],
+                }
+                (run_dir/'metrics.json').write_text(json.dumps(base))
+                self.assertNotIn('constant_baseline',
+                                 summarize_learning_failure(run_dir)['conditions']['parallel'],
+                                 msg=selection)
+
+            base['conditions']['parallel']['constant_baseline'] = {
                 'class': 0,
                 'id_accuracy': 0.99,
                 'selection': 'global training-answer counts; smallest class on ties',
                 'training_counts': [1, 50, 2, 3, 4, 5],
             }
-            (run_dir/'metrics.json').write_text(json.dumps(metrics))
-            result = summarize_learning_failure(run_dir)
-            self.assertNotIn('constant_baseline', result['conditions']['parallel'])
+            (run_dir/'metrics.json').write_text(json.dumps(base))
+            self.assertNotIn('constant_baseline', summarize_learning_failure(run_dir)['conditions']['parallel'])
+
+            # Canonical selection + matching class is accepted.
+            base['conditions']['parallel']['constant_baseline'] = {
+                'class': 1,
+                'id_accuracy': 0.2,
+                'selection': 'global training-answer counts; smallest class on ties',
+                'training_counts': [1, 50, 2, 3, 4, 5],
+            }
+            (run_dir/'metrics.json').write_text(json.dumps(base))
+            self.assertEqual(summarize_learning_failure(run_dir)['conditions']['parallel']
+                             ['constant_baseline']['class'], 1)
 
     def test_rejects_conflicting_diagnostic_source_fields(self):
         with tempfile.TemporaryDirectory() as tmp:

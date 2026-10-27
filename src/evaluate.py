@@ -133,8 +133,11 @@ def _majority_class(counts):
     return best_i
 
 
+_CANONICAL_BASELINE_SELECTION = 'global training-answer counts; smallest class on ties'
+
+
 def _training_selected_provenance(baseline):
-    """Require training-selection ownership and class↔counts consistency."""
+    """Require canonical training-selection text and class↔counts consistency."""
     selection = str(baseline.get('selection') or '').strip().lower()
     counts = baseline.get('training_counts')
     if counts is None:
@@ -142,14 +145,14 @@ def _training_selected_provenance(baseline):
     counts = _as_count_list(counts)
     if not isinstance(counts, list) or len(counts) != 6:
         return False
-    if any(word in selection for word in ('validation', 'held-out', 'held out', 'test', 'not training')):
+    if any(not isinstance(x, int) or isinstance(x, bool) for x in counts):
         return False
-    if selection and 'training' not in selection:
+    # Allow empty selection (canonicalized on emit) or the exact canonical phrase only.
+    if selection and selection != _CANONICAL_BASELINE_SELECTION:
         return False
     expected = _majority_class(counts)
-    try:
-        cls = int(baseline['class'])
-    except (TypeError, ValueError, KeyError):
+    cls = baseline.get('class')
+    if not isinstance(cls, int) or isinstance(cls, bool):
         return False
     return expected is not None and cls == expected
 
@@ -160,8 +163,8 @@ def _constant_baseline(info, analysis=None):
     if isinstance(baseline, dict) and 'class' in baseline and 'id_accuracy' in baseline:
         if not _training_selected_provenance(baseline):
             return None, ['constant_baseline']
-        out = {'class': int(baseline['class']), 'id_accuracy': baseline['id_accuracy'],
-               'selection': baseline.get('selection') or 'global training-answer counts; smallest class on ties',
+        out = {'class': baseline['class'], 'id_accuracy': baseline['id_accuracy'],
+               'selection': _CANONICAL_BASELINE_SELECTION,
                'training_counts': _as_count_list(baseline['training_counts'])}
         return out, []
     if 'training_selected_constant_class' in analysis and 'training_selected_constant_id_accuracy' in analysis:
@@ -169,15 +172,12 @@ def _constant_baseline(info, analysis=None):
             return None, ['constant_baseline']
         counts = _as_count_list(analysis['training_answer_counts'])
         expected = _majority_class(counts)
-        try:
-            cls = int(analysis['training_selected_constant_class'])
-        except (TypeError, ValueError):
-            return None, ['constant_baseline']
-        if expected is None or cls != expected:
+        cls = analysis['training_selected_constant_class']
+        if not isinstance(cls, int) or isinstance(cls, bool) or expected is None or cls != expected:
             return None, ['constant_baseline']
         out = {'class': cls,
                'id_accuracy': analysis['training_selected_constant_id_accuracy'],
-               'selection': 'global training-answer counts; smallest class on ties',
+               'selection': _CANONICAL_BASELINE_SELECTION,
                'training_counts': counts}
         return out, []
     return None, ['constant_baseline']
