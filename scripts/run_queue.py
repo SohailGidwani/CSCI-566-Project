@@ -58,7 +58,7 @@ def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
                         raise ValueError('All request fields must be nonempty strings')
                     run.record.update(purpose=req['purpose'], owner=req['owner'],
                                       ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
-                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'pilot', 'diagnose_solver']:
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'pilot', 'diagnose_solver', 'retrieval']:
                         raise ValueError('Unknown task; arbitrary commands are forbidden')
                     path = (ROOT/req['config']).resolve()
                     if not path.is_relative_to(ROOT/'configs'):

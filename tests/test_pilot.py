@@ -134,3 +134,106 @@ class PilotTests(unittest.TestCase):
                     self.assertEqual(tuple(trace['raw_halt_logits'].shape), (12, 16))
                     self.assertTrue(torch.isfinite(trace['raw_halt_logits']).all())
                     self.assertEqual(trace['checkpoint_id'], result['checkpoint_id'])
+
+    def test_retrieval_keeps_pilot_depth_guard_and_shared_evidence_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = self.evidence_fixture(root)
+            config['stage'] = 'retrieval'
+            config['conditions'] = ['parallel']
+            config['data'].update(train_depths=[1], validation_depths=[1])
+            train.validate_retrieval(config, root)
+            with self.assertRaisesRegex(ValueError, '1.*4'):
+                train.validate_pilot(config, root)
+            for section, key, value in [('data', 'train_depths', [1, 2]),
+                                        ('data', 'validation_depths', [1, 5]),
+                                        ('conditions', None, ['parallel', 'sequential']),
+                                        ('training', 'fixed_horizon', 8),
+                                        ('training', 'check_every', 0)]:
+                bad = copy.deepcopy(config)
+                if key is None:
+                    bad[section] = value
+                else:
+                    bad[section][key] = value
+                with self.subTest(section=section, key=key), self.assertRaises(ValueError):
+                    train.validate_retrieval(bad, root)
+            bad = copy.deepcopy(config)
+            bad.pop('prerequisites')
+            with self.assertRaisesRegex(ValueError, 'prerequisite|requires'):
+                train.validate_retrieval(bad, root)
+            path = root/'runs/audit/metrics.json'
+            path.write_text(json.dumps({'gate': {'passed': False}, 'label_and_invariance_gate': True}))
+            with self.assertRaisesRegex(ValueError, 'audit'):
+                train.validate_retrieval(config, root)
+            path.write_text(json.dumps({'gate': {'passed': True}, 'label_and_invariance_gate': True}))
+            path = root/'runs/calibration/run.json'
+            record = json.loads(path.read_text())
+            record['source_files']['src/models/recurrent.py'] = 'stale'
+            path.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, 'source'):
+                train.validate_retrieval(config, root)
+
+    def test_retrieval_queue_cpu_path_preserves_targets_and_checkpoint_roles(self):
+        from collections import Counter
+        from scripts.run_queue import run_pending
+        from src.data.encode import decode
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'queue').mkdir()
+            (root/'queue/retrieval.yaml').write_text(yaml.safe_dump(dict(
+                config='configs/retrieval_smoke.yaml', purpose='depth-one regression', owner='Tyler Davis',
+                expected_wall_time='2 minutes', task='retrieval')))
+            with redirect_stdout(io.StringIO()):
+                totals = run_pending(root, 'Tyler Davis', limit=1)
+            self.assertEqual(totals, {'done': 1, 'failed': 0})
+            folder, = (root/'runs').iterdir()
+            meta = json.loads((folder/'run.json').read_text())
+            metrics = json.loads((folder/'metrics.json').read_text())
+            self.assertEqual(meta['status'], 'ok')
+            self.assertEqual(metrics['diagnostic'], 'retrieval')
+            self.assertEqual(set(metrics['conditions']), {'parallel'})
+            info = metrics['conditions']['parallel']
+            self.assertEqual(info['steps'], 24)
+            self.assertEqual(info['selection']['depths'], [1])
+            self.assertEqual(info['validation_id']['examples'], 24)
+            self.assertIsNone(info['validation_pseudo_ood'])
+            trace = torch.load(folder/'traces/parallel-validation.pt', map_location='cpu', weights_only=True)
+            self.assertEqual(tuple(trace['logits'].shape), (24, 16, 6))
+            self.assertEqual(tuple(trace['raw_halt_logits'].shape), (24, 16))
+            for tokens, target in zip(trace['tokens'].tolist(), trace['targets'].tolist()):
+                visible = decode(tokens)
+                query = visible['query']
+                labels = [label for source, label, dest in visible['edges']
+                          if source == query['source'] and dest == query['target']]
+                self.assertEqual(labels, [target])
+            records = [json.loads(line) for line in (folder/'manifest.jsonl').read_text().splitlines()]
+            self.assertEqual({r['depth'] for r in records}, {1})
+            self.assertEqual(len(records), (64+24)*4)
+            answers = {}
+            for record in records:
+                answers.setdefault(record['example_id'], set()).add(record['answer'])
+            self.assertTrue(all(len(labels) == 1 for labels in answers.values()))
+            counts = Counter(r['answer'] for r in records if r['split'] == 'train' and r['condition'] == 'parallel')
+            majority = min(counts, key=lambda value: (-counts[value], value))
+            self.assertEqual(info['constant_baseline']['class'], majority)
+            expected = sum(t == majority for t in trace['targets'].tolist())/24
+            self.assertAlmostEqual(info['constant_baseline']['id_accuracy'], expected, places=6)
+            best = torch.load(folder/'checkpoints/parallel.pt', map_location='cpu', weights_only=True)
+            last = torch.load(folder/'checkpoints/parallel-last.pt', map_location='cpu', weights_only=True)
+            self.assertEqual(best['steps'], info['selection']['best_step'])
+            self.assertEqual(last['steps'], 24)
+            self.assertIn('optimizer', last)
+            self.assertNotIn('optimizer', best)
+            self.assertTrue(0 <= info['final_checkpoint_train_accuracy'] <= 1)
+            self.assertEqual(info['final_checkpoint_validation_accuracy'], info['progress'][-1]['validation_accuracy'])
+            self.assertTrue(metrics['execution_passed'])
+            self.assertFalse(info['convergence_established'])
+
+    def test_retrieval_cannot_use_smoke_to_bypass_compute_limits(self):
+        config = load_config('configs/retrieval_smoke.yaml')
+        config['training']['steps'] = 33
+        with self.assertRaisesRegex(ValueError, 'Smoke'):
+            train.run_training(config, None, 'Tyler Davis', task='retrieval')
+        config = load_config('configs/retrieval.yaml')
+        with self.assertRaises(PermissionError):
+            train.run_training(config, None, 'Tyler Davis', task='retrieval')

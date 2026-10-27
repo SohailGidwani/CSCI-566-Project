@@ -1,4 +1,4 @@
-"""Fixed overfit, bounded smoke and evidence-gated sampled-horizon pilot."""
+"""Fixed overfit, bounded smoke and evidence-gated solver/retrieval diagnostics."""
 import hashlib
 import json
 import random
@@ -25,6 +25,27 @@ def validate_pilot(config, root=ROOT):
             or cfg['max_steps'] != 8 or config['data']['validation_depths'] != [1, 2, 3, 4, 5, 6]
             or config['data']['validation_examples'] < 6):
         raise ValueError('Pilot requires both core conditions, positive steps/check interval, sampled cap 8 and validation 1–6')
+    return validate_prerequisites(config, root)
+
+
+def validate_retrieval(config, root=ROOT):
+    """Depth-one binding check; never substitutes for the composition pilot."""
+    cfg, data = config['training'], config['data']
+    if (config['stage'] not in ('retrieval', 'smoke') or config['conditions'] != ['parallel']
+            or data['train_depths'] != [1] or data['validation_depths'] != [1]
+            or data['train_examples'] < 1 or data['validation_examples'] < 1
+            or cfg['steps'] < 1 or not 1 <= cfg.get('check_every', 0) <= cfg['steps']
+            or cfg.get('fixed_horizon') is not None or cfg['max_steps'] != 8):
+        raise ValueError('Retrieval requires depth 1 only, one parallel condition, positive sizes/steps/check interval and sampled cap 8')
+    if config['stage'] == 'smoke':
+        require_smoke_limits(config)
+        return {}
+    return validate_prerequisites(config, root)
+
+
+def validate_prerequisites(config, root=ROOT):
+    """Shared source/shape checks for real solver and retrieval training."""
+    cfg = config['training']
     evidence = config.get('prerequisites', {})
     if set(evidence) != {'audit', 'overfit', 'mps_smoke', 'calibration'}:
         raise ValueError('Pilot requires audit, overfit, mps_smoke and calibration run IDs')
@@ -122,21 +143,32 @@ def train_steps(model, tokens, targets, steps, batch_size, learning_rate, cap=8,
 
 
 def run_training(config, run, member, task='smoke'):
-    if task not in ('smoke', 'overfit', 'pilot'):
-        raise ValueError('Supported training tasks: smoke, overfit, pilot')
-    pilot = task == 'pilot'
+    if task not in ('smoke', 'overfit', 'pilot', 'retrieval'):
+        raise ValueError('Supported training tasks: smoke, overfit, pilot, retrieval')
+    retrieval = task == 'retrieval'
+    pilot = task in ('pilot', 'retrieval')
     if task == 'overfit' or (pilot and config['stage'] != 'smoke'):
         require_training_machine(member)
         if pilot:
-            validate_pilot(config, run.root)
+            (validate_retrieval if retrieval else validate_pilot)(config, run.root)
     else:
         require_smoke_limits(config)
+        if retrieval:
+            validate_retrieval(config, run.root)
     cfg, data_cfg = config['training'], config['data']
     seed_all(config['seed'], cfg.get('cpu_threads', 1))
     device = select_device(cfg['device'])
     run.record.update(device=str(device), dtype='float32')
     train = make_dataset(data_cfg['train_examples'], data_cfg['train_depths'], config['seed'], 'train')
     validation = make_dataset(data_cfg['validation_examples'], data_cfg['validation_depths'], config['seed'], 'validation')
+    if retrieval:
+        for pair in train+validation:
+            visible = pair['parallel']['visible']
+            query = visible['query']
+            labels = [relation for source, relation, target in visible['edges']
+                      if source == query['source'] and target == query['target']]
+            if len(labels) != 1 or any(rec['target'] != labels[0] for rec in pair.values()):
+                raise ValueError('Depth-one targets must equal the visible query-edge relation in every table')
     with (run.path/'manifest.jsonl').open('w') as f:
         for pair in train+validation:
             for rec in pair.values():
@@ -147,7 +179,9 @@ def run_training(config, run, member, task='smoke'):
     id_mask = torch.tensor([int(k) in data_cfg['train_depths'] for k in depths])
     id_index = id_mask.nonzero(as_tuple=True)[0].to(device)
     proxy_index = (~id_mask).nonzero(as_tuple=True)[0].to(device)
-    run.metrics.update(stage='pilot', split='ID', diagnostic=task, conditions={})
+    run.metrics.update(stage='retrieval' if retrieval else 'pilot', split='ID', diagnostic=task, conditions={})
+    if retrieval:
+        run.metrics['target_check'] = 'All four targets equal the visible direct-edge relation; no composition required'
     if pilot:
         run.metrics['prerequisites'] = config.get('prerequisites', 'bounded CPU smoke only')
     checkpoint_dir = run.path/'checkpoints'; checkpoint_dir.mkdir(exist_ok=True)
@@ -183,11 +217,15 @@ def run_training(config, run, member, task='smoke'):
                         condition=condition, seed=config['seed'], torch_rng=torch.get_rng_state(),
                         index_rng=result['index_rng_state'], horizon_rng=result['horizon_rng_state'],
                         steps=result['steps'], source_hash=run.record['source_hash']), final_checkpoint)
+        from src.evaluate import forced_metrics
+        if retrieval:
+            model.eval()
+            final_train = forced_metrics(model, tokens, targets, torch.ones(len(tokens), dtype=torch.int64),
+                                         cap=cfg['max_steps'], batch_size=cfg['batch_size'])
         if pilot:
             selected = torch.load(checkpoint, map_location='cpu', weights_only=True)
             model.load_state_dict(selected['model'])
         model.eval()
-        from src.evaluate import forced_metrics
         val_metrics = forced_metrics(model, val_tokens.index_select(0, id_index) if pilot else val_tokens,
                                      val_targets.index_select(0, id_index) if pilot else val_targets,
                                      depths[id_mask] if pilot else depths, cap=16, batch_size=cfg['batch_size'])
@@ -212,6 +250,14 @@ def run_training(config, run, member, task='smoke'):
                                        best_step=selected['steps'], best_loss=best_loss),
                         last_checkpoint_id=hashlib.sha256(final_checkpoint.read_bytes()).hexdigest(),
                         convergence_established=False)
+        if retrieval:
+            counts = torch.bincount(targets.cpu(), minlength=6)
+            constant = int(counts.argmax())
+            info.update(final_checkpoint_train_accuracy=final_train['accuracy_by_loop'][-1],
+                        final_checkpoint_validation_accuracy=result['checks'][-1]['validation_accuracy'],
+                        constant_baseline={'selection': 'global training-answer counts; smallest class on ties',
+                                           'class': constant, 'training_counts': counts.tolist(),
+                                           'id_accuracy': float((val_targets == constant).float().mean())})
         info['checkpoint_id'] = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
         trace_dir = run.path/'traces'; trace_dir.mkdir(exist_ok=True)
         write_json(trace_dir/f'{condition}-training.json', dict(loss=result['loss_history'], horizon=result['horizon_history']))
@@ -227,6 +273,10 @@ def run_training(config, run, member, task='smoke'):
         run.save()
         label = f'selected_step={selected["steps"]} selected_train_accuracy' if pilot else 'train_accuracy'
         print(f'{condition}: {label}={accuracy:.4f} steps={result["steps"]} parameters={info["unique_parameters"]}', flush=True)
+        if retrieval:
+            print(f'retrieval final step={result["steps"]}: train_cap8={info["final_checkpoint_train_accuracy"]:.4f} '
+                  f'ID_cap8={info["final_checkpoint_validation_accuracy"]:.4f} '
+                  f'constant_ID={info["constant_baseline"]["id_accuracy"]:.4f}', flush=True)
     run.metrics['execution_passed' if pilot else 'gate_passed'] = passed
     run.record['interpretation'] = ('Tiny memorization diagnostic only; it does not demonstrate ID generalization or structure-sensitive compute.'
                                     if task == 'overfit' else ('Bounded non-halting screen; checkpoint selected by cap-8 ID validation CE only. No convergence guarantee.'
@@ -235,6 +285,9 @@ def run_training(config, run, member, task='smoke'):
         run.record['interpretation'] = 'Bounded pilot-path integration smoke only; checkpoint/trace plumbing, not evidence of solver learning.'
     run.record['follow_ups'] = ('Review ID learning curves and separate pseudo-OOD traces before declaring convergence or warm-starting halting.'
                                if pilot else 'Leakage gate must pass before serious solver training. Calibrate before setting any full run budget.')
+    if retrieval:
+        run.record['interpretation'] = 'Depth-one relation retrieval only; cannot establish composition learning or clear the composition solver gate.'
+        run.record['follow_ups'] = 'Compare selected/final training and held-out ID accuracy with the training-selected constant baseline before choosing another diagnostic.'
     if not passed:
         raise RuntimeError('64-example overfit gate failed; inspect checks and forced loops')
     return run.metrics
