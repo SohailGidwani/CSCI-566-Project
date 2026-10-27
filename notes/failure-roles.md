@@ -21,3 +21,9 @@ Numbers below are produced by `src.evaluate.summarize_learning_failure` from com
 - [20261026-211304-27430798](runs/20261026-211304-27430798.md); full triad in `metrics.json`.
 - Parallel — selected step 250: train cap-8 0.28333333134651184; ID cap-8/cap-16 0.18000000715255737; selection CE 1.8831896781921387. Final step 2000: train cap-8 0.8799999952316284; ID cap-8 0.1850000023841858 (final.id_cap16 not logged as a scalar). Training-selected constant class 4 → held-out ID 0.20250000059604645.
 - Interpretation: training-pool fit without held-out retrieval advantage over the training-selected constant; no significance claim. The claim that direct visible-edge lookup matches all 400 held-out labels comes from Sohail’s logged retrieval review of saved tokens, not from `scripts/probe_binding.py`. Binding/generalization of the recurrent solver remains the open investigation.
+
+## Documented CPU visible probe (smoke sizes; not a solver result)
+
+- Command: `python -m scripts.probe_binding --config configs/retrieval_smoke.yaml --member 'Aditya Raj Vepamaninti' --out notes/probes/retrieval_smoke`
+- Artifact: [notes/probes/retrieval_smoke/binding_probe.json](probes/retrieval_smoke/binding_probe.json). Depth-1 only; 64 train / 24 held-out; direct-edge gate passed on 352 targets.
+- Surface logistic/forest held-out accuracy 0.2083 / 0.2917; shuffled-label 0.2083 / 0.2500; positive-control deterministic_argmax and logistic both 1.0. Chance 1/6. Descriptive plumbing/surface check only.

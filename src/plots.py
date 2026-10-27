@@ -116,8 +116,10 @@ def plot_run(run_dir, output_dir, diagnostic_run_dir=None):
     if diagnostic_run_dir is not None:
         diag_metrics = _load_json(Path(diagnostic_run_dir)/'metrics.json')
         # Only append final-role curves from the diagnostic; selected already comes from the pilot.
-        series.extend([(label, values) for label, values in _collect_curves(diag_metrics)
-                       if ' final ' in f' {label} '])
+        series.extend([
+            (label, values) for label, values in _collect_curves(diag_metrics)
+            if len(label.rsplit(' ', 2)) >= 2 and label.rsplit(' ', 2)[-2] == 'final'
+        ])
     if not rows and not series:
         raise ValueError('nothing plottable: required measured accuracy fields absent')
 

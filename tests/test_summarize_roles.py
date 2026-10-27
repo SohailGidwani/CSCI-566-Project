@@ -112,6 +112,61 @@ class SummarizeLearningFailureTests(unittest.TestCase):
             self.assertNotIn('constant_baseline', cond)
             self.assertIn('constant_baseline', cond['missing'])
 
+    def test_rejects_contradictory_or_mismatched_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp)/'hostile'
+            run_dir.mkdir()
+            (run_dir/'run.json').write_text(json.dumps({'run_id': 'hostile', 'status': 'ok'}))
+            (run_dir/'metrics.json').write_text(json.dumps({
+                'stage': 'retrieval',
+                'conditions': {
+                    'parallel': {
+                        'selection': {'best_step': 1, 'best_loss': 1.0},
+                        'selected_checkpoint_train_accuracy': 0.5,
+                        'train_accuracy': 0.5,
+                        'validation_id': {'accuracy_by_loop': [0.1] * 16},
+                        'constant_baseline': {
+                            'class': 5,
+                            'id_accuracy': 0.99,
+                            'selection': 'validation-selected, not training-selected',
+                            'training_counts': [10, 0, 0, 0, 0, 1],
+                        },
+                    }
+                },
+            }))
+            result = summarize_learning_failure(run_dir)
+            self.assertNotIn('constant_baseline', result['conditions']['parallel'])
+
+            metrics = json.loads((run_dir/'metrics.json').read_text())
+            metrics['conditions']['parallel']['constant_baseline'] = {
+                'class': 0,
+                'id_accuracy': 0.99,
+                'selection': 'global training-answer counts; smallest class on ties',
+                'training_counts': [1, 50, 2, 3, 4, 5],
+            }
+            (run_dir/'metrics.json').write_text(json.dumps(metrics))
+            result = summarize_learning_failure(run_dir)
+            self.assertNotIn('constant_baseline', result['conditions']['parallel'])
+
+    def test_rejects_conflicting_diagnostic_source_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp)/'conflict'
+            shutil.copytree(FIXTURES/'mixed_diagnostic', bad)
+            (bad/'run.json').write_text(json.dumps({
+                'run_id': 'fixture-mixed-diagnostic', 'status': 'ok', 'source_run': 'other-pilot'}))
+            with self.assertRaisesRegex(ValueError, 'conflict'):
+                summarize_learning_failure(FIXTURES/'mixed_pilot', diagnostic_run_dir=bad)
+
+    def test_rejects_diagnostic_selected_step_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp)/'step_mismatch'
+            shutil.copytree(FIXTURES/'mixed_diagnostic', bad)
+            metrics = json.loads((bad/'metrics.json').read_text())
+            metrics['conditions']['parallel']['selected']['step'] = 999
+            (bad/'metrics.json').write_text(json.dumps(metrics))
+            with self.assertRaisesRegex(ValueError, 'selected step'):
+                summarize_learning_failure(FIXTURES/'mixed_pilot', diagnostic_run_dir=bad)
+
     def test_does_not_invent_held_out_majority_baseline(self):
         result = summarize_learning_failure(FIXTURES/'mixed_pilot')
         for cond in result['conditions'].values():

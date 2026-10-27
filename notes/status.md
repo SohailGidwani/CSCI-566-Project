@@ -1,7 +1,7 @@
 # Current state · 2026-10-26 · depth-1 retrieval overfits; learning gate unmet; Aditya CPU tooling on aditya/work
 
-- Session: Aditya Raj Vepamaninti via Claude Code on `aditya/work` (review-fix pass for failure roles / probe / plots). Lead compute session remains Sohail via Codex.
-- Current main/origin main: 4f292c129c47c7d224dbb0228eb4b81c3a70993c. Sohail committed/pushed the retrieval implementation and completed request 016. New result records, queue completion and outcome notes await their own commit. Agent Git writes remain restricted.
+- Lead compute / main: Sohail Haresh Gidwani via Codex. Side branch session: Aditya Raj Vepamaninti via Claude Code on `aditya/work` (failure-role / probe / plots tooling).
+- Current origin/main: 27ffa0a0af662cf6e7f3dcf775eb43e714685348 (depth-one retrieval diagnostic outcome recorded). Aditya work is local on `aditya/work` only until PR.
 - **Depths 7–12 remain sealed.** No halting, CLRS, arithmetic model run or broad sweep. Queue empty; no automatic follow-on job.
 
 ## What works and what was verified
@@ -15,9 +15,8 @@
 - Source/config/checkpoint digests verified. Executed validation manifest exactly matches the original bank and data-only preflight 20261026-200045-7a48a63a: 600 examples/2400 four-table records, 400 ID + 200 descriptive pseudo-OOD. Training has 10000 distinct groups, no validation overlap. Same sequence of 2000 training horizons / 8759 recurrent loops per condition as the reference. Fixed updates, not equal epochs.
 - CPU postprocessing of saved traces reproduces ID curves; logits and raw head outputs through loop 16 are finite. Latin argmax chooses class 4 on 379/400 ID examples while probabilities are diffuse; this is weak answer discrimination, not trained-halting collapse. Small analysis.json is linked from the run note; no model inference or optimizer updates were performed by the agent.
 - New separately validated retrieval task reuses shared successful prerequisite checks, current generator/encoder/model and the validation-monitored training path. Ordinary pilot depth/condition guards remain unchanged. All four targets are checked against the visible query-edge relation before training; only the parallel condition is trained because all tables coincide at depth 1. Selected/final checkpoints remain distinct; the final whole-training-pool accuracy and a training-selected global constant baseline are reported too. No metadata is added to model inputs.
-- Current full suite: 37 tests, 36 passed/one MPS-only skip, 27.828 seconds; /private/tmp/csci566-retrieval-tests.log. Targeted pilot/retrieval tests: 8 passed, 5.538 seconds. Independent review traced connected callers/data/model/evaluation and found no material issue. No executable code changed since those checks; live CI for 4f292c1 has not been verified this turn.
 - Logged retrieval smoke [20261026-210657-3f92149d](runs/20261026-210657-3f92149d.md): CPU FP32, width 32, 64 training/24 validation puzzles, 24 updates, wall 3.7700542919919826 seconds, process peak RSS 536.515625 MB. Source/checkpoint/entry-script digests, no split overlap, direct-edge targets and finite raw selected traces through 16 verified. This is an execution check, not a retrieval-learning result.
-- Aditya CPU tooling committed on `aditya/work`: `summarize_learning_failure` (validated diagnostic joins), `scripts/probe_binding.py` (surface + query-edge positive control), `plot_run` (no duplicate validation curves; optional `diagnostic_run_dir`); role triad in [failure-roles.md](failure-roles.md).
+- Aditya CPU tooling on `aditya/work`: `summarize_learning_failure` (diagnostic `source_run` + selected-step checks; training baseline class must match training counts), `scripts/probe_binding.py` (surface / shuffled-label / query-edge positive control), `plot_run` (deduped curves; optional `diagnostic_run_dir`); role triad in [failure-roles.md](failure-roles.md). Branch full suite: 53+ tests (see latest log).
 
 ## Completed request 016 and current finding
 

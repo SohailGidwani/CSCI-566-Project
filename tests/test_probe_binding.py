@@ -28,14 +28,18 @@ class ProbeBindingTests(unittest.TestCase):
             self.assertAlmostEqual(result['chance'], 1 / 6)
             counts = result['constant_baseline']['training_counts']
             self.assertEqual(result['constant_baseline']['class'], int(np.argmax(counts)))
-            for name in ['logistic', 'forest']:
-                metrics = result['probes']['surface'][name]
-                self.assertTrue(0.0 <= metrics['accuracy'] <= 1.0)
-                for key in ['accuracy', 'vs_chance', 'vs_constant_baseline']:
-                    self.assertTrue(math.isfinite(metrics[key]))
+            for family in ['surface', 'shuffled_label']:
+                for name in ['logistic', 'forest']:
+                    metrics = result['probes'][family][name]
+                    self.assertTrue(0.0 <= metrics['accuracy'] <= 1.0)
+                    for key in ['accuracy', 'vs_chance', 'vs_constant_baseline']:
+                        self.assertTrue(math.isfinite(metrics[key]))
             # Positive control: deterministic argmax of query-edge one-hot must be exact.
             self.assertEqual(result['probes']['positive_control']['deterministic_argmax']['accuracy'], 1.0)
             self.assertGreaterEqual(result['probes']['positive_control']['logistic']['accuracy'], 0.9)
+            self.assertGreaterEqual(
+                result['probes']['positive_control']['deterministic_argmax']['accuracy'],
+                result['probes']['surface']['logistic']['accuracy'])
             path = Path(tmp) / 'binding_probe.json'
             self.assertTrue(path.is_file())
             loaded = json.loads(path.read_text())

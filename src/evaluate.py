@@ -121,13 +121,37 @@ def _as_count_list(counts):
     return counts
 
 
+def _majority_class(counts):
+    """Training-selected class: argmax of counts; smallest index on ties."""
+    counts = _as_count_list(counts)
+    if not isinstance(counts, list) or len(counts) != 6:
+        return None
+    best, best_i = counts[0], 0
+    for i, value in enumerate(counts):
+        if value > best:
+            best, best_i = value, i
+    return best_i
+
+
 def _training_selected_provenance(baseline):
-    """Require explicit training-selection ownership; reject unlabeled baselines."""
-    selection = str(baseline.get('selection') or '')
-    has_counts = baseline.get('training_counts') is not None
-    if 'training' not in selection.lower() and not has_counts:
+    """Require training-selection ownership and class↔counts consistency."""
+    selection = str(baseline.get('selection') or '').strip().lower()
+    counts = baseline.get('training_counts')
+    if counts is None:
         return False
-    return True
+    counts = _as_count_list(counts)
+    if not isinstance(counts, list) or len(counts) != 6:
+        return False
+    if any(word in selection for word in ('validation', 'held-out', 'held out', 'test', 'not training')):
+        return False
+    if selection and 'training' not in selection:
+        return False
+    expected = _majority_class(counts)
+    try:
+        cls = int(baseline['class'])
+    except (TypeError, ValueError, KeyError):
+        return False
+    return expected is not None and cls == expected
 
 
 def _constant_baseline(info, analysis=None):
@@ -136,23 +160,31 @@ def _constant_baseline(info, analysis=None):
     if isinstance(baseline, dict) and 'class' in baseline and 'id_accuracy' in baseline:
         if not _training_selected_provenance(baseline):
             return None, ['constant_baseline']
-        out = {'class': baseline['class'], 'id_accuracy': baseline['id_accuracy'],
-               'selection': baseline.get('selection') or 'global training-answer counts; smallest class on ties'}
-        if 'training_counts' in baseline:
-            out['training_counts'] = _as_count_list(baseline['training_counts'])
+        out = {'class': int(baseline['class']), 'id_accuracy': baseline['id_accuracy'],
+               'selection': baseline.get('selection') or 'global training-answer counts; smallest class on ties',
+               'training_counts': _as_count_list(baseline['training_counts'])}
         return out, []
     if 'training_selected_constant_class' in analysis and 'training_selected_constant_id_accuracy' in analysis:
-        out = {'class': analysis['training_selected_constant_class'],
+        if 'training_answer_counts' not in analysis:
+            return None, ['constant_baseline']
+        counts = _as_count_list(analysis['training_answer_counts'])
+        expected = _majority_class(counts)
+        try:
+            cls = int(analysis['training_selected_constant_class'])
+        except (TypeError, ValueError):
+            return None, ['constant_baseline']
+        if expected is None or cls != expected:
+            return None, ['constant_baseline']
+        out = {'class': cls,
                'id_accuracy': analysis['training_selected_constant_id_accuracy'],
-               'selection': 'global training-answer counts; smallest class on ties'}
-        if 'training_answer_counts' in analysis:
-            out['training_counts'] = _as_count_list(analysis['training_answer_counts'])
+               'selection': 'global training-answer counts; smallest class on ties',
+               'training_counts': counts}
         return out, []
     return None, ['constant_baseline']
 
 
-def _validate_diagnostic(run_id, diagnostic_run_dir):
-    """Join a diagnostic only when it records this pilot as its source_run."""
+def _validate_diagnostic(run_id, pilot_metrics, diagnostic_run_dir):
+    """Join a diagnostic only with matching provenance and selected-step agreement."""
     diag_dir = Path(diagnostic_run_dir)
     metrics = _load_json(diag_dir/'metrics.json')
     record = _load_json(diag_dir/'run.json') if (diag_dir/'run.json').is_file() else {}
@@ -160,10 +192,30 @@ def _validate_diagnostic(run_id, diagnostic_run_dir):
         raise ValueError(f'Diagnostic run status is not ok: {record.get("status")!r}')
     if metrics.get('diagnostic') != 'selected_vs_final_checkpoint_replay':
         raise ValueError(f'Diagnostic type unsupported for join: {metrics.get("diagnostic")!r}')
-    source = metrics.get('source_run') or record.get('source_run')
+    metric_source = metrics.get('source_run')
+    record_source = record.get('source_run')
+    if metric_source is None and record_source is None:
+        raise ValueError('Diagnostic missing source_run in metrics.json and run.json')
+    if metric_source is not None and record_source is not None and metric_source != record_source:
+        raise ValueError(
+            f'Diagnostic source_run conflict: metrics={metric_source!r} run.json={record_source!r}')
+    source = metric_source if metric_source is not None else record_source
     if source != run_id:
         raise ValueError(
             f'Diagnostic source_run {source!r} does not match pilot run_id {run_id!r}; refusing silent join')
+    for name, pilot_info in (pilot_metrics.get('conditions') or {}).items():
+        diag_cond = (metrics.get('conditions') or {}).get(name) or {}
+        pilot_step = (pilot_info.get('selection') or {}).get('best_step')
+        diag_selected = diag_cond.get('selected') or {}
+        diag_step = diag_selected.get('step')
+        if pilot_step is not None and diag_step is not None and int(pilot_step) != int(diag_step):
+            raise ValueError(
+                f'Diagnostic selected step {diag_step} != pilot selected step {pilot_step} for {name}')
+        pilot_ckpt = pilot_info.get('checkpoint_id')
+        diag_ckpt = diag_selected.get('checkpoint_id')
+        if pilot_ckpt and diag_ckpt and pilot_ckpt != diag_ckpt:
+            raise ValueError(
+                f'Diagnostic selected checkpoint_id mismatch for {name}')
     return metrics
 
 
@@ -179,7 +231,7 @@ def summarize_learning_failure(run_dir, diagnostic_run_dir=None):
     if diagnostic_run_dir is not None:
         if not run_id:
             raise ValueError('Cannot join diagnostic without pilot run.json run_id')
-        diagnostic = _validate_diagnostic(run_id, diagnostic_run_dir)
+        diagnostic = _validate_diagnostic(run_id, metrics, diagnostic_run_dir)
 
     summary = {'run_id': run_id, 'stage': metrics.get('stage') or record.get('stage'),
                'conditions': {}}

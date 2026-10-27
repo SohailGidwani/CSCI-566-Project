@@ -1,4 +1,5 @@
 {
   "run_id": "fixture-mixed-diagnostic",
-  "status": "ok"
+  "status": "ok",
+  "source_run": "fixture-mixed-pilot"
 }

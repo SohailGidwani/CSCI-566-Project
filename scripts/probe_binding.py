@@ -110,11 +110,16 @@ def probe_binding(config, out_dir, member):
     constant_class, training_counts = training_constant_class(y_train)
     constant_accuracy = float((y_test == constant_class).mean())
 
-    surface, positive = {}, {}
+    surface, positive, shuffled = {}, {}, {}
+    rng = np.random.default_rng(config['seed'])
+    y_train_shuf = rng.permutation(y_train)
     for name in ['logistic', 'forest']:
         surface[name] = _probe_set(name, x_surface_train, y_train, x_surface_test, y_test,
                                    config['seed'], chance, constant_accuracy)
+        shuffled[name] = _probe_set(name, x_surface_train, y_train_shuf, x_surface_test, y_test,
+                                    config['seed'], chance, constant_accuracy)
         print(f'binding probe surface {name}: accuracy={surface[name]["accuracy"]:.4f}', flush=True)
+        print(f'binding probe shuffled-label {name}: accuracy={shuffled[name]["accuracy"]:.4f}', flush=True)
     # Positive control: one-hot query-edge features. Deterministic argmax must be exact;
     # logistic is the sklearn check (forest is omitted: min_samples_leaf fails on tiny n).
     det_pred = x_bind_test.argmax(axis=1)
@@ -143,7 +148,9 @@ def probe_binding(config, out_dir, member):
     result = dict(
         kind='descriptive_visible_probe',
         interpretation=('Surface = audit input_features (nuisance/leakage-style). '
-                        'Positive control = one-hot visible query-edge relation (must approach 1.0). '
+                        'Shuffled-label = same surface features with permuted train labels (negative control). '
+                        'Positive control = one-hot visible query-edge relation; deterministic argmax is '
+                        'exact by construction after the direct-edge gate, and logistic is a plumbing check. '
                         'Descriptive only; not leakage-gate clearance and not evidence about the '
                         'recurrent solver architecture. Direct-edge 400/400 on the real retrieval '
                         'run is from Sohail\'s logged review of saved tokens, not this probe.'),
@@ -172,7 +179,7 @@ def probe_binding(config, out_dir, member):
             'training_counts': training_counts,
             'held_out_accuracy': constant_accuracy,
         },
-        probes={'surface': surface, 'positive_control': positive},
+        probes={'surface': surface, 'shuffled_label': shuffled, 'positive_control': positive},
     )
 
     out = Path(out_dir)
