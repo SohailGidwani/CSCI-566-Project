@@ -1,0 +1,23 @@
+# Learning-failure roles (selected / final / training-selected baseline)
+
+Numbers below are produced by `src.evaluate.summarize_learning_failure` from committed run artifacts only. No checkpoints were reloaded and no new training was run. Final minibatch CE is never treated as selected-checkpoint or whole-pool accuracy. Pseudo-OOD remains descriptive and is not used here. Single-seed held-out ID differences at n≈400 are within roughly ±0.02 and are not significance claims.
+
+## Mixed-depth pilot + selected/final diagnostic
+
+- Pilot: [20261021-000948-0b8e5e48](runs/20261021-000948-0b8e5e48.md). Final replay: [20261024-213605-a0d7347c](runs/20261024-213605-a0d7347c.md). Joined via `diagnostic_run_dir` only after `source_run` matches the pilot `run_id`.
+- S3 / parallel — selected step 250: train cap-8 0.2991666793823242; ID cap-8 0.1550000011920929; ID cap-16 0.15000000596046448; selection CE 1.9152034521102905. Final step 2000: train cap-8 0.940833330154419; ID cap-8 0.17749999463558197; ID cap-16 0.1550000011920929. Training-selected constant baseline: **missing**.
+- Latin / sequential — selected step 250: train cap-8 0.29750001430511475; ID cap-8 0.17000000178813934; ID cap-16 0.16500000655651093; selection CE 1.879794955253601. Final step 2000: train cap-8 0.9574999809265137; ID cap-8 0.20000000298023224; ID cap-16 0.20749999582767487. Training-selected constant baseline: **missing**.
+- Interpretation: strong final training-pool fit with poor held-out ID; learning gate unmet. No predictive constant baseline was logged for this pair.
+
+## Data10k mixed-depth pilot
+
+- [20261026-201158-5295f871](runs/20261026-201158-5295f871.md); baselines from committed same-run `analysis.json` (training-selected counts only).
+- S3 / parallel — selected step 1000: train cap-8 0.1915999948978424; ID cap-8 0.17000000178813934; ID cap-16 0.17499999701976776; selection CE 1.793341040611267. Final whole-pool accuracy: **unevaluated** (final minibatch CE describes a different checkpoint and is not reported as accuracy here). Training-selected constant class 3 → held-out ID 0.1525000035762787 (selected ID is numerically above this constant by ~0.0175; within single-seed noise, not a significance claim).
+- Latin / sequential — selected step 1000: train cap-8 0.1624000072479248; ID cap-8 0.16249999403953552; ID cap-16 0.1599999964237213; selection CE 1.8032563924789429. Final whole-pool accuracy: **unevaluated**. Training-selected constant class 0 → held-out ID 0.20999999344348907 (selected ID does not beat this constant).
+- Interpretation: larger fixed-update pool did not establish reliable solver learning.
+
+## Depth-1 retrieval
+
+- [20261026-211304-27430798](runs/20261026-211304-27430798.md); full triad in `metrics.json`.
+- Parallel — selected step 250: train cap-8 0.28333333134651184; ID cap-8/cap-16 0.18000000715255737; selection CE 1.8831896781921387. Final step 2000: train cap-8 0.8799999952316284; ID cap-8 0.1850000023841858 (final.id_cap16 not logged as a scalar). Training-selected constant class 4 → held-out ID 0.20250000059604645.
+- Interpretation: training-pool fit without held-out retrieval advantage over the training-selected constant; no significance claim. The claim that direct visible-edge lookup matches all 400 held-out labels comes from Sohail’s logged retrieval review of saved tokens, not from `scripts/probe_binding.py`. Binding/generalization of the recurrent solver remains the open investigation.

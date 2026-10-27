@@ -11,6 +11,213 @@ from src.models.recurrent import RecurrentTransformer
 from src.runtime import ROOT, load_config, require_training_machine, require_smoke_limits, seed_all, select_device
 
 
+def _load_json(path):
+    return json.loads(Path(path).read_text())
+
+
+def _cap_accuracy(loops, cap):
+    if not loops or len(loops) < cap:
+        return None
+    return loops[cap - 1]
+
+
+def _put(dest, key, value, missing, label):
+    if value is None:
+        missing.append(label)
+    else:
+        dest[key] = value
+
+
+def _selected_from_metrics(info, analysis=None):
+    """Selected-checkpoint fields from a training metrics condition (+ optional analysis)."""
+    selected, missing = {}, []
+    analysis = analysis or {}
+    step = (info.get('selection') or {}).get('best_step')
+    if step is None:
+        step = analysis.get('selected_step')
+    _put(selected, 'step', step, missing, 'selected.step')
+
+    train = info.get('selected_checkpoint_train_accuracy')
+    if train is None:
+        train = info.get('train_accuracy')
+    if train is None:
+        train = analysis.get('selected_training_cap8')
+    if train is None:
+        train = _cap_accuracy(info.get('training_accuracy_by_loop'), 8)
+    _put(selected, 'train_cap8', train, missing, 'selected.train_cap8')
+
+    val = info.get('validation_id') or info.get('validation') or {}
+    loops = val.get('accuracy_by_loop') if isinstance(val, dict) else None
+    id8 = _cap_accuracy(loops, 8)
+    if id8 is None:
+        id8 = analysis.get('selected_id_cap8')
+    _put(selected, 'id_cap8', id8, missing, 'selected.id_cap8')
+
+    id16 = _cap_accuracy(loops, 16)
+    if id16 is None:
+        id16 = analysis.get('selected_id_cap16')
+    if id16 is not None:
+        selected['id_cap16'] = id16
+    else:
+        missing.append('selected.id_cap16')
+
+    ce = (info.get('selection') or {}).get('best_loss')
+    if ce is None:
+        ce = analysis.get('selected_id_ce')
+    if ce is not None:
+        selected['selection_ce'] = ce
+    else:
+        missing.append('selected.selection_ce')
+    return selected, missing
+
+
+def _selected_from_diagnostic(role):
+    selected, missing = {}, []
+    _put(selected, 'step', role.get('step'), missing, 'selected.step')
+    train_loops = (role.get('training') or {}).get('accuracy_by_loop')
+    id_loops = (role.get('validation_id') or {}).get('accuracy_by_loop')
+    _put(selected, 'train_cap8', _cap_accuracy(train_loops, 8), missing, 'selected.train_cap8')
+    _put(selected, 'id_cap8', _cap_accuracy(id_loops, 8), missing, 'selected.id_cap8')
+    id16 = _cap_accuracy(id_loops, 16)
+    if id16 is not None:
+        selected['id_cap16'] = id16
+    else:
+        missing.append('selected.id_cap16')
+    missing.append('selected.selection_ce')
+    return selected, missing
+
+
+def _final_from_checkpoint_fields(info):
+    final, missing = {'status': 'evaluated'}, []
+    _put(final, 'step', info.get('steps'), missing, 'final.step')
+    _put(final, 'train_cap8', info.get('final_checkpoint_train_accuracy'), missing, 'final.train_cap8')
+    _put(final, 'id_cap8', info.get('final_checkpoint_validation_accuracy'), missing, 'final.id_cap8')
+    # Scalar logger fields are cap-8 only; record the absent cap-16 explicitly.
+    missing.append('final.id_cap16')
+    return final, missing
+
+
+def _final_from_diagnostic(role):
+    final, missing = {'status': 'evaluated'}, []
+    _put(final, 'step', role.get('step'), missing, 'final.step')
+    train_loops = (role.get('training') or {}).get('accuracy_by_loop')
+    id_loops = (role.get('validation_id') or {}).get('accuracy_by_loop')
+    _put(final, 'train_cap8', _cap_accuracy(train_loops, 8), missing, 'final.train_cap8')
+    _put(final, 'id_cap8', _cap_accuracy(id_loops, 8), missing, 'final.id_cap8')
+    id16 = _cap_accuracy(id_loops, 16)
+    if id16 is not None:
+        final['id_cap16'] = id16
+    else:
+        missing.append('final.id_cap16')
+    return final, missing
+
+
+def _as_count_list(counts):
+    """Normalize training class counts to a length-6 list when possible."""
+    if isinstance(counts, list) and len(counts) == 6:
+        return [int(x) for x in counts]
+    if isinstance(counts, dict):
+        return [int(counts.get(str(i), counts.get(i, 0))) for i in range(6)]
+    return counts
+
+
+def _training_selected_provenance(baseline):
+    """Require explicit training-selection ownership; reject unlabeled baselines."""
+    selection = str(baseline.get('selection') or '')
+    has_counts = baseline.get('training_counts') is not None
+    if 'training' not in selection.lower() and not has_counts:
+        return False
+    return True
+
+
+def _constant_baseline(info, analysis=None):
+    analysis = analysis or {}
+    baseline = info.get('constant_baseline')
+    if isinstance(baseline, dict) and 'class' in baseline and 'id_accuracy' in baseline:
+        if not _training_selected_provenance(baseline):
+            return None, ['constant_baseline']
+        out = {'class': baseline['class'], 'id_accuracy': baseline['id_accuracy'],
+               'selection': baseline.get('selection') or 'global training-answer counts; smallest class on ties'}
+        if 'training_counts' in baseline:
+            out['training_counts'] = _as_count_list(baseline['training_counts'])
+        return out, []
+    if 'training_selected_constant_class' in analysis and 'training_selected_constant_id_accuracy' in analysis:
+        out = {'class': analysis['training_selected_constant_class'],
+               'id_accuracy': analysis['training_selected_constant_id_accuracy'],
+               'selection': 'global training-answer counts; smallest class on ties'}
+        if 'training_answer_counts' in analysis:
+            out['training_counts'] = _as_count_list(analysis['training_answer_counts'])
+        return out, []
+    return None, ['constant_baseline']
+
+
+def _validate_diagnostic(run_id, diagnostic_run_dir):
+    """Join a diagnostic only when it records this pilot as its source_run."""
+    diag_dir = Path(diagnostic_run_dir)
+    metrics = _load_json(diag_dir/'metrics.json')
+    record = _load_json(diag_dir/'run.json') if (diag_dir/'run.json').is_file() else {}
+    if record.get('status') not in (None, 'ok'):
+        raise ValueError(f'Diagnostic run status is not ok: {record.get("status")!r}')
+    if metrics.get('diagnostic') != 'selected_vs_final_checkpoint_replay':
+        raise ValueError(f'Diagnostic type unsupported for join: {metrics.get("diagnostic")!r}')
+    source = metrics.get('source_run') or record.get('source_run')
+    if source != run_id:
+        raise ValueError(
+            f'Diagnostic source_run {source!r} does not match pilot run_id {run_id!r}; refusing silent join')
+    return metrics
+
+
+def summarize_learning_failure(run_dir, diagnostic_run_dir=None):
+    """Emit selected/final/constant_baseline triad from logged run artifacts (no .pt / training)."""
+    run_dir = Path(run_dir)
+    record = _load_json(run_dir/'run.json') if (run_dir/'run.json').is_file() else {}
+    metrics = _load_json(run_dir/'metrics.json')
+    analysis_root = _load_json(run_dir/'analysis.json') if (run_dir/'analysis.json').is_file() else {}
+    analysis_conds = analysis_root.get('conditions', {}) if isinstance(analysis_root, dict) else {}
+    run_id = record.get('run_id')
+    diagnostic = None
+    if diagnostic_run_dir is not None:
+        if not run_id:
+            raise ValueError('Cannot join diagnostic without pilot run.json run_id')
+        diagnostic = _validate_diagnostic(run_id, diagnostic_run_dir)
+
+    summary = {'run_id': run_id, 'stage': metrics.get('stage') or record.get('stage'),
+               'conditions': {}}
+    for name, info in metrics.get('conditions', {}).items():
+        analysis = analysis_conds.get(name, {})
+        missing = []
+        # Selected: prefer training-run metrics; fall back to nested diagnostic role.
+        if 'selection' in info or 'selected_checkpoint_train_accuracy' in info or 'train_accuracy' in info:
+            selected, sel_missing = _selected_from_metrics(info, analysis)
+        elif isinstance(info.get('selected'), dict) and 'training' in info['selected']:
+            selected, sel_missing = _selected_from_diagnostic(info['selected'])
+        else:
+            selected, sel_missing = {}, ['selected.step', 'selected.train_cap8', 'selected.id_cap8',
+                                         'selected.id_cap16', 'selected.selection_ce']
+        missing.extend(sel_missing)
+
+        # Final: never treat final_minibatch_loss as accuracy or as the selected checkpoint.
+        diag_cond = (diagnostic or {}).get('conditions', {}).get(name, {}) if diagnostic else {}
+        if 'final_checkpoint_train_accuracy' in info or 'final_checkpoint_validation_accuracy' in info:
+            final, fin_missing = _final_from_checkpoint_fields(info)
+        elif isinstance(diag_cond.get('final'), dict) and 'training' in diag_cond['final']:
+            final, fin_missing = _final_from_diagnostic(diag_cond['final'])
+        elif isinstance(info.get('final'), dict) and 'training' in info['final']:
+            final, fin_missing = _final_from_diagnostic(info['final'])
+        else:
+            final, fin_missing = {'status': 'unevaluated'}, ['final.step', 'final.train_cap8', 'final.id_cap8']
+        missing.extend(fin_missing)
+
+        baseline, base_missing = _constant_baseline(info, analysis)
+        missing.extend(base_missing)
+
+        entry = {'selected': selected, 'final': final, 'missing': missing}
+        if baseline is not None:
+            entry['constant_baseline'] = baseline
+        summary['conditions'][name] = entry
+    return summary
+
+
 def diagnose_solver(config, run, member):
     """Replay selected/final checkpoints on identical training and ID examples."""
     if config['stage'] == 'smoke':

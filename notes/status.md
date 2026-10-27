@@ -1,6 +1,6 @@
-# Current state · 2026-10-26 · depth-1 retrieval overfits; learning gate unmet
+# Current state · 2026-10-26 · depth-1 retrieval overfits; learning gate unmet; Aditya CPU tooling on aditya/work
 
-- Session: Sohail Haresh Gidwani via Codex, continuing the confirmed lead session.
+- Session: Aditya Raj Vepamaninti via Claude Code on `aditya/work` (review-fix pass for failure roles / probe / plots). Lead compute session remains Sohail via Codex.
 - Current main/origin main: 4f292c129c47c7d224dbb0228eb4b81c3a70993c. Sohail committed/pushed the retrieval implementation and completed request 016. New result records, queue completion and outcome notes await their own commit. Agent Git writes remain restricted.
 - **Depths 7–12 remain sealed.** No halting, CLRS, arithmetic model run or broad sweep. Queue empty; no automatic follow-on job.
 
@@ -17,6 +17,7 @@
 - New separately validated retrieval task reuses shared successful prerequisite checks, current generator/encoder/model and the validation-monitored training path. Ordinary pilot depth/condition guards remain unchanged. All four targets are checked against the visible query-edge relation before training; only the parallel condition is trained because all tables coincide at depth 1. Selected/final checkpoints remain distinct; the final whole-training-pool accuracy and a training-selected global constant baseline are reported too. No metadata is added to model inputs.
 - Current full suite: 37 tests, 36 passed/one MPS-only skip, 27.828 seconds; /private/tmp/csci566-retrieval-tests.log. Targeted pilot/retrieval tests: 8 passed, 5.538 seconds. Independent review traced connected callers/data/model/evaluation and found no material issue. No executable code changed since those checks; live CI for 4f292c1 has not been verified this turn.
 - Logged retrieval smoke [20261026-210657-3f92149d](runs/20261026-210657-3f92149d.md): CPU FP32, width 32, 64 training/24 validation puzzles, 24 updates, wall 3.7700542919919826 seconds, process peak RSS 536.515625 MB. Source/checkpoint/entry-script digests, no split overlap, direct-edge targets and finite raw selected traces through 16 verified. This is an execution check, not a retrieval-learning result.
+- Aditya CPU tooling committed on `aditya/work`: `summarize_learning_failure` (validated diagnostic joins), `scripts/probe_binding.py` (surface + query-edge positive control), `plot_run` (no duplicate validation curves; optional `diagnostic_run_dir`); role triad in [failure-roles.md](failure-roles.md).
 
 ## Completed request 016 and current finding
 
@@ -31,7 +32,7 @@
 
 - **Sohail:** save/push reviewed 016 evidence, preserve pending ignored artifacts for manual Drive upload, and decide the next bounded input-binding investigation before more model training. No halting or larger composition budget yet. The old data10k final checkpoint's whole-pool accuracy remains unknown; 016 final whole-pool accuracy is measured above.
 - **Manaswi:** maintain paired/grouped data and same-output checks within a fixed Python/NetworkX environment. Support an agreed retrieval diagnostic; no map repair or ensemble change without versioning, coordination and renewed audit. A large main-study dataset budget remains unapproved.
-- **Aditya:** report mixed-depth and depth-1 failures with correct selected/final roles and training-selected baselines. Help investigate input binding/generalization using visible-only inputs; the deterministic direct-edge check already passes. Pseudo-OOD remains descriptive; no true-OOD tuning. Stopping comparisons wait for meaningful solver learning.
+- **Aditya:** role-normalized failure triad in [failure-roles.md](failure-roles.md); diagnostic joins require matching `source_run`; probe reports surface features vs query-edge positive control; plots dedupe `validation`/`validation_id`. Next: wait on Sohail’s binding-investigation decision before architecture changes; optional larger documented probe. Pseudo-OOD remains descriptive; no true-OOD tuning. Stopping comparisons wait for meaningful solver learning.
 - **Tyler:** maintain logger/queue/CPU CI and environment capture; coordinate environment pinning and pending artifact index. Latency/accelerator-memory measurement, arithmetic controls and CLRS go/no-go remain future work.
 - Blocker for halting/study expansion: composition solver-learning gate unmet; cause unknown. Even successful depth-1 retrieval cannot clear that gate. Single-seed fixed-budget failures do not rule out benefits from more data or optimization. The diagnostic-depth/condition decision is recorded in decisions.md; architecture, thresholds, caps, operators and generator are unchanged.
 - Artifacts: USC disables the Drive connector, so uploads are manual. Old uploaded batches remain frozen; current run notes truthfully say pending where applicable. Do not rewrite old run metadata for upload acknowledgments.
