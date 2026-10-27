@@ -67,7 +67,8 @@ def run_statistics(config, run):
                        group_overlap_train_validation=len(train_groups & validation_groups),
                        datasets={split: dataset_statistics(pairs) for split, pairs in datasets.items()})
     run.record['interpretation'] = 'Descriptive dataset statistics only; no model, no gate, no OOD depths.'
-    run.record['follow_ups'] = 'Use majority_rate_by_depth, not 1/6 alone, as the per-depth chance baseline when reading pilot accuracy.'
+    run.record['follow_ups'] = ('Uniform-random chance is 1/6; majority_rate_by_depth is a descriptive, post-hoc label share. '
+                              'Choose any predictive constant-class baseline on training data before evaluating held-out ID examples.')
     run.save()
     return run.metrics
 

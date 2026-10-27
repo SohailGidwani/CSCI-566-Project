@@ -1,0 +1,13 @@
+{
+  "condition_records": 2400,
+  "core_id_examples": 400,
+  "diagnostic": "validation_manifest_replay",
+  "manifest_replay_verified": true,
+  "manifest_sha256": "8c3dc8279c4fe5601c8fd82a98ce0db1ee9e45e2ff493b4e8d5daf362e65bffb",
+  "optimizer_steps": 0,
+  "pseudo_ood_examples": 200,
+  "reference_run": "20261021-000948-0b8e5e48",
+  "split": "ID_and_pseudo_OOD_data_only",
+  "stage": "pilot",
+  "validation_examples": 600
+}
