@@ -1,0 +1,5 @@
+config: configs/retrieval.yaml
+purpose: Isolate direct-edge relation retrieval from composition using depth-1-only graphs and one model because all four tables agree
+owner: Sohail Haresh Gidwani
+expected_wall_time: 5 minutes estimated including generation and evaluation; record actual wall time
+task: retrieval
