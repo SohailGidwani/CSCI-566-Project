@@ -16,6 +16,7 @@
 - Latest push-readiness smoke `20261021-011250-59631da4` is local too: eight later runs await upload. It ran in an isolated Git-eligible checkout; full run/note/source snapshot copied back with recorded provenance intact. The temporary checkout had no Git metadata, so its unavailable commit field is intentional.
 - Manaswi's onboarding smoke `20261021-155908-94931851` (MacBook Air M4, MPS via device auto) is local only and not in either upload bundle; location pending.
 - Manaswi's dataset statistics run `20261024-194130-1f8dcd6f` (CPU, no checkpoints) is local only; location pending.
+- Tyler's CPU latency smoke `20261028-170214-4dc35673` is local and awaits manual upload. It records bounded batch-1/batch-2 CPU smoke timings only; it is not an MPS latency result.
 
 ## Prepared next upload · 2026-10-21
 - Local `drive-upload-next/` contains exactly the eight newer run folders listed above plus `SHA256SUMS-20261021.txt` and `UPLOAD-20261021.md`: ten top-level items. Drag those contents into the existing Drive `artifacts` folder so run IDs sit directly under it.

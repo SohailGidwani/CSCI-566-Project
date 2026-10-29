@@ -1,0 +1,21 @@
+{
+  "cpu_threads": 6,
+  "deterministic_algorithms": false,
+  "hardware": {
+    "chip_type": "Apple M1 Pro",
+    "machine_name": "MacBook Pro",
+    "physical_memory": "16 GB"
+  },
+  "mps_available": false,
+  "mps_cpu_fallback_requested": "unset",
+  "packages": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1"
+  },
+  "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]"
+}

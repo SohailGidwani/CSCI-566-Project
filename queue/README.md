@@ -10,7 +10,7 @@ expected_wall_time: 2 minutes
 task: smoke
 ```
 
-Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `pilot`, `diagnose_solver`, `retrieval`, `binding`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
+Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `latency`, `pilot`, `diagnose_solver`, `retrieval`, `binding`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
 
 For requests 007/008, use Sohail's Mac Terminal with the Conda environment that reports MPS available:
 
@@ -21,6 +21,16 @@ python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani' --limit 1
 Run once for 007 (MPS smoke). Only after `DONE 007-mps-smoke.yaml` and `{'done': 1, 'failed': 0}`, repeat the same command for 008 (500 measured calibration steps after 20 warm-up steps). Both configs explicitly require MPS. Do not run the whole queue together: the runner continues to later requests after a failure. If either fails, inspect its run note and fix the failure before proceeding; completed filenames cannot be reused.
 
 The logger saves device, package versions, config, source snapshot, metrics and a run note automatically. Calibration measures a repeated preloaded batch and synchronized training steps; it excludes data generation and does not measure validation accuracy or peak accelerator memory. Use its actual timing before choosing a solver training budget. Depths 7–12 remain sealed.
+
+For a real latency request, use `configs/latency.yaml` with task `latency` and run it on Sohail's M4 Pro. It warms up 20 calls, then measures 100 synchronized fixed-policy inference calls for batch sizes 1 and 32 at caps 8 and 16. Batch-1 p50/p95 latency and batched examples/second are recorded in the automatically generated run note. Weights are seeded random initialization, so the result is an architecture/hardware timing measurement, not trained-checkpoint latency or model quality. Do not interpret it as peak accelerator memory. `configs/latency_smoke.yaml` is a bounded CPU-only integration check; use `python3 -m scripts.latency --config configs/latency_smoke.yaml --member 'Tyler Davis'` locally. No latency request is prequeued; add a new unique request only after the existing queue handoff is cleared. Request template:
+
+```yaml
+config: configs/latency.yaml
+purpose: MPS batch-1 latency and batched-throughput benchmark
+owner: Tyler Davis
+expected_wall_time: 5 minutes estimated
+task: latency
+```
 
 Request 009 is the first solver pilot: 2,000 steps per core condition, train depths 1–4, validate every 250 steps, select by cap-8 depths-1–4 validation CE. Depths 5–6 are reported separately after selection. It requires the successful, source-matched evidence listed in configs/pilot.yaml. Best `<condition>.pt` checkpoints support evaluation/warm-start; `<condition>-last.pt` stores final model/optimizer/RNG state. Full selected-checkpoint validation logits and raw halting outputs through loop 16 go in ignored `traces/`. `execution_passed` means the job finished; convergence is not certified. For CPU integration, the same `pilot` task accepts bounded configs/smoke.yaml without real-run evidence.
 
