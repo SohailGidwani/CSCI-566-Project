@@ -61,6 +61,10 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
 - Final checkpoint step 2000: whole-training-pool cap-8 accuracy 0.8799999952316284; held-out ID cap-8 0.1850000023841858, ID CE 3.9428937435150146. Global constant class 4, selected using training counts alone, has held-out ID accuracy 0.20250000059604645.
 - Interpretation: substantial training-pool fit with poor held-out retrieval, without any multi-edge composition requirement. Neither selected nor final model demonstrates an advantage over the training-selected constant baseline; no significance claim from this single seed. Inspect input binding/generalization before another solver or halting run. This does not identify the root cause or prove the architecture cannot learn.
 
+## Role-normalized failure triad (Aditya tooling)
+
+- See [failure-roles.md](failure-roles.md) for selected vs final vs training-selected constant baselines on the mixed-depth pilot+diagnostic, data10k pilot, and depth-1 retrieval runs. Produced by `summarize_learning_failure` from logged artifacts only; no new model results.
+
 ## Pilot · ID · input-binding probe preflight and integration only
 - [Input-only preflight 20261026-214036-37fcd712](runs/20261026-214036-37fcd712.md): CPU wall 31.17165366600966 seconds, process peak RSS 278.875 MB; exact replay of 1600 source puzzles and independently checked targets for 640 probe inputs. Zero model executions and optimizer steps. Neural sensitivity remains unmeasured here.
 - [CPU integration 20261026-214232-aa4a869b](runs/20261026-214232-aa4a869b.md): wall 2.308047833997989 seconds, process peak RSS 271.734375 MB; 16 cases per split, fixed cap 8, zero optimizer steps, existing width-32 selected/final smoke checkpoints. Execution/provenance checks only; these weak smoke models do not diagnose the real width-128 solver's failure. Real request 017 remains pending.

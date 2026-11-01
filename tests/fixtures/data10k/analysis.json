@@ -1,0 +1,38 @@
+{
+  "conditions": {
+    "parallel": {
+      "selected_step": 1000,
+      "selected_training_cap8": 0.1915999948978424,
+      "selected_id_cap8": 0.17000000178813934,
+      "selected_id_cap16": 0.17499999701976776,
+      "selected_id_ce": 1.793341040611267,
+      "training_selected_constant_class": 3,
+      "training_selected_constant_id_accuracy": 0.1525000035762787,
+      "training_answer_counts": {
+        "0": 1700,
+        "1": 1668,
+        "2": 1638,
+        "3": 1709,
+        "4": 1646,
+        "5": 1639
+      }
+    },
+    "sequential": {
+      "selected_step": 1000,
+      "selected_training_cap8": 0.1624000072479248,
+      "selected_id_cap8": 0.16249999403953552,
+      "selected_id_cap16": 0.1599999964237213,
+      "selected_id_ce": 1.8032563924789429,
+      "training_selected_constant_class": 0,
+      "training_selected_constant_id_accuracy": 0.20999999344348907,
+      "training_answer_counts": {
+        "0": 1717,
+        "1": 1680,
+        "2": 1600,
+        "3": 1705,
+        "4": 1612,
+        "5": 1686
+      }
+    }
+  }
+}

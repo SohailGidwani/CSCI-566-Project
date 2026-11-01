@@ -1,0 +1,85 @@
+{
+  "stage": "retrieval",
+  "diagnostic": "retrieval",
+  "split": "ID",
+  "execution_passed": true,
+  "conditions": {
+    "parallel": {
+      "steps": 2000,
+      "selection": {
+        "best_loss": 1.8831896781921387,
+        "best_step": 250,
+        "depths": [
+          1
+        ],
+        "metric": "cap8_ID_validation_cross_entropy"
+      },
+      "selected_checkpoint_train_accuracy": 0.28333333134651184,
+      "train_accuracy": 0.28333333134651184,
+      "training_accuracy_by_loop": [
+        0.2658333480358124,
+        0.28083333373069763,
+        0.28083333373069763,
+        0.2775000035762787,
+        0.2783333361148834,
+        0.27916666865348816,
+        0.2775000035762787,
+        0.28333333134651184
+      ],
+      "validation_id": {
+        "accuracy_by_loop": [
+          0.18000000715255737,
+          0.17499999701976776,
+          0.19249999523162842,
+          0.18250000476837158,
+          0.18250000476837158,
+          0.18000000715255737,
+          0.17499999701976776,
+          0.18000000715255737,
+          0.17749999463558197,
+          0.18000000715255737,
+          0.18000000715255737,
+          0.18000000715255737,
+          0.18000000715255737,
+          0.18250000476837158,
+          0.18000000715255737,
+          0.18000000715255737
+        ],
+        "examples": 400
+      },
+      "final_checkpoint_train_accuracy": 0.8799999952316284,
+      "final_checkpoint_validation_accuracy": 0.1850000023841858,
+      "final_minibatch_loss": 0.312523752450943,
+      "final_loss": 0.312523752450943,
+      "constant_baseline": {
+        "class": 4,
+        "id_accuracy": 0.20250000059604645,
+        "selection": "global training-answer counts; smallest class on ties",
+        "training_counts": [
+          204,
+          207,
+          175,
+          205,
+          208,
+          201
+        ]
+      },
+      "progress": [
+        {
+          "loss": 1.681036114692688,
+          "step": 250,
+          "validation_accuracy": 0.18000000715255737,
+          "validation_examples": 400,
+          "validation_loss": 1.8831896781921387
+        },
+        {
+          "loss": 0.312523752450943,
+          "step": 2000,
+          "validation_accuracy": 0.1850000023841858,
+          "validation_examples": 400,
+          "validation_loss": 3.9428937435150146
+        }
+      ]
+    }
+  }
+}
