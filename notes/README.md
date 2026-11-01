@@ -3,7 +3,7 @@
 - Start: read this file, [status](status.md), and the latest `log/YYYY-MM-DD.md`. Ask which member the session serves. Use that member's name and “via Codex” or “via Claude Code” in logs.
 - After meaningful changes append time, member, files, exact commands and outcomes, commit SHA, and next step to the daily log. Never rewrite earlier entries.
 - Every audit, training, evaluation, calibration, failed, or killed run gets `runs/<run_id>.md`. Include purpose, owner, status, exact command, resolved config path, commit, seed, device, dtype, wall time, peak memory, metrics copied from `runs/<run_id>/metrics.json`, interpretation, and follow-ups.
-- [results](results.md): measured numbers only, linked to run notes and labeled pilot/final and ID/pseudo-OOD/OOD. Never copy illustrative charts. No OOD results before protocol freeze.
+- [results](results.md): measured numbers only, linked to run notes and labeled pilot/final and ID/pseudo-OOD/OOD. Never copy illustrative charts. No OOD results before protocol freeze. [failure-roles.md](failure-roles.md): selected/final/training-selected-baseline triad for learning failures.
 - [decisions](decisions.md): dated deviations, reasons, alternatives, decision maker. [data](data.md): generator versions, table hashes, and audit outcomes.
 - [artifacts](artifacts.md): recommended shared-drive layout and actual upload status.
 - Implementation ledgers: [first milestone](milestone-plan.md), [bounded solver pilot](pilot-plan.md), [solver diagnostic](solver-diagnostic-plan.md), [depth-1 retrieval](retrieval-plan.md), [input-binding investigation](binding-plan.md).

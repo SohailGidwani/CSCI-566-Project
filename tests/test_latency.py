@@ -6,17 +6,19 @@ from unittest.mock import patch
 
 import torch
 
-from scripts.latency import benchmark_latency, run_latency
+from scripts.latency import benchmark_latency as script_benchmark_latency, run_latency
 from scripts.run_queue import run_pending
+from src.evaluate import benchmark_latency
 from src.models.recurrent import RecurrentTransformer
 from src.runtime import load_config
 
 
 class LatencyTests(unittest.TestCase):
-    def test_benchmark_latency_reports_batch_one_percentiles_and_throughput(self):
+    def test_public_evaluate_benchmark_latency_cpu_regression(self):
         model = RecurrentTransformer(8, 2, 16, 0.0).eval()
         tokens = torch.zeros((1, 100), dtype=torch.int64)
-        result = benchmark_latency(model, tokens, cap=1, warmup=1, repeats=3)
+        result = benchmark_latency(model, tokens, policy='fixed', cap=1, warmup=1, repeats=3)
+        self.assertIs(script_benchmark_latency, benchmark_latency)
         self.assertEqual(result['batch_size'], 1)
         self.assertEqual(result['cap'], 1)
         self.assertGreater(result['latency_ms_p50'], 0)

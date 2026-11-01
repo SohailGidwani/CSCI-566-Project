@@ -1,0 +1,129 @@
+{
+  "chance": 0.16666666666666666,
+  "constant_baseline": {
+    "class": 1,
+    "held_out_accuracy": 0.2916666666666667,
+    "selection": "global training-answer counts; smallest class on ties",
+    "training_counts": [
+      11,
+      13,
+      10,
+      11,
+      12,
+      7
+    ]
+  },
+  "device": "cpu",
+  "direct_edge_gate": {
+    "passed": true,
+    "rule": "unique visible source\u2192target edge relation equals every table target",
+    "targets_checked": 352
+  },
+  "dtype": "float64 (scikit-learn)",
+  "feature_contract": {
+    "positive_control": "one-hot of unique visible query-edge relation (6-d)",
+    "surface": "visible input only via src.audit.input_features (180-d)"
+  },
+  "generator_version": "degree-matched-flow-v3",
+  "held_out_examples": 24,
+  "held_out_groups": 24,
+  "interpretation": "Surface = audit input_features (nuisance/leakage-style). Shuffled-label = same surface features with permuted train labels (negative control). Positive control = one-hot visible query-edge relation; deterministic argmax is exact by construction after the direct-edge gate, and logistic is a plumbing check. Descriptive only; not leakage-gate clearance and not evidence about the recurrent solver architecture. Direct-edge 400/400 on the real retrieval run is from Sohail's logged review of saved tokens, not this probe.",
+  "kind": "descriptive_visible_probe",
+  "member": "Aditya Raj Vepamaninti",
+  "probes": {
+    "positive_control": {
+      "deterministic_argmax": {
+        "accuracy": 1.0,
+        "accuracy_by_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0
+        },
+        "vs_chance": 0.8333333333333334,
+        "vs_constant_baseline": 0.7083333333333333
+      },
+      "logistic": {
+        "accuracy": 1.0,
+        "accuracy_by_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0
+        },
+        "vs_chance": 0.8333333333333334,
+        "vs_constant_baseline": 0.7083333333333333
+      }
+    },
+    "shuffled_label": {
+      "forest": {
+        "accuracy": 0.25,
+        "accuracy_by_class": {
+          "0": 0.0,
+          "1": 0.2857142857142857,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5714285714285714,
+          "5": 0.0
+        },
+        "vs_chance": 0.08333333333333334,
+        "vs_constant_baseline": -0.041666666666666685
+      },
+      "logistic": {
+        "accuracy": 0.20833333333333334,
+        "accuracy_by_class": {
+          "0": 0.0,
+          "1": 0.42857142857142855,
+          "2": 0.25,
+          "3": 0.0,
+          "4": 0.14285714285714285,
+          "5": 0.0
+        },
+        "vs_chance": 0.041666666666666685,
+        "vs_constant_baseline": -0.08333333333333334
+      }
+    },
+    "surface": {
+      "forest": {
+        "accuracy": 0.2916666666666667,
+        "accuracy_by_class": {
+          "0": 0.0,
+          "1": 0.42857142857142855,
+          "2": 0.25,
+          "3": 0.0,
+          "4": 0.42857142857142855,
+          "5": 0.0
+        },
+        "vs_chance": 0.12500000000000003,
+        "vs_constant_baseline": 0.0
+      },
+      "logistic": {
+        "accuracy": 0.20833333333333334,
+        "accuracy_by_class": {
+          "0": 0.0,
+          "1": 0.2857142857142857,
+          "2": 0.0,
+          "3": 0.5,
+          "4": 0.2857142857142857,
+          "5": 0.0
+        },
+        "vs_chance": 0.041666666666666685,
+        "vs_constant_baseline": -0.08333333333333334
+      }
+    }
+  },
+  "seed": 566,
+  "split_overlap": 0,
+  "train_depths": [
+    1
+  ],
+  "train_examples": 64,
+  "train_groups": 64,
+  "validation_depths": [
+    1
+  ]
+}
