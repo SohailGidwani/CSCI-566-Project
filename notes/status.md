@@ -1,13 +1,16 @@
-# Current state · 2026-11-01 · latency entry point integrated; review pending
+# Current state · 2026-11-03 · add/sub requests pending; latency review pending
 
-- Session: Tyler Davis via Codex, continuing latency-code review fixes.
+- Session: Tyler Davis via Codex, add/sub queue preparation and workspace reconciliation; latency review remains pending.
+- Workspace: branch `tyler/latency-benchmark` at `c1da7faf182390244ea07b65a7a36179f156e71f`, matching `origin/tyler/latency-benchmark`; arithmetic implementation/config/queue/docs changes are present but uncommitted. No run artifacts newer than CPU latency smoke 20261028-170214-4dc35673 are present.
 - Current `origin/main`: `92bb28bda87d716e52db580dd933ce75233ed40f` includes Aditya's reviewed evaluation/plotting PR. Merge commit `34979f9c775e4a7a15b4cd475e663726df3ba843` integrates it into `tyler/latency-benchmark` and contains the latency API fix. The status-file overlap was resolved while retaining main's evaluation summaries, replay, binding, and plotting paths. Branch head `a66b0df` is pushed to origin for another review.
 - Public `src.evaluate.benchmark_latency(model, tokens, policy, cap, warmup=20, repeats=100)` now owns the synchronized fixed-policy benchmark. `scripts/latency.py` imports it; the CPU regression test calls the public entry point and confirms the script uses the same callable.
 - After integration, the full CPU suite passed: 67 tests, 66 passed/one MPS-only skip, 43.966 seconds. No new timing result, real latency request, or MPS job was started. Existing CPU random-initialization latencies remain integration evidence only.
+- After arithmetic implementation/tests, the full CPU suite passed 71 tests: 70 passed, one MPS-only skip, 44.038 seconds. This adds CPU validation/queue-dispatch/analysis coverage; it did not launch an MPS or real training job.
 - Latency CLI/queue dispatch, MPS and bounded CPU configs, queue documentation, and CPU smoke run [20261028-170214-4dc35673](runs/20261028-170214-4dc35673.md) are already present on the branch. The smoke run's random-initialization CPU timings remain integration evidence only; no new timing result is requested.
-- Existing MPS calibration [20261020-234554-3b19a205](runs/20261020-234554-3b19a205.md) remains the latest valid calibration. No calibration or latency MPS job was started. Queue/017 remains pending until its handoff is cleared; no new real request is queued.
+- Existing MPS calibration [20261020-234554-3b19a205](runs/20261020-234554-3b19a205.md) remains the latest valid calibration. No calibration or latency MPS job was started. Queue requests 017, 018 and 019 are all pending; 017's binding handoff must be refreshed/cleared first. Requests 018/019 then run separately on Sohail's M4 Pro.
+- Arithmetic control prep: `configs/arithmetic_add.yaml` and `configs/arithmetic_sub.yaml` use the 10k pilot protocol with one operator each; new `arithmetic` queue task validates the existing prerequisites. Requests 018/019 are staged after 017. Config/prerequisite checks passed in `.venv`; no training was started. `scripts/analyze_decoy.py` compares selected checkpoint accuracy only and explicitly leaves adaptive decoy compute unavailable.
 - Merged main's evaluation/plotting tooling and run summaries are preserved. Its binding probe review fixes require mandatory Run logging, verified replay and selected/final checkpoint joins, nonnegative integer counts, and no unsupported uncertainty claim.
-- **Depths 7–12 remain sealed.** No halting/CLRS/arithmetic model run or broad sweep.
+- **Depths 7–12 remain sealed.** No halting/CLRS model run or broad sweep. Requests 018/019 are non-halting controls only.
 
 ## What works and what remains unresolved
 
@@ -32,11 +35,11 @@
 
 - configs/binding.yaml probes selected/final 016 checkpoints on the first 64 training/64 held-out ID cases in source-bank order, fixed cap 8. No selection by labels/predictions. Report accuracy, paired prediction agreement, mean probability total variation and target-change fraction separately by split/role; ignored traces retain inputs/targets/logits/raw head outputs. Inherited training.steps=2000 describes the source budget; this task performs zero updates.
 - Deferred handoff: refresh `/private/tmp/csci566-start-binding-probe.sh` (or successor) after this integrated PR lands; preserve existing preflight/smoke records as historical evidence; do not rewrite their source fingerprints.
-- Two-minute request runtime is an estimate. Real checkpoint intervention predictions are unmeasured. No new training/calibration/encoder ablation is queued; unchanged model/shape plus zero updates require no new training calibration. A future architecture/shape change needs an explicit decision and applicable fresh checks.
+- Two-minute request runtime is an estimate. Real checkpoint intervention predictions are unmeasured. Binding request 017 is zero-update; arithmetic training requests 018/019 are separate controlled jobs, not part of the binding probe. Unchanged binding model/shape requires no new training calibration; a future architecture/shape change needs an explicit decision and applicable fresh checks.
 
 ## Next steps per owner, blockers and limits
 
-- **Sohail:** after this PR lands, refresh the evaluation handoff and execute 017; preserve pending ignored artifacts for manual Drive upload; halting stays deferred.
+- **Sohail:** refresh the evaluation handoff and execute 017 first; preserve pending ignored artifacts for manual Drive upload. Then execute 018/019 one at a time if source-matched prerequisite validation still passes; compare their run directories with `scripts/analyze_decoy.py`. Halting stays deferred.
 - **Manaswi:** maintain paired/grouped generator and fixed-environment replay; support visible-only transformation/data checks. No map repair, generator-version change or large final dataset budget approved.
 - **Aditya:** review fixes on this branch (Run-logged probe, diagnostic join hardening, count validation, no unmeasured uncertainty claims). Role summaries/plots/shallow-feature probe complement the pending trained-checkpoint intervention probe. Keep summaries tied to verified source/final checkpoint identity; interpret later paired sensitivity separately by split/checkpoint; keep true OOD sealed.
 - **Tyler:** await Sohail's review of `tyler/latency-benchmark` before merge. Real MPS timing remains Sohail's responsibility; request 017 must be cleared before adding a real latency request.

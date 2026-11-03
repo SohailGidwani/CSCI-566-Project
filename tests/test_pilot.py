@@ -237,3 +237,40 @@ class PilotTests(unittest.TestCase):
         config = load_config('configs/retrieval.yaml')
         with self.assertRaises(PermissionError):
             train.run_training(config, None, 'Tyler Davis', task='retrieval')
+
+    def test_arithmetic_requires_one_add_or_sub_condition_and_matching_pilot_depths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = self.evidence_fixture(root)
+            config['stage'] = 'arithmetic'
+            config['conditions'] = ['add']
+            train.validate_arithmetic(config, root)
+            config['conditions'] = ['sub']
+            train.validate_arithmetic(config, root)
+            for mutation in (
+                lambda c: c.update(conditions=['add', 'sub']),
+                lambda c: c.update(conditions=['parallel']),
+                lambda c: c.update(stage='pilot'),
+                lambda c: c['data'].update(train_depths=[1, 2, 3, 4, 5]),
+                lambda c: c['data'].update(validation_depths=[1, 2, 3, 4]),
+                lambda c: c['training'].update(fixed_horizon=8),
+                lambda c: c['training'].update(check_every=0),
+            ):
+                bad = copy.deepcopy(config)
+                mutation(bad)
+                with self.subTest(config=bad), self.assertRaises(ValueError):
+                    train.validate_arithmetic(bad, root)
+
+    def test_arithmetic_queue_request_is_accepted_without_starting_training(self):
+        from scripts.run_queue import run_pending
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'queue').mkdir()
+            (root/'queue/arithmetic.yaml').write_text(yaml.safe_dump(dict(
+                config='configs/arithmetic_add.yaml', purpose='queue dispatch regression', owner='Tyler Davis',
+                expected_wall_time='test only', task='arithmetic')))
+            dispatched = []
+            totals = run_pending(root, 'Tyler Davis', limit=1,
+                                 execute=lambda task, config, run, member: dispatched.append((task, config['stage'], config['conditions'])))
+            self.assertEqual(totals, {'done': 1, 'failed': 0})
+            self.assertEqual(dispatched, [('arithmetic', 'arithmetic', ['add'])])
