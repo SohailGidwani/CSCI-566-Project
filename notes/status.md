@@ -1,7 +1,7 @@
 # Current state · 2026-11-03 · add/sub requests pending; latency review pending
 
 - Session: Tyler Davis via Codex, add/sub queue preparation and workspace reconciliation; latency review remains pending.
-- Workspace: arithmetic implementation/config/queue/docs/tests committed as `69077e7` on `tyler/latency-benchmark`; push is still pending. No run artifacts newer than CPU latency smoke 20261028-170214-4dc35673 are present.
+- Workspace: arithmetic implementation/config/queue/docs/tests are committed as `69077e7` and pushed to `origin/tyler/latency-benchmark`; validation/status commit `982856b` is also pushed. No run artifacts newer than CPU latency smoke 20261028-170214-4dc35673 are present.
 - Current `origin/main`: `92bb28bda87d716e52db580dd933ce75233ed40f` includes Aditya's reviewed evaluation/plotting PR. Merge commit `34979f9c775e4a7a15b4cd475e663726df3ba843` integrates it into `tyler/latency-benchmark` and contains the latency API fix. The status-file overlap was resolved while retaining main's evaluation summaries, replay, binding, and plotting paths. Branch head `a66b0df` is pushed to origin for another review.
 - Public `src.evaluate.benchmark_latency(model, tokens, policy, cap, warmup=20, repeats=100)` now owns the synchronized fixed-policy benchmark. `scripts/latency.py` imports it; the CPU regression test calls the public entry point and confirms the script uses the same callable.
 - After integration, the full CPU suite passed: 67 tests, 66 passed/one MPS-only skip, 43.966 seconds. No new timing result, real latency request, or MPS job was started. Existing CPU random-initialization latencies remain integration evidence only.
