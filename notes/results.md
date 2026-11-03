@@ -67,4 +67,7 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
 
 ## Pilot · ID · input-binding probe preflight and integration only
 - [Input-only preflight 20261026-214036-37fcd712](runs/20261026-214036-37fcd712.md): CPU wall 31.17165366600966 seconds, process peak RSS 278.875 MB; exact replay of 1600 source puzzles and independently checked targets for 640 probe inputs. Zero model executions and optimizer steps. Neural sensitivity remains unmeasured here.
-- [CPU integration 20261026-214232-aa4a869b](runs/20261026-214232-aa4a869b.md): wall 2.308047833997989 seconds, process peak RSS 271.734375 MB; 16 cases per split, fixed cap 8, zero optimizer steps, existing width-32 selected/final smoke checkpoints. Execution/provenance checks only; these weak smoke models do not diagnose the real width-128 solver's failure. Real request 017 remains pending.
+- [CPU integration 20261026-214232-aa4a869b](runs/20261026-214232-aa4a869b.md): wall 2.308047833997989 seconds, process peak RSS 271.734375 MB; 16 cases per split, fixed cap 8, zero optimizer steps, existing width-32 selected/final smoke checkpoints. Execution/provenance checks only; these weak smoke models do not diagnose the real width-128 solver's failure. At the time of this smoke, real request 017 remained pending.
+
+## Status update · 2026-11-03
+- Request 017 is reported complete locally as runs 20261103-131355-6ce73048 and cached-trace verification 20261103-131722-8d8e0889. The evidence records/notes are expected in a separate push and are not yet available here, so no additional metrics are copied into this measured-results ledger yet.
