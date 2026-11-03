@@ -26,3 +26,6 @@
 ## Connection history
 - The Google Drive plugin is disabled by the USC administrator; it remains unavailable. No Google Drive desktop mount was present.
 - Sohail uploaded by drag and drop. The browser-native read-only check confirms the folder listing and completion notification; no connector is required for that check.
+
+## 2026-11-03 · binding probe artifacts awaiting manual upload
+- New real MPS run `20261103-131355-6ce73048` and CPU cached-verification run `20261103-131722-8d8e0889` are local; manual Drive upload remains pending. Preserve original source checkpoints in 20261026-211304-27430798. New 017 traces/source snapshot and verification source/entry script stay ignored; small configs/environment/metrics/run records and notes belong in Git. No existing uploaded snapshot or raw run metadata was rewritten for upload bookkeeping.

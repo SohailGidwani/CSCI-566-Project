@@ -1,0 +1,5 @@
+config: configs/binding.yaml
+purpose: Investigate edge binding with fixed visible-input interventions on selected and final depth-1 checkpoints; zero optimizer updates
+owner: Sohail Haresh Gidwani
+expected_wall_time: 2 minutes estimated for source replay and MPS inference; record actual wall time
+task: binding

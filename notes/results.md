@@ -68,3 +68,17 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
 ## Pilot · ID · input-binding probe preflight and integration only
 - [Input-only preflight 20261026-214036-37fcd712](runs/20261026-214036-37fcd712.md): CPU wall 31.17165366600966 seconds, process peak RSS 278.875 MB; exact replay of 1600 source puzzles and independently checked targets for 640 probe inputs. Zero model executions and optimizer steps. Neural sensitivity remains unmeasured here.
 - [CPU integration 20261026-214232-aa4a869b](runs/20261026-214232-aa4a869b.md): wall 2.308047833997989 seconds, process peak RSS 271.734375 MB; 16 cases per split, fixed cap 8, zero optimizer steps, existing width-32 selected/final smoke checkpoints. Execution/provenance checks only; these weak smoke models do not diagnose the real width-128 solver's failure. Real request 017 remains pending.
+
+## Pilot · ID · depth-1 input-binding checkpoint probe
+- [017: 20261103-131355-6ce73048](runs/20261103-131355-6ce73048.md): MPS FP32, selected step 250/final step 2000 from retrieval source 20261026-211304-27430798; first 64 training and 64 held-out ID cases, cap 8, zero optimizer updates, exact manifest replay. Execution passed; total wall 31.766644207993522 seconds, process peak RSS 334.6875 MB (not accelerator peak or isolated inference latency). These are subsets, not whole-training/400-case held-out accuracies.
+
+| Checkpoint / subset | Original accuracy | Edge-order prediction agreement | Entity-name prediction agreement | Queried-label new-target accuracy | Queried-label prediction agreement |
+|---|---:|---:|---:|---:|---:|
+| selected / training | 0.234375 | 0.546875 | 0.765625 | 0.1875 | 0.890625 |
+| selected / validation_id | 0.28125 | 0.484375 | 0.71875 | 0.21875 | 0.921875 |
+| final / training | 0.90625 | 0.265625 | 0.28125 | 0.0625 | 0.9375 |
+| final / validation_id | 0.21875 | 0.25 | 0.421875 | 0.234375 | 0.90625 |
+
+- [Cached-trace verification 20261103-131722-8d8e0889](runs/20261103-131722-8d8e0889.md): CPU only, zero model executions; source hashes/checkpoint IDs/source subset identity/independent targets/finite traces and every paired metric verified. Selected unchanged ID outputs reproduce the source cache exactly on this subset: prediction agreement 1.0, maximum logit difference 0.0.
+- Paired final-training counts copied from the verification run: original correct 58/64; queried-label change correct 4/64; prediction unchanged 60/64 despite all new gold targets; among originally correct cases, 54 retain the old prediction. Strong presentation/name sensitivity and weak response to queried-label edits are consistent with memorization, without identifying an exclusive cause.
+- Distractor-position confound remains: relevant-versus-distractor response differences do not isolate relevance. One pilot checkpoint pair and small fixed subsets do not establish reliable generalization or a significance claim. Solver-learning gate remains unmet; keep arithmetic training/halting deferred pending a controlled depth-1 binding-ablation proposal. No true OOD evaluated.
