@@ -61,6 +61,52 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
 - Final checkpoint step 2000: whole-training-pool cap-8 accuracy 0.8799999952316284; held-out ID cap-8 0.1850000023841858, ID CE 3.9428937435150146. Global constant class 4, selected using training counts alone, has held-out ID accuracy 0.20250000059604645.
 - Interpretation: substantial training-pool fit with poor held-out retrieval, without any multi-edge composition requirement. Neither selected nor final model demonstrates an advantage over the training-selected constant baseline; no significance claim from this single seed. Inspect input binding/generalization before another solver or halting run. This does not identify the root cause or prove the architecture cannot learn.
 
+## Role-normalized failure triad (Aditya tooling)
+
+- See [failure-roles.md](failure-roles.md) for selected vs final vs training-selected constant baselines on the mixed-depth pilot+diagnostic, data10k pilot, and depth-1 retrieval runs. Produced by `summarize_learning_failure` from logged artifacts only; no new model results.
+
 ## Pilot · ID · input-binding probe preflight and integration only
 - [Input-only preflight 20261026-214036-37fcd712](runs/20261026-214036-37fcd712.md): CPU wall 31.17165366600966 seconds, process peak RSS 278.875 MB; exact replay of 1600 source puzzles and independently checked targets for 640 probe inputs. Zero model executions and optimizer steps. Neural sensitivity remains unmeasured here.
 - [CPU integration 20261026-214232-aa4a869b](runs/20261026-214232-aa4a869b.md): wall 2.308047833997989 seconds, process peak RSS 271.734375 MB; 16 cases per split, fixed cap 8, zero optimizer steps, existing width-32 selected/final smoke checkpoints. Execution/provenance checks only; these weak smoke models do not diagnose the real width-128 solver's failure. Real request 017 remains pending.
+
+## Pilot · ID · depth-1 input-binding checkpoint probe
+- [017: 20261103-131355-6ce73048](runs/20261103-131355-6ce73048.md): MPS FP32, selected step 250/final step 2000 from retrieval source 20261026-211304-27430798; first 64 training and 64 held-out ID cases, cap 8, zero optimizer updates, exact manifest replay. Execution passed; total wall 31.766644207993522 seconds, process peak RSS 334.6875 MB (not accelerator peak or isolated inference latency). These are subsets, not whole-training/400-case held-out accuracies.
+
+| Checkpoint / subset | Original accuracy | Edge-order prediction agreement | Entity-name prediction agreement | Queried-label new-target accuracy | Queried-label prediction agreement |
+|---|---:|---:|---:|---:|---:|
+| selected / training | 0.234375 | 0.546875 | 0.765625 | 0.1875 | 0.890625 |
+| selected / validation_id | 0.28125 | 0.484375 | 0.71875 | 0.21875 | 0.921875 |
+| final / training | 0.90625 | 0.265625 | 0.28125 | 0.0625 | 0.9375 |
+| final / validation_id | 0.21875 | 0.25 | 0.421875 | 0.234375 | 0.90625 |
+
+- [Cached-trace verification 20261103-131722-8d8e0889](runs/20261103-131722-8d8e0889.md): CPU only, zero model executions; source hashes/checkpoint IDs/source subset identity/independent targets/finite traces and every paired metric verified. Selected unchanged ID outputs reproduce the source cache exactly on this subset: prediction agreement 1.0, maximum logit difference 0.0.
+- Paired final-training counts copied from the verification run: original correct 58/64; queried-label change correct 4/64; prediction unchanged 60/64 despite all new gold targets; among originally correct cases, 54 retain the old prediction. Strong presentation/name sensitivity and weak response to queried-label edits are consistent with memorization, without identifying an exclusive cause.
+- Distractor-position confound remains: relevant-versus-distractor response differences do not isolate relevance. One pilot checkpoint pair and small fixed subsets do not establish reliable generalization or a significance claim. Solver-learning gate remains unmet; keep arithmetic training/halting deferred pending a controlled depth-1 binding-ablation proposal. No true OOD evaluated.
+
+## 2026-11-03 · pilot infrastructure only · ID depth1
+- Input-only preflight [20261103-152439-b27d762a](runs/20261103-152439-b27d762a.md):1200training/400validation source cases verified,0model executions/0optimizer steps; CPU wall42.13956399995368s, process high-water RSS281.25MB.
+- CPU smoke [20261103-152439-eb6ac926](runs/20261103-152439-eb6ac926.md):24updates per arm, width32/4/128,24551parameters each, execution/gate passed. CPU wall21.501821957994252s, process high-water RSS708.296875MB. Selected step8 both arms. These are bounded integration checks, not real pilot learning or accelerator measurements. New128-wide overfit/calibration/pilot results do not exist yet.
+
+- Refreshed CPU smoke [20261103-153003-202ba40a](runs/20261103-153003-202ba40a.md) after checkpoint config guard correction: execution/gate passed, 24 updates per arm, 24551 parameters each; wall20.749159374972805s, process high-water RSS771.3125MB. This replaces the earlier smoke as a prerequisite; earlier raw evidence remains intact. Pilot infrastructure/ID depth1 only, no new learning claim.
+
+## 2026-11-03 · pilot memorization gate · ID depth1 training subset
+- MPS FP32 [020:20261103-172328-e082426c](runs/20261103-172328-e082426c.md): pointwise and edge arms each64/64correct (accuracy1.0) at100updates/horizon4 on the same first64source training cases. Each331655parameters, matching initialization/minibatch/horizon history. Pointwise training_seconds4.179273999994621; edge3.5194760418962687. These are training-loop totals, not isolated throughput or scientific compute comparisons.
+- Total run wall9.072797375032678s; process high-water RSS502.25MB. Frozen gate passed without budget extension. No held-out accuracy measured here; no generalization or composition-learning claim. Model-specific500-step calibration remains pending.
+
+## 2026-11-03 · pilot runtime calibration · ID depth1 source batch
+- [021:20261103-174204-aa5f191a](runs/20261103-174204-aa5f191a.md): both fresh331655parameter arms completed20warmups+500measured synchronized cap8steps,MPS/FP32/batch32,LR.0003,one repeated preloaded training batch. Pointwise seconds_per_step0.05908662722632289,examples_per_second541.5777055175034,measured_wall_seconds29.543313613161445,p95step0.060247439506929366. Edge seconds_per_step0.059369924223981796,examples_per_second538.9934452211069,measured_wall_seconds29.6849621119909,p95step0.06054066391079686.
+- Total wall63.53705212508794s; process high-water RSS495.921875MB. Generation/evaluation excluded from measured steps; peak accelerator memory unmeasured. Calibration clears timing prerequisites only. No held-out learning/pilot result exists yet; derived budget estimates are recorded in decisions/design, not as observed results.
+
+## 2026-11-03 · completed local-binding pilot · ID depth1
+- [022:20261103-175655-7c556da4](runs/20261103-175655-7c556da4.md): MPS/FP32, seed566, 2000updates per arm/check250, 1200training/400ID cases, 331655parameters each. Selected by IDcap8CE at step250 for both; final step2000. Execution passed; scientific retrieval/composition-learning gate remains unmet. Total wall161.638989625033s; process high-water RSS581.734375MB.
+
+| Arm | Selected train8 | Selected ID8 | Selected ID16 | Final train8 | Final ID8 | Final ID16 |
+|---|---:|---:|---:|---:|---:|---:|
+| pointwise | 0.27000001072883606 | 0.1850000023841858 | 0.1899999976158142 | 0.862500011920929 | 0.19499999284744263 | 0.1850000023841858 |
+| edge | 0.35749998688697815 | 0.20000000298023224 | 0.21250000596046448 | 0.9683333039283752 | 0.19249999523162842 | 0.1875 |
+
+- Shared training-selected constant: class4 from training counts[204,207,175,205,208,201], IDaccuracy0.20250000059604645. Selected IDcap8CE: pointwise1.8606727123260498; edge1.8669826984405518. Neither selected cap8accuracy exceeds the constant baseline. Descriptive edge ID16accuracy is slightly higher; this was not a selection criterion or untouched test.
+- Both final checkpoints overfit training while validation CE worsens. Local edge/query context did not resolve held-out retrieval under this fixed budget. No exclusive cause, no model-incapacity conclusion or significance claim; one seed/reused validation/unequal effective function classes limit interpretation.
+- [Cached verification:20261103-185900-b892bff9](runs/20261103-185900-b892bff9.md): verified source/config/snapshot/request/checkpoint hashes, independent source/probe labels, full metrics/raw traces, earliest-CE checkpoint selection, training-selected baseline and seeded minibatch/horizon histories. Zero model executions/optimizer steps; CPU wall1.019404915976338s, process high-water RSS266.859375MB. Entry script is archived in its ignored source snapshot with recorded SHA256.
+- Cached counts (all denominator64): final edge training queried-label edit correct1, predictions unchanged60, originally correct retaining now-wrong answer59; final pointwise correct4/unchanged55/originally correct retaining44. Original final-training subset correct63(edge)/52(pointwise). Whole-training pool accuracies above use1200cases, not these64case subsets.
+- Selected paired IDcap8 counts (denominator400): both correct50, edge-only30, pointwise-only24, neither296. Final: both28, edge-only49, pointwise-only50, neither273. These are descriptive paired counts, not a significance test. No next training request; experiment stops as pre-specified. OOD remains sealed.

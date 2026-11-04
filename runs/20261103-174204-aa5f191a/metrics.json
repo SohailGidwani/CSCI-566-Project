@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "edge": {
+      "batch_policy": "one repeated preloaded source batch; generation/evaluation excluded",
+      "batch_size": 32,
+      "cap": 8,
+      "examples_per_second": 538.9934452211069,
+      "initial_parameter_hash": "c77358ae3e73990a4cddd60b03fb0171191e1265e96b387e95381ae61848c2f0",
+      "measured_steps": 500,
+      "measured_wall_seconds": 29.6849621119909,
+      "model_class": "LocalBindingTransformer",
+      "peak_accelerator_memory_mb": null,
+      "seconds_per_step": 0.059369924223981796,
+      "step_seconds_p95": 0.06054066391079686,
+      "unique_parameters": 331655,
+      "warmup_steps": 20
+    },
+    "pointwise": {
+      "batch_policy": "one repeated preloaded source batch; generation/evaluation excluded",
+      "batch_size": 32,
+      "cap": 8,
+      "examples_per_second": 541.5777055175034,
+      "initial_parameter_hash": "c77358ae3e73990a4cddd60b03fb0171191e1265e96b387e95381ae61848c2f0",
+      "measured_steps": 500,
+      "measured_wall_seconds": 29.543313613161445,
+      "model_class": "LocalBindingTransformer",
+      "peak_accelerator_memory_mb": null,
+      "seconds_per_step": 0.05908662722632289,
+      "step_seconds_p95": 0.060247439506929366,
+      "unique_parameters": 331655,
+      "warmup_steps": 20
+    }
+  },
+  "calibration_complete": true,
+  "data_preflight": "20261103-152439-b27d762a",
+  "execution_passed": true,
+  "experiment": "local_binding_encoder_v1",
+  "label_view": "parallel; all depth-one operator answers coincide",
+  "phase": "calibrate",
+  "source_run": "20261026-211304-27430798",
+  "split": "ID",
+  "stage": "pilot"
+}

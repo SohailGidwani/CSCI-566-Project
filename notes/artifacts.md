@@ -26,3 +26,17 @@
 ## Connection history
 - The Google Drive plugin is disabled by the USC administrator; it remains unavailable. No Google Drive desktop mount was present.
 - Sohail uploaded by drag and drop. The browser-native read-only check confirms the folder listing and completion notification; no connector is required for that check.
+
+## 2026-11-03 · binding probe artifacts awaiting manual upload
+- New real MPS run `20261103-131355-6ce73048` and CPU cached-verification run `20261103-131722-8d8e0889` are local; manual Drive upload remains pending. Preserve original source checkpoints in 20261026-211304-27430798. New 017 traces/source snapshot and verification source/entry script stay ignored; small configs/environment/metrics/run records and notes belong in Git. No existing uploaded snapshot or raw run metadata was rewritten for upload bookkeeping.
+
+## 2026-11-03 · local binding CPU artifacts pending manual upload
+- New preflight20261103-152439-b27d762a has ignored exact bank.pt/manifest/source snapshot; smoke20261103-152439-eb6ac926 has ignored selected/final arm checkpoints, full/probe traces and source snapshot. Keep original run folders; upload them under artifacts/<run_id>/ when saving this batch. Actual cloud upload remains pending. No frozen earlier upload directory/raw metadata rewritten.
+
+- Refreshed CPU smoke20261103-153003-202ba40a is also pending manual upload. Keep the earlier smoke as executed history; only the refreshed run certifies the final implementation. Do not overwrite either run or previous upload bundles.
+
+- New MPS overfit020run20261103-172328-e082426c awaits manual upload under artifacts/20261103-172328-e082426c/. Preserve its ignored pointwise-last/edge-last checkpoints, overfit traces and source snapshot. Small run/config/environment/metrics/request records and run note belong with the next code/notes commit. Raw records/uploaded snapshots are unchanged.
+
+- New021calibration20261103-174204-aa5f191a awaits manual upload under artifacts/20261103-174204-aa5f191a/. Retain its source snapshot and complete small records/run note. It stores no model checkpoints or traces; calibration weights are discarded. No prior raw record or frozen upload directory rewritten.
+
+- New022pilot20261103-175655-7c556da4 and cached verification20261103-185900-b892bff9 await manual upload under artifacts/<run_id>/. Preserve pilot's four checkpoints/16trace files/source snapshot and verification's source snapshot/entry script. Entry SHA256a46eec090fda8b6267f956a56c913c23c0930032ce9a9ef0043b7707517bc0cc. Small records/notes belong in Git; raw records and earlier frozen upload bundles remain unchanged.
