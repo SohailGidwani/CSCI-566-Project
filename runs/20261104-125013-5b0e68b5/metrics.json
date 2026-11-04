@@ -1,0 +1,91 @@
+{
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "split": "ID",
+  "splits": {
+    "training": {
+      "all_variant_targets_checked": true,
+      "cases": 16,
+      "distractor_edge_index_counts": {
+        "0": 14,
+        "1": 2
+      },
+      "distractor_touches_query_node": 2,
+      "path_edge_index": {
+        "max": 31,
+        "mean": 15.0,
+        "min": 0
+      },
+      "probe_example_ids_sha256": "8431d73b6e3fe493f06d3f20d09864a158265c44dd3cbf51214fb9f167cb26a5",
+      "token_changes_vs_original": {
+        "distractor_relation:1": 16,
+        "edge_order:80": 1,
+        "edge_order:84": 1,
+        "edge_order:86": 1,
+        "edge_order:88": 3,
+        "edge_order:90": 3,
+        "edge_order:92": 5,
+        "edge_order:94": 2,
+        "entity_names:66": 16,
+        "original:0": 16,
+        "query_relation:1": 16
+      },
+      "variants": [
+        "distractor_relation",
+        "edge_order",
+        "entity_names",
+        "original",
+        "query_relation"
+      ],
+      "variants_equal_to_a_real_puzzle_in_split": {
+        "distractor_relation": 0,
+        "edge_order": 0,
+        "entity_names": 0,
+        "original": 0,
+        "query_relation": 0
+      }
+    },
+    "validation_id": {
+      "all_variant_targets_checked": true,
+      "cases": 16,
+      "distractor_edge_index_counts": {
+        "0": 15,
+        "1": 1
+      },
+      "distractor_touches_query_node": 3,
+      "path_edge_index": {
+        "max": 31,
+        "mean": 15.1875,
+        "min": 0
+      },
+      "probe_example_ids_sha256": "56164241c5cd06976d7e1ab0ed69a9a7f78416982a6aeca95698e59476f53438",
+      "token_changes_vs_original": {
+        "distractor_relation:1": 16,
+        "edge_order:82": 1,
+        "edge_order:84": 2,
+        "edge_order:86": 1,
+        "edge_order:88": 5,
+        "edge_order:90": 6,
+        "edge_order:94": 1,
+        "entity_names:66": 16,
+        "original:0": 16,
+        "query_relation:1": 16
+      },
+      "variants": [
+        "distractor_relation",
+        "edge_order",
+        "entity_names",
+        "original",
+        "query_relation"
+      ],
+      "variants_equal_to_a_real_puzzle_in_split": {
+        "distractor_relation": 0,
+        "edge_order": 0,
+        "entity_names": 0,
+        "original": 0,
+        "query_relation": 0
+      }
+    }
+  },
+  "stage": "data_check"
+}

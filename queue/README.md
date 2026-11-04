@@ -10,7 +10,7 @@ expected_wall_time: 2 minutes
 task: smoke
 ```
 
-Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `pilot`, `diagnose_solver`, `retrieval`, `binding`, `binding_ablation`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
+Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `latency`, `pilot`, `diagnose_solver`, `retrieval`, `binding`, `arithmetic`, `binding_ablation`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
 
 For requests 007/008, use Sohail's Mac Terminal with the Conda environment that reports MPS available:
 

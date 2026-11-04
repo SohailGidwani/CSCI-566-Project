@@ -1,0 +1,258 @@
+{
+  "comparisons_vs_reference": {
+    "py311-nx321": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py312-nx321": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py312-nx35": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py312-nx37": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py313-nx321": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py313-nx35": {
+      "builds_differing": 0,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 0,
+        "validation": 0
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 0,
+      "set_probe_steps": 20000
+    },
+    "py39-nx321": {
+      "builds_differing": 124,
+      "builds_total": 600,
+      "ids_differing": {
+        "train": 325,
+        "validation": 397
+      },
+      "ids_per_split": 1200,
+      "patched_builds_differing": 0,
+      "rng_identical": true,
+      "set_probe_first_element_differences": 17596,
+      "set_probe_steps": 20000
+    }
+  },
+  "environment_setup_commands": [
+    "/usr/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py39-nx321",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py39-nx321/bin/python -m pip install -q --disable-pip-version-check networkx==3.2.1",
+    "/opt/homebrew/bin/python3.11 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py311-nx321",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py311-nx321/bin/python -m pip install -q --disable-pip-version-check networkx==3.2.1",
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx321",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx321/bin/python -m pip install -q --disable-pip-version-check networkx==3.2.1",
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx35",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx35/bin/python -m pip install -q --disable-pip-version-check networkx==3.5",
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx37",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx37/bin/python -m pip install -q --disable-pip-version-check networkx==3.7",
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx321",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx321/bin/python -m pip install -q --disable-pip-version-check networkx==3.2.1",
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m venv /Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx35",
+    "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx35/bin/python -m pip install -q --disable-pip-version-check networkx==3.5"
+  ],
+  "environments": {
+    "py311-nx321": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py311-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py311-nx321-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py311-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py311-nx321-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py311-nx321/bin/python",
+      "networkx": "3.2.1",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.11.15",
+      "requested_networkx": "3.2.1",
+      "requested_python": "/opt/homebrew/bin/python3.11",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py312-nx321": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx321-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx321-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx321/bin/python",
+      "networkx": "3.2.1",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.12.10",
+      "requested_networkx": "3.2.1",
+      "requested_python": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py312-nx35": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx35/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx35-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx35/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx35-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx35/bin/python",
+      "networkx": "3.5",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.12.10",
+      "requested_networkx": "3.5",
+      "requested_python": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py312-nx37": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx37/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx37-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx37/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py312-nx37-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py312-nx37/bin/python",
+      "networkx": "3.7",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.12.10",
+      "requested_networkx": "3.7",
+      "requested_python": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py313-nx321": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py313-nx321-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py313-nx321-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx321/bin/python",
+      "networkx": "3.2.1",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.13.7",
+      "requested_networkx": "3.2.1",
+      "requested_python": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py313-nx35": {
+      "builds_sha256": "58fc3e9d893aea928e553eda1078a764416aeaa3f7d511e19dd8c3444bf6fa05",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx35/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py313-nx35-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx35/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py313-nx35-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "2199961b2e3caf4ba4415e5d1e2c28f44a44ac4a27ec565ca835ae3c818b1f1d",
+        "validation": "cdf5b2c710bc98578d22841e087bfbf811c4fe1074e74ba6732734ecb9d7e925"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py313-nx35/bin/python",
+      "networkx": "3.5",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.13.7",
+      "requested_networkx": "3.5",
+      "requested_python": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    },
+    "py39-nx321": {
+      "builds_sha256": "18f1aa90d4b484534809b2ecfde429d2cf31bdd5c8de14fb3f91b5a5d49879a4",
+      "commands": {
+        "patched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py39-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py39-nx321-patched.json 1200 566 --patched",
+        "unpatched": "/Users/manaswikalyan/.cache/csci566-replay-envs/py39-nx321/bin/python /Users/manaswikalyan/CSCI-566-Project/scripts/replay_worker.py /Users/manaswikalyan/CSCI-566-Project /Users/manaswikalyan/CSCI-566-Project/runs/20261104-100350-22921a33/traces/py39-nx321-unpatched.json 1200 566"
+      },
+      "ids_sha256": {
+        "train": "3640c2fe8cee10769a9d54aa810387a5ba708cf145cab91fd15e222c0ca1c80c",
+        "validation": "6c9874be5819132e31ef80dd5757d0298eb3ac5a49eb8f9d6749abefd46302dd"
+      },
+      "interpreter": "/Users/manaswikalyan/.cache/csci566-replay-envs/py39-nx321/bin/python",
+      "networkx": "3.2.1",
+      "patched_builds_sha256": "a3e53d13ec1c5cc46c2189c554b05d8b3345ba4a0b8927250e0d6e2cdc7db8c2",
+      "python": "3.9.6",
+      "requested_networkx": "3.2.1",
+      "requested_python": "/usr/bin/python3",
+      "rng_sha256": "ab5be36bbe78fea98b473e0ea9fa1700039a59078e06bc023a6e6c850ad5bff8"
+    }
+  },
+  "examples_per_split": 1200,
+  "identical_output_groups": [
+    [
+      "py311-nx321",
+      "py312-nx321",
+      "py312-nx35",
+      "py312-nx37",
+      "py313-nx321",
+      "py313-nx35"
+    ],
+    [
+      "py39-nx321"
+    ]
+  ],
+  "patched_choice": "networkx.algorithms.flow.preflowpush.arbitrary_element = min",
+  "reference": "py313-nx35",
+  "seed": 566,
+  "split": "ID",
+  "stage": "data_replay"
+}
