@@ -1,0 +1,5 @@
+config: configs/binding_ablation_overfit.yaml
+purpose: Frozen 64-example memorization gate for both fresh local-binding arms; stop on failure and inspect before calibration
+owner: Sohail Haresh Gidwani
+expected_wall_time: 5 minutes estimated on the M4 Pro; at most 1500 updates per arm, actual time logged
+task: binding_ablation

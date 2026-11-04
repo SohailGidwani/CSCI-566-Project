@@ -29,3 +29,8 @@
 
 ## 2026-11-03 · binding probe artifacts awaiting manual upload
 - New real MPS run `20261103-131355-6ce73048` and CPU cached-verification run `20261103-131722-8d8e0889` are local; manual Drive upload remains pending. Preserve original source checkpoints in 20261026-211304-27430798. New 017 traces/source snapshot and verification source/entry script stay ignored; small configs/environment/metrics/run records and notes belong in Git. No existing uploaded snapshot or raw run metadata was rewritten for upload bookkeeping.
+
+## 2026-11-03 · local binding CPU artifacts pending manual upload
+- New preflight20261103-152439-b27d762a has ignored exact bank.pt/manifest/source snapshot; smoke20261103-152439-eb6ac926 has ignored selected/final arm checkpoints, full/probe traces and source snapshot. Keep original run folders; upload them under artifacts/<run_id>/ when saving this batch. Actual cloud upload remains pending. No frozen earlier upload directory/raw metadata rewritten.
+
+- Refreshed CPU smoke20261103-153003-202ba40a is also pending manual upload. Keep the earlier smoke as executed history; only the refreshed run certifies the final implementation. Do not overwrite either run or previous upload bundles.

@@ -1,0 +1,15 @@
+{
+  "bank_sha256": "75fc93310bbde6027fa659df89bfed8909d0d11c71e8750cff296218405ff443",
+  "experiment": "local_binding_encoder_v1",
+  "gate_passed": true,
+  "manifest_replay_verified": true,
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "source_manifest_sha256": "50130dcc58dfc457208c5b91c933efa5bd3f3a5cf4a8f38c7f4b42e520b4c0ce",
+  "source_run": "20261026-211304-27430798",
+  "split": "ID",
+  "stage": "pilot",
+  "train_examples": 1200,
+  "validation_examples": 400
+}
