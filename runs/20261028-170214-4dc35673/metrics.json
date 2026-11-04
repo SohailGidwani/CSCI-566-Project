@@ -1,0 +1,51 @@
+{
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "caps": [
+    2
+  ],
+  "diagnostic": "inference_latency",
+  "measured_model_shape": {
+    "attention_heads": 4,
+    "ffn_width": 128,
+    "width": 32
+  },
+  "measurements": {
+    "cap_2_batch_1": {
+      "batch_size": 1,
+      "cap": 2,
+      "examples_per_second": 1532.4353548194656,
+      "latency_ms_mean": 0.652556074783206,
+      "latency_ms_p50": 0.6260001100599766,
+      "latency_ms_p95": 0.7349757477641106,
+      "latency_seconds_mean": 0.000652556074783206,
+      "latency_seconds_p50": 0.0006260001100599766,
+      "latency_seconds_p95": 0.0007349757477641105,
+      "repeats": 3,
+      "synchronization": "synchronous CPU",
+      "warmup_calls": 1
+    },
+    "cap_2_batch_2": {
+      "batch_size": 2,
+      "cap": 2,
+      "examples_per_second": 2533.204077929304,
+      "latency_ms_mean": 0.7895139666895071,
+      "latency_ms_p50": 0.783874886110425,
+      "latency_ms_p95": 0.8043499896302819,
+      "latency_seconds_mean": 0.0007895139666895071,
+      "latency_seconds_p50": 0.000783874886110425,
+      "latency_seconds_p95": 0.0008043499896302819,
+      "repeats": 3,
+      "synchronization": "synchronous CPU",
+      "warmup_calls": 1
+    }
+  },
+  "optimizer_steps": 0,
+  "repeats": 3,
+  "split": "ID",
+  "stage": "pilot",
+  "warmup_steps": 1,
+  "weight_initialization": "seeded random initialization; architecture timing only"
+}

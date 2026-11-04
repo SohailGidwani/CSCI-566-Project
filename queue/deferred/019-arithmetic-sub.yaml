@@ -1,0 +1,5 @@
+config: configs/arithmetic_sub.yaml
+purpose: Z6 subtraction decoy control matched to the 10k non-halting pilot protocol
+owner: Sohail Haresh Gidwani
+expected_wall_time: 10 minutes estimated; record actual wall time
+task: arithmetic

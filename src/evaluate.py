@@ -2,13 +2,16 @@
 import hashlib
 import json
 from pathlib import Path
+import time
 
+import numpy as np
 import torch
 
 from src.data.encode import encode
 from src.data.generator import make_dataset
 from src.models.recurrent import RecurrentTransformer
-from src.runtime import ROOT, load_config, require_training_machine, require_smoke_limits, seed_all, select_device
+from src.runtime import (ROOT, load_config, require_training_machine,
+                         require_smoke_limits, seed_all, select_device, synchronize)
 
 
 def _load_json(path):
@@ -409,4 +412,47 @@ def compare_policies(checkpoint, manifest, policies, caps=(8, 16)):
 
 
 def benchmark_latency(model, tokens, policy, cap, warmup=20, repeats=100):
-    raise NotImplementedError('Next gate: M4 Pro only, synchronize and report batch-1 p50/p95')
+    """Measure synchronized public inference-call latency for one preloaded batch."""
+    if policy != 'fixed':
+        raise ValueError('Only the fixed policy is implemented')
+    if not isinstance(tokens, torch.Tensor) or tokens.dtype != torch.int64 or tokens.ndim != 2:
+        raise ValueError('tokens must be an int64 [batch, 100] tensor')
+    if tokens.shape[1] != 100 or len(tokens) < 1:
+        raise ValueError('tokens must have shape [batch, 100] with a nonempty batch')
+    if type(cap) is not int or cap < 1:
+        raise ValueError('cap must be a positive integer')
+    if type(warmup) is not int or warmup < 0:
+        raise ValueError('warmup must be a nonnegative integer')
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError('repeats must be a positive integer')
+    if model.training:
+        raise ValueError('Call eval() before latency measurement')
+
+    device = tokens.device
+    for _ in range(warmup):
+        model.infer(tokens, policy, cap)
+    synchronize(device)
+
+    durations = []
+    for _ in range(repeats):
+        synchronize(device)
+        start = time.perf_counter()
+        model.infer(tokens, policy, cap)
+        synchronize(device)
+        durations.append(time.perf_counter() - start)
+
+    mean_seconds = float(np.mean(durations))
+    return {
+        'batch_size': len(tokens),
+        'cap': cap,
+        'warmup_calls': warmup,
+        'repeats': repeats,
+        'latency_seconds_mean': mean_seconds,
+        'latency_seconds_p50': float(np.quantile(durations, 0.50)),
+        'latency_seconds_p95': float(np.quantile(durations, 0.95)),
+        'latency_ms_mean': mean_seconds * 1000,
+        'latency_ms_p50': float(np.quantile(durations, 0.50)) * 1000,
+        'latency_ms_p95': float(np.quantile(durations, 0.95)) * 1000,
+        'examples_per_second': len(tokens) / mean_seconds,
+        'synchronization': 'torch.mps.synchronize before/after each timed call' if device.type == 'mps' else 'synchronous CPU',
+    }

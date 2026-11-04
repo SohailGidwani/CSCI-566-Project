@@ -43,6 +43,19 @@ def validate_retrieval(config, root=ROOT):
     return validate_prerequisites(config, root)
 
 
+def validate_arithmetic(config, root=ROOT):
+    """Evidence-gated single-operator Z6 control using the pilot's fixed protocol."""
+    cfg, data = config['training'], config['data']
+    condition = config.get('conditions')
+    if (config['stage'] != 'arithmetic' or condition not in (['add'], ['sub'])
+            or data['train_depths'] != [1, 2, 3, 4]
+            or data['validation_depths'] != [1, 2, 3, 4, 5, 6]
+            or cfg['steps'] < 1 or not 1 <= cfg.get('check_every', 0) <= cfg['steps']
+            or cfg.get('fixed_horizon') is not None or cfg['max_steps'] != 8):
+        raise ValueError('Arithmetic control requires one add/sub operator, training depths 1–4, validation depths 1–6 and sampled cap 8')
+    return validate_prerequisites(config, root)
+
+
 def validate_prerequisites(config, root=ROOT):
     """Shared source/shape checks for real solver and retrieval training."""
     cfg = config['training']
@@ -143,14 +156,15 @@ def train_steps(model, tokens, targets, steps, batch_size, learning_rate, cap=8,
 
 
 def run_training(config, run, member, task='smoke'):
-    if task not in ('smoke', 'overfit', 'pilot', 'retrieval'):
-        raise ValueError('Supported training tasks: smoke, overfit, pilot, retrieval')
+    if task not in ('smoke', 'overfit', 'pilot', 'retrieval', 'arithmetic'):
+        raise ValueError('Supported training tasks: smoke, overfit, pilot, retrieval, arithmetic')
     retrieval = task == 'retrieval'
-    pilot = task in ('pilot', 'retrieval')
+    arithmetic = task == 'arithmetic'
+    pilot = task in ('pilot', 'retrieval', 'arithmetic')
     if task == 'overfit' or (pilot and config['stage'] != 'smoke'):
         require_training_machine(member)
         if pilot:
-            (validate_retrieval if retrieval else validate_pilot)(config, run.root)
+            (validate_retrieval if retrieval else (validate_arithmetic if arithmetic else validate_pilot))(config, run.root)
     else:
         require_smoke_limits(config)
         if retrieval:
@@ -179,7 +193,7 @@ def run_training(config, run, member, task='smoke'):
     id_mask = torch.tensor([int(k) in data_cfg['train_depths'] for k in depths])
     id_index = id_mask.nonzero(as_tuple=True)[0].to(device)
     proxy_index = (~id_mask).nonzero(as_tuple=True)[0].to(device)
-    run.metrics.update(stage='retrieval' if retrieval else 'pilot', split='ID', diagnostic=task, conditions={})
+    run.metrics.update(stage='retrieval' if retrieval else ('arithmetic' if arithmetic else 'pilot'), split='ID', diagnostic=task, conditions={})
     if retrieval:
         run.metrics['target_check'] = 'All four targets equal the visible direct-edge relation; no composition required'
     if pilot:
@@ -281,6 +295,8 @@ def run_training(config, run, member, task='smoke'):
     run.record['interpretation'] = ('Tiny memorization diagnostic only; it does not demonstrate ID generalization or structure-sensitive compute.'
                                     if task == 'overfit' else ('Bounded non-halting screen; checkpoint selected by cap-8 ID validation CE only. No convergence guarantee.'
                                     if pilot else 'Short end-to-end smoke only; accuracy is not a scientific result.'))
+    if arithmetic:
+        run.record['interpretation'] = 'Single Z6 arithmetic control; selected by cap-8 ID validation CE. No adaptive compute or decoy compute difference is measured.'
     if pilot and config['stage'] == 'smoke':
         run.record['interpretation'] = 'Bounded pilot-path integration smoke only; checkpoint/trace plumbing, not evidence of solver learning.'
     run.record['follow_ups'] = ('Review ID learning curves and separate pseudo-OOD traces before declaring convergence or warm-starting halting.'
@@ -288,6 +304,8 @@ def run_training(config, run, member, task='smoke'):
     if retrieval:
         run.record['interpretation'] = 'Depth-one relation retrieval only; cannot establish composition learning or clear the composition solver gate.'
         run.record['follow_ups'] = 'Compare selected/final training and held-out ID accuracy with the training-selected constant baseline before choosing another diagnostic.'
+    if arithmetic:
+        run.record['follow_ups'] = 'Compare paired add/sub selected-checkpoint ID learning with scripts/analyze_decoy.py; adaptive compute requires a later same-checkpoint policy evaluation.'
     if not passed:
         raise RuntimeError('64-example overfit gate failed; inspect checks and forced loops')
     return run.metrics

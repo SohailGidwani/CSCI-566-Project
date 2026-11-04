@@ -1,0 +1,54 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: smoke
+seed: 566
+conditions:
+- parallel
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  validation_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  train_examples: 32
+  validation_examples: 16
+model:
+  width: 32
+  attention_heads: 4
+  ffn_width: 128
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: cpu
+  dtype: float32
+  batch_size: 4
+  max_steps: 8
+  steps: 2
+  cpu_threads: 1
+evaluation:
+  caps:
+  - 2
+  select_on: id_validation_only
+latency:
+  warmup_steps: 1
+  repeats: 3
+  batch_sizes:
+  - 1
+  - 2
+  caps:
+  - 2
