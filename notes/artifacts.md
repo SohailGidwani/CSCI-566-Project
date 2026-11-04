@@ -36,3 +36,5 @@
 - Refreshed CPU smoke20261103-153003-202ba40a is also pending manual upload. Keep the earlier smoke as executed history; only the refreshed run certifies the final implementation. Do not overwrite either run or previous upload bundles.
 
 - New MPS overfit020run20261103-172328-e082426c awaits manual upload under artifacts/20261103-172328-e082426c/. Preserve its ignored pointwise-last/edge-last checkpoints, overfit traces and source snapshot. Small run/config/environment/metrics/request records and run note belong with the next code/notes commit. Raw records/uploaded snapshots are unchanged.
+
+- New021calibration20261103-174204-aa5f191a awaits manual upload under artifacts/20261103-174204-aa5f191a/. Retain its source snapshot and complete small records/run note. It stores no model checkpoints or traces; calibration weights are discarded. No prior raw record or frozen upload directory rewritten.

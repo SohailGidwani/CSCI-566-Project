@@ -1,6 +1,6 @@
 # Depth-one local binding ablation · approved 2026-11-03
 
-- Owner/decision maker: Sohail Haresh Gidwani; approved with “Okay let's do it”. Implemented and CPU-verified on base57d4c8a9388d368471f1ceabcdf65d02f9275e00. Input preflight20261103-152439-b27d762a and refreshed smoke20261103-153003-202ba40a passed. Real64-example gate passed as20261103-172328-e082426c: both arms64/64 at100updates on MPS. Only021calibration is active; calibration and pilot remain unrun.
+- Owner/decision maker: Sohail Haresh Gidwani; approved with “Okay let's do it”. Implemented and CPU-verified on base57d4c8a9388d368471f1ceabcdf65d02f9275e00. Input preflight20261103-152439-b27d762a and refreshed smoke20261103-153003-202ba40a passed. Real64-example gate passed as20261103-172328-e082426c: both arms64/64 at100updates on MPS. Calibration021passed as20261103-174204-aa5f191a; only022pilot is active, with a frozen2000update/check250budget per arm. Pilot remains unrun.
 - Question: does supplying local edge/query context before the recurrent layer improve learned depth-one relation retrieval, beyond adding the same pointwise nonlinear encoder?
 - Motivation: 017 and its cached verification show order/name sensitivity and mostly unchanged predictions after the queried relation changes. This supports investigating representation and optimization; it does not prove an exclusive cause.
 - This is a declared architecture ablation of the v3 pointwise encoder. The original core model/checkpoints/results remain a separate reference. No novelty, guaranteed improvement, mathematical lower bound or composition-learning result is claimed.
@@ -55,3 +55,9 @@
 ## Research context
 
 Explicit relational structure is an established inductive-bias approach, not a novel method claim: Battaglia et al., *Relational inductive biases, deep learning, and graph networks* (2018), https://arxiv.org/abs/1806.01261. The proposed token-local MLP comparison is our diagnostic design; that source does not guarantee this architecture will work.
+
+## Frozen pilot budget · 2026-11-03
+
+- After verified021measurements, use2000updates per arm and IDvalidation every250updates, matching historical016rather than tuning to a new learning curve. All other approved model/data/optimizer/selection/probe settings stay fixed.
+- Measured cap8seconds/step: pointwise0.05908662722632289,edge0.059369924223981796. The2000step-per-arm cap8-equivalent training calculation is236.91310290060937s; this is an estimate from calibration, not pilot wall time or a hard bound. Actual pilot samples1–8 and adds validation/checkpoint/evaluation overhead. Queue allowance10minutes; actual time must be logged.
+- One022request executes the two fresh arms; discard prior gate/calibration weights. No extension, replacement seed or hyperparameter change after observing this pilot, and no automatic follow-up. Report the actual result/limitations before Nov4evening; writing proceeds regardless.

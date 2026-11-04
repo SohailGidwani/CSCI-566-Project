@@ -32,8 +32,8 @@ training:
   weight_decay: 0.01
   gradient_clip_norm: 1.0
   max_steps: 8
-  steps: null
-  check_every: null
+  steps: 2000
+  check_every: 250
   cpu_threads: 1
   calibration_steps: 500
 evaluation:
@@ -52,4 +52,4 @@ ablation:
   prerequisites:
     smoke: 20261103-153003-202ba40a
     overfit: 20261103-172328-e082426c
-    calibration: null
+    calibration: 20261103-174204-aa5f191a
