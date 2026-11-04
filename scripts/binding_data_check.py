@@ -1,18 +1,23 @@
 """Input-only validity check of binding-probe variants; no model, no checkpoints, no OOD."""
 import argparse
 from collections import Counter
+import copy
 import hashlib
 import shlex
 import sys
+
+import yaml
 
 from src.binding import binding_cases, binding_variants
 from src.data.encode import encode
 from src.data.generator import group_id, make_dataset, partition
 from src.data.solver import unique_path
-from src.runtime import Run, load_config
+from src.runtime import Run, digest, load_config, require_smoke_limits
 
 
 def check_split(pairs, split, count):
+    if type(count) is not int or not 1 <= count <= len(pairs):
+        raise ValueError('Binding check count must be a positive integer no larger than the available cases')
     probe = pairs[:count]
     cases = binding_cases(probe)  # raises if any variant's solved answers differ from the expected target
     real_tokens = {tuple(encode(p['parallel']['visible'])) for p in pairs}
@@ -48,7 +53,17 @@ def check_split(pairs, split, count):
 
 
 def run_check(config, run):
-    run.record.update(device='cpu', dtype='n/a (no model)', stage='data_check')
+    config = copy.deepcopy(config)
+    if config['stage'] == 'smoke':
+        require_smoke_limits(config)
+        config['data'].update(train_depths=[1], validation_depths=[1])
+        config['conditions'] = ['parallel']
+        config.setdefault('binding', dict(examples_per_split=min(
+            16, config['data']['train_examples'], config['data']['validation_examples'])))
+        run.record['smoke_overrides'] = 'depth-one binding inputs; resolved config saved'
+    run.config = config
+    (run.path/'config.yaml').write_text(yaml.safe_dump(config, sort_keys=False))
+    run.record.update(device='cpu', dtype='n/a (no model)', stage='data_check', config_hash=digest(config))
     data, count = config['data'], config['binding']['examples_per_split']
     # Same make_dataset calls as src/evaluate.replay_source, so these are the probe's source-bank cases.
     train = make_dataset(data['train_examples'], data['train_depths'], config['seed'], 'train')

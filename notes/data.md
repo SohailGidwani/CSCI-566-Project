@@ -110,3 +110,6 @@
   - Provenance note: this run's record says dirty=True only because the binding run's output files (runs/ and notes/runs/ for 20261104-100304-fcaf94c7) were not yet committed when it started; its source hash equals the clean binding run's (`38dc5b923e2437f9…`, same commit 6234dc9).
 - Confirmed by Sohail (PR #4 review): the pilot manifest's ordered 1,800-ID hash matches the hash reported on 2026-10-27, so the 2026-10-24 statistics run regenerated the pilot's exact puzzles.
 - Still no Python-policy change, golden-fingerprint test, map repair or generator-version change; these remain team decisions. Python 3.10 untested.
+
+## 2026-11-04 · checker review fixes · Sohail
+- Generic CPU smoke20261104-125013-5b0e68b5verified16depth1cases per split,0model executions/optimizer steps,6.481316208024509s/RSS238.0625MB; resolved config/hash and caller-input preservation checked. Two regressions cover generic smoke and invalid/oversized counts. Generator/operators/solver/real64case protocol unchanged; older logged evidence remains as recorded. Source hasha6164314e404513fe5cc8b6177eb6297621751aaffdb7e9c42347b70e46afa25; prototype Git commit unavailable truthfully.
