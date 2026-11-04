@@ -38,3 +38,5 @@
 - New MPS overfit020run20261103-172328-e082426c awaits manual upload under artifacts/20261103-172328-e082426c/. Preserve its ignored pointwise-last/edge-last checkpoints, overfit traces and source snapshot. Small run/config/environment/metrics/request records and run note belong with the next code/notes commit. Raw records/uploaded snapshots are unchanged.
 
 - New021calibration20261103-174204-aa5f191a awaits manual upload under artifacts/20261103-174204-aa5f191a/. Retain its source snapshot and complete small records/run note. It stores no model checkpoints or traces; calibration weights are discarded. No prior raw record or frozen upload directory rewritten.
+
+- New022pilot20261103-175655-7c556da4 and cached verification20261103-185900-b892bff9 await manual upload under artifacts/<run_id>/. Preserve pilot's four checkpoints/16trace files/source snapshot and verification's source snapshot/entry script. Entry SHA256a46eec090fda8b6267f956a56c913c23c0930032ce9a9ef0043b7707517bc0cc. Small records/notes belong in Git; raw records and earlier frozen upload bundles remain unchanged.

@@ -84,3 +84,8 @@
 - Refreshed smoke prerequisite [20261103-153003-202ba40a](runs/20261103-153003-202ba40a.md) uses the corrected full-config checkpoint identity guard. Same unchanged data code and source bank. Cached trace/target/metric checks rerun before handoff; old smoke records remain intact.
 
 - Real020 [20261103-172328-e082426c](runs/20261103-172328-e082426c.md) uses exactly the first64training cases from the verified source bank. Cached verification checks token/target/example-ID identity, independent source labels, checkpoint/source/config hashes, both finite64x4x6logit traces and full64/64predictions. Zero extra model executions; no generator/table/encoder change or OOD data.
+
+## 2026-11-03 · completed022artifact correctness
+- [Pilot20261103-175655-7c556da4](runs/20261103-175655-7c556da4.md) uses the exact original1200/400source bank and first64probe cases per split, same tokens/targets/example IDs in both arms. Generator/operators/independent solver/atomic encoder unchanged.
+- [Cached verification20261103-185900-b892bff9](runs/20261103-185900-b892bff9.md) checks source/config/snapshot/checkpoint/request bytes, independent all-four-table source/intervention labels,16finite trace/probe files including IDraw heads through16, every saved metric, original-probe versus full-trace consistency and seeded2000step/minibatch histories. No model execution or optimizer update. Selected/final roles and full-pool versus64case scope remain distinct.
+- No new generator/table/version/audit deviation, no oracle metadata and no OOD data. Edge-order/entity-name/query sensitivity persists; first-distractor position remains confounded. The result does not establish an exclusive failure cause.

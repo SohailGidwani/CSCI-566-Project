@@ -1,0 +1,5 @@
+config: configs/binding_ablation_pilot.yaml
+purpose: One frozen2000-update matched depth1 pointwise-versus-edge encoder pilot after verified gates; inspect selected/final ID and frozen017 probes, then stop
+owner: Sohail Haresh Gidwani
+expected_wall_time: 10 minutes estimated allowance on M4 Pro; calibration implies about237s cap8-equivalent training for both arms, excluding evaluation and other overhead
+task: binding_ablation

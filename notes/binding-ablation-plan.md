@@ -56,3 +56,5 @@ Execution evidence: input-only preflight20261103-152439-b27d762a, refreshed CPU 
 2026-11-03 real gate follow-up: implementation/evidence published as0c0b5f52bcbe7e9969c1fa8ca03c627f62a922ec. Request020completed as20261103-172328-e082426c (both64/64 at100updates/horizon4). Cached verification passed without model execution. Only021calibration active; fresh20warmups+500measured steps per arm, pilot budget still unset.
 
 2026-11-03 post-calibration:021completed as20261103-174204-aa5f191a; publication7e3c989df385ab23670b71813f8677d8361f4f21 confirmed by receipt/refs. Saved measurements/source/config/note/request checked without model execution. Froze2000updates/check250per arm after measurements; only022pilot active. No pilot result or follow-up job assumed.
+
+2026-11-03 completed pilot: publicationac206c12a6cab8c6ea48606b7626489cc22082f9confirmed.022completed as20261103-175655-7c556da4; cached verification20261103-185900-b892bff9passed with0model executions. Execution passed but no reliable held-out retrieval; no pending request. Stop the fixed experiment, save small evidence/notes and prepare report figures/text; no new training phase.
