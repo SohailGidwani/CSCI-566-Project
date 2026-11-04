@@ -373,6 +373,20 @@ def forced_metrics(model, tokens, targets, depths, cap=16, batch_size=32):
     if model.training:
         raise ValueError('Call eval() before forced evaluation')
     traces = torch.cat([model.rollout(batch, cap)[0].cpu() for batch in tokens.split(batch_size)])
+    return forced_metrics_from_trace(traces, targets, depths)
+
+
+def forced_metrics_from_trace(traces, targets, depths):
+    """Summarize one saved answer trace without executing the model again."""
+    if (traces.ndim != 3 or traces.shape[0] < 1 or traces.shape[1] < 1 or traces.shape[2] != 6
+            or targets.ndim != 1 or depths.ndim != 1
+            or len(targets) != len(traces) or len(depths) != len(traces)
+            or not bool(torch.isfinite(traces).all())
+            or bool(((targets < 0) | (targets > 5)).any())
+            or bool(((depths < 1) | (depths > 6)).any())):
+        raise ValueError('Expected finite [N,T,6] traces, aligned six-class targets and sealed-safe ID depths')
+    traces = traces.detach().cpu()
+    cap = traces.shape[1]
     targets, depths = targets.cpu(), depths.cpu()
     probabilities = traces.softmax(-1)
     correct = traces.argmax(-1) == targets[:, None]
@@ -383,7 +397,7 @@ def forced_metrics(model, tokens, targets, depths, cap=16, batch_size=32):
     margin = true_logit-wrong_logits.max(-1).values
     flipped = (correct.cumsum(1) > 0) & ~correct
     ever = correct.any(1)
-    return dict(examples=len(tokens), forced_trace_executed_steps=cap,
+    return dict(examples=len(traces), forced_trace_executed_steps=cap,
                 accuracy_by_loop=correct.float().mean(0).tolist(),
                 true_class_probability_by_loop=true_probability.mean(0).tolist(),
                 logit_margin_by_loop=margin.mean(0).tolist(),

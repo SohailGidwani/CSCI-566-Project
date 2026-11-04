@@ -13,6 +13,9 @@ def execute_task(task, config, run, member):
     if task == 'latency':
         from scripts.latency import run_latency
         return run_latency(config, run, member)
+    if task == 'binding_ablation':
+        from src.binding_ablation import run_binding_ablation
+        return run_binding_ablation(config, run, member)
     if task == 'audit':
         from src.audit import run_audit
         return run_audit(config, run)
@@ -64,7 +67,7 @@ def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
                         raise ValueError('All request fields must be nonempty strings')
                     run.record.update(purpose=req['purpose'], owner=req['owner'],
                                       ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
-                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic']:
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic', 'binding_ablation']:
                         raise ValueError('Unknown task; arbitrary commands are forbidden')
                     path = (ROOT/req['config']).resolve()
                     if not path.is_relative_to(ROOT/'configs'):

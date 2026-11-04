@@ -1,0 +1,5 @@
+config: configs/binding_ablation_calibration.yaml
+purpose: Fresh model-specific timing for both local-binding arms after verified020overfit; review500 measured steps per arm before choosing any pilot budget
+owner: Sohail Haresh Gidwani
+expected_wall_time: 3 minutes estimated on the M4 Pro; actual synchronized timings logged
+task: binding_ablation
