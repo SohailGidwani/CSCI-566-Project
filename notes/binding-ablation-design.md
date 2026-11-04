@@ -1,6 +1,6 @@
 # Depth-one local binding ablation · approved 2026-11-03
 
-- Owner/decision maker: Sohail Haresh Gidwani; approved with “Okay let's do it”. Implemented and CPU-verified on base57d4c8a9388d368471f1ceabcdf65d02f9275e00. Input preflight20261103-152439-b27d762a and refreshed smoke20261103-153003-202ba40a passed. Real64-example overfit/calibration/pilot remain unrun; only020overfit is active.
+- Owner/decision maker: Sohail Haresh Gidwani; approved with “Okay let's do it”. Implemented and CPU-verified on base57d4c8a9388d368471f1ceabcdf65d02f9275e00. Input preflight20261103-152439-b27d762a and refreshed smoke20261103-153003-202ba40a passed. Real64-example gate passed as20261103-172328-e082426c: both arms64/64 at100updates on MPS. Only021calibration is active; calibration and pilot remain unrun.
 - Question: does supplying local edge/query context before the recurrent layer improve learned depth-one relation retrieval, beyond adding the same pointwise nonlinear encoder?
 - Motivation: 017 and its cached verification show order/name sensitivity and mostly unchanged predictions after the queried relation changes. This supports investigating representation and optimization; it does not prove an exclusive cause.
 - This is a declared architecture ablation of the v3 pointwise encoder. The original core model/checkpoints/results remain a separate reference. No novelty, guaranteed improvement, mathematical lower bound or composition-learning result is claimed.

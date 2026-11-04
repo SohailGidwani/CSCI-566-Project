@@ -1,0 +1,56 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: binding_ablation
+seed: 566
+conditions:
+- parallel
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  validation_depths:
+  - 1
+  train_examples: 1200
+  validation_examples: 400
+model:
+  width: 128
+  attention_heads: 4
+  ffn_width: 512
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: mps
+  dtype: float32
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 0.003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  max_steps: 8
+  steps: 1500
+  check_every: 50
+  cpu_threads: 1
+  calibration_steps: 500
+  fixed_horizon: 4
+evaluation:
+  caps:
+  - 8
+  - 16
+  select_on: id_validation_only
+ablation:
+  phase: overfit
+  arms:
+  - pointwise
+  - edge
+  source_run: 20261026-211304-27430798
+  data_preflight: 20261103-152439-b27d762a
+  probe_examples: 64
+  prerequisites:
+    smoke: 20261103-153003-202ba40a
+    overfit: null
+    calibration: null

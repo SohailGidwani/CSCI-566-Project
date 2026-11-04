@@ -34,3 +34,5 @@
 - New preflight20261103-152439-b27d762a has ignored exact bank.pt/manifest/source snapshot; smoke20261103-152439-eb6ac926 has ignored selected/final arm checkpoints, full/probe traces and source snapshot. Keep original run folders; upload them under artifacts/<run_id>/ when saving this batch. Actual cloud upload remains pending. No frozen earlier upload directory/raw metadata rewritten.
 
 - Refreshed CPU smoke20261103-153003-202ba40a is also pending manual upload. Keep the earlier smoke as executed history; only the refreshed run certifies the final implementation. Do not overwrite either run or previous upload bundles.
+
+- New MPS overfit020run20261103-172328-e082426c awaits manual upload under artifacts/20261103-172328-e082426c/. Preserve its ignored pointwise-last/edge-last checkpoints, overfit traces and source snapshot. Small run/config/environment/metrics/request records and run note belong with the next code/notes commit. Raw records/uploaded snapshots are unchanged.

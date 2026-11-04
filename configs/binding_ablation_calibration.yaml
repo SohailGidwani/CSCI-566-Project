@@ -53,5 +53,5 @@ ablation:
   probe_examples: 64
   prerequisites:
     smoke: 20261103-153003-202ba40a
-    overfit: null
+    overfit: 20261103-172328-e082426c
     calibration: null

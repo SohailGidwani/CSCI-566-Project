@@ -82,3 +82,5 @@
 - CPU integration [20261103-152439-eb6ac926](runs/20261103-152439-eb6ac926.md) saves both arms/roles, full16-loop ID traces, raw untrained head outputs and five017 variants. Cached-only assertions independently verify every target/metric/edit, snapshot/checkpoint hashes, paired initialization/parameter counts/horizon and minibatch RNG histories. Smoke is infrastructure evidence, not retrieval learning.
 
 - Refreshed smoke prerequisite [20261103-153003-202ba40a](runs/20261103-153003-202ba40a.md) uses the corrected full-config checkpoint identity guard. Same unchanged data code and source bank. Cached trace/target/metric checks rerun before handoff; old smoke records remain intact.
+
+- Real020 [20261103-172328-e082426c](runs/20261103-172328-e082426c.md) uses exactly the first64training cases from the verified source bank. Cached verification checks token/target/example-ID identity, independent source labels, checkpoint/source/config hashes, both finite64x4x6logit traces and full64/64predictions. Zero extra model executions; no generator/table/encoder change or OOD data.

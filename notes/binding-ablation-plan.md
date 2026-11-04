@@ -52,3 +52,5 @@
 - [x] Update notes design/decisions/data/results/status/log/artifact index with actual evidence. Prepare a guarded normal-Terminal save/push/execute-one handoff; no pilot budget or MPS result invented.
 
 Execution evidence: input-only preflight20261103-152439-b27d762a, refreshed CPU smoke20261103-153003-202ba40a, final CPU suite77tests/76pass/1MPSskip48.067s. Fresh review's checkpoint config finding fixed RED→GREEN. Code/evidence/notes commit and real020execution are deferred to the guarded normal-Terminal handoff; those outcomes are not claimed completed here.
+
+2026-11-03 real gate follow-up: implementation/evidence published as0c0b5f52bcbe7e9969c1fa8ca03c627f62a922ec. Request020completed as20261103-172328-e082426c (both64/64 at100updates/horizon4). Cached verification passed without model execution. Only021calibration active; fresh20warmups+500measured steps per arm, pilot budget still unset.
