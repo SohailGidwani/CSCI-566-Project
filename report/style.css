@@ -27,6 +27,12 @@ code { font: 8pt "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
 .figure-block p { text-align: justify; font-size: 9pt; line-height: 1.15; margin: 4pt 0; }
 .wide { column-span: all; break-inside: avoid; }
 .figure-block img:not(.equation-inline):not(.equation-display) { width: 100%; display: block; }
+.figure-pair img:not(.equation-inline):not(.equation-display) { width: 48.8%; display: inline-block; vertical-align: top; }
+.column-figure { width: 100%; }
+.column-table { break-inside: avoid; margin: 8pt 0; }
+.column-table table { font-size: 8.3pt; }
+.column-table td, .column-table th { padding: 3pt 3pt; }
+.column-table p { font-size: 9pt; line-height: 1.15; text-align: justify; }
 .equation-inline { height: auto; max-width: 100%; }
 .equation-display { display: block; height: auto; max-width: 100%; margin: 8pt auto; }
 table { width: 100%; border-collapse: collapse; margin: 8pt 0 5pt; font-size: 9pt; line-height: 1.15; break-inside: avoid; }

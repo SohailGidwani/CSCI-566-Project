@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/report/build.py", line 340, in build
+    run.metrics.update(check(),model_executions=0,optimizer_updates=0,source_run_count=len(IDS),
+                       ~~~~~^^
+  File "/Users/sohail/Documents/CSCI-566-Project/report/check.py", line 66, in check
+    assert phrase in compact, f'Missing rendered test-verification fact: {phrase}'
+           ^^^^^^^^^^^^^^^^^
+AssertionError: Missing rendered test-verification fact: 87 tests

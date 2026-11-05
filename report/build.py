@@ -13,7 +13,7 @@ os.environ.setdefault('XDG_CACHE_HOME', str(Path(__file__).resolve().parent / '.
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 import numpy as np
 
 from src.runtime import LEAD, Run, write_json
@@ -119,7 +119,42 @@ def architecture():
     save(fig,'architecture')
 
 
+def puzzle_example():
+    from src.data.operators import TABLES, fold
+    labels = [1, 2, 4]
+    left = {name: fold(labels, TABLES[name]) for name in ('parallel', 'sequential')}
+    right = {name: TABLES[name][labels[0]][TABLES[name][labels[1]][labels[2]]]
+             for name in ('parallel', 'sequential')}
+    assert left == {'parallel': 3, 'sequential': 4} and right == {'parallel': 3, 'sequential': 5}
+    write_json(HERE / 'illustrative_example.json', {
+        'kind': 'illustrative_schematic', 'benchmark_sample': False,
+        'source': 'src/data/operators.py; frozen v3 tables', 'path_labels': labels,
+        'left_fold': left, 'right_grouping': right, 'query': ['s', 't'],
+        'path_highlighting': 'reader explanation only; never a model feature'})
+    fig, ax = plt.subplots(figsize=(3.35, 2.2))
+    ax.set(xlim=(0, 1), ylim=(0, .78), aspect='equal'); ax.axis('off')
+    positions = {'s':(.08,.60), 'a':(.36,.60), 'b':(.64,.60), 't':(.92,.60),
+                 'u':(.34,.29), 'v':(.64,.29)}
+    for start_name, end_name, label, main in [('s','a',1,True),('a','b',2,True),('b','t',4,True),
+                                             ('s','u',5,False),('u','v',0,False)]:
+        start, end = positions[start_name], positions[end_name]
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>', mutation_scale=10,
+                     shrinkA=11, shrinkB=11, linewidth=1.4 if main else .8,
+                     color='black' if main else GRAY, linestyle='-' if main else '--'))
+        ax.text((start[0]+end[0])/2, (start[1]+end[1])/2+.06, str(label),
+                ha='center', va='center', fontsize=9, color='black' if main else GRAY)
+    for name, (x, y) in positions.items():
+        ax.add_patch(Circle((x,y), .045, facecolor='white', edgecolor='black', linewidth=.8))
+        ax.text(x,y,name,ha='center',va='center',fontsize=9)
+    ax.text(.5,.75,'Query: s → t; path labels (1, 2, 4)',ha='center',fontsize=8.5)
+    ax.text(.5,.09,'S3 left fold = 3     Latin left fold = 4',ha='center',fontsize=8.2)
+    ax.text(.5,.01,'Illustration only; not a generated puzzle',ha='center',fontsize=7.4)
+    fig.subplots_adjust(left=.02,right=.98,bottom=.03,top=.98)
+    save(fig, 'puzzle_example')
+
+
 def figures():
+    puzzle_example()
     architecture()
     fig, ax = plt.subplots(figsize=(6.8, 1.55), layout='constrained')
     for i, model in enumerate(('logistic','forest')):
@@ -135,52 +170,80 @@ def figures():
     ax.set(yticks=[2,1,0],yticklabels=['Logistic regression','Random forest','Oracle count'],
            xlim=(0,105),ylim=(-.5,2.5),xlabel='Held-out depth classification accuracy (%)')
     save(fig,'audit')
-    fig, axes = plt.subplots(1,2,figsize=(6.8,2.25),layout='constrained',sharey=True)
-    for ax, condition, title in zip(axes,('parallel','sequential'),('S3 composition','Latin-square left fold')):
+    loops = {condition: {depth: series('core', ['conditions',condition,'validation_id','accuracy_by_depth',str(depth)],
+                                       f'Loop{condition}{depth}') for depth in range(1,5)}
+             for condition in ('parallel','sequential')}
+    def draw_forced(ax, condition):
         for depth,color,marker in zip(range(1,5),(BLUE,ORANGE,TEAL,PURPLE),('o','s','^','D')):
-            values=series('core',['conditions',condition,'validation_id','accuracy_by_depth',str(depth)],f'Loop{condition}{depth}')
+            values = loops[condition][depth]
             assert len(values)==16
-            ax.plot(range(1,17),values*100,color=color,marker=marker,markersize=2.5,label=f'k = {depth}')
-        ax.axhline(100/6,color=GRAY,linestyle='--',linewidth=.8,label='uniform chance')
+            ax.plot(range(1,17),values*100,color=color,marker=marker,markersize=3,label=f'k = {depth}')
+        ax.axhline(100/6,color=GRAY,linestyle='--',linewidth=.8,label='Chance')
         ax.axvline(8,color=GRAY,linestyle=':',linewidth=.8)
-        ax.set(title=title,xlabel='Forced recurrent loop',xticks=[1,4,8,12,16],ylim=(0,35))
-    axes[0].set_ylabel('ID accuracy (%)')
-    axes[1].legend(fontsize=7,ncol=2,loc='upper right')
+        ax.set(title='(a) S3 composition' if condition == 'parallel' else '(b) Latin-square left fold',
+               xlabel='Forced recurrent loop',ylabel='ID accuracy (%)',xticks=[1,4,8,12,16],ylim=(0,35))
+        ax.legend(fontsize=7,ncol=3,loc='lower center',bbox_to_anchor=(.5,1.16))
+    fig, axes = plt.subplots(1,2,figsize=(6.8,2.7),layout='constrained',sharey=True)
+    for ax, condition in zip(axes, ('parallel','sequential')): draw_forced(ax, condition)
     save(fig,'forced_loops')
-    fig, axes = plt.subplots(1,2,figsize=(6.8,2.1),layout='constrained')
+    for condition, name in [('parallel','forced_s3'),('sequential','forced_latin')]:
+        fig, ax = plt.subplots(figsize=(3.35,2.65),layout='constrained')
+        draw_forced(ax, condition); save(fig,name)
     x=np.arange(2); width=.25
+    accuracy, agreement = [], []
     for j,(key,label,color) in enumerate((('original','Original',BLUE),('query_relation','Changed query label',ORANGE))):
         vals=[value(f'BindAcc{j}{i}','binding',['checkpoints','final',split,key,'accuracy'],macro=False)*100
               for i,split in enumerate(('training','validation_id'))]
-        axes[0].bar(x+(j-.5)*width,vals,width,label=label,color=color)
-    axes[0].set(ylabel='Target accuracy (%)',xticks=x,xticklabels=['Train subset','ID subset'],ylim=(0,105))
-    axes[0].legend(fontsize=7,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2)
+        accuracy.append((label,color,vals))
     for j,(key,label,color) in enumerate((('edge_order','Order',BLUE),('entity_names','Names',TEAL),('query_relation','Query edit',ORANGE))):
         vals=[value(f'BindAgree{j}{i}','binding',['checkpoints','final',split,key,'prediction_agreement'],macro=False)*100
               for i,split in enumerate(('training','validation_id'))]
-        axes[1].bar(x+(j-1)*width,vals,width,label=label,color=color)
-    axes[1].set(ylabel='Prediction agreement (%)',xticks=x,xticklabels=['Train subset','ID subset'],ylim=(0,105))
-    axes[1].legend(fontsize=7,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=3)
+        agreement.append((label,color,vals))
+    def draw_binding(ax, data, ylabel):
+        for j, (label,color,vals) in enumerate(data):
+            ax.bar(x+(j-(len(data)-1)/2)*width,vals,width,label=label,color=color,
+                   hatch=('','//','..')[j],edgecolor='white',linewidth=.4)
+        ax.set(ylabel=ylabel,xticks=x,xticklabels=['Train subset','ID subset'],ylim=(0,105))
+        ax.legend(fontsize=7,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2 if len(data)==2 else 3)
+    fig, axes = plt.subplots(1,2,figsize=(6.8,2.5),layout='constrained')
+    draw_binding(axes[0],accuracy,'Target accuracy (%)')
+    draw_binding(axes[1],agreement,'Prediction agreement (%)')
     save(fig,'binding')
-    fig, axes = plt.subplots(1,2,figsize=(6.8,2.45),layout='constrained')
+    for name, data, ylabel in [('binding_accuracy',accuracy,'Target accuracy (%)'),
+                               ('binding_agreement',agreement,'Prediction agreement (%)')]:
+        fig, ax = plt.subplots(figsize=(3.35,2.45),layout='constrained')
+        draw_binding(ax,data,ylabel); save(fig,name)
+    losses, fits = {}, []
     for arm,color in [('pointwise',BLUE),('edge',ORANGE)]:
         progress=DATA[f'runs/{IDS["local"]}/metrics.json']['arms'][arm]['progress']
         for field,style,label in [('validation_loss','-',f'{arm}: ID CE'),('loss','--',f'{arm}: minibatch CE')]:
             vals=[value(f'Learning{arm}{field}{i}','local',['arms',arm,'progress',i,field],macro=False) for i in range(len(progress))]
-            axes[0].plot([p['step'] for p in progress],vals,style,color=color,label=label)
-    axes[0].set(xlabel='Optimizer update',ylabel='Cross-entropy (nats)',ylim=(0,None))
-    axes[0].legend(fontsize=6.4,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2)
+            losses[(arm,field)] = ([p['step'] for p in progress], vals, style, color, label)
     for j,(split,label,color) in enumerate([('training','Train pool',BLUE),('validation_id','ID validation',ORANGE)]):
         vals=[value(f'Fit{arm}{role}{split}','local',['arms',arm,role,split,'accuracy_by_loop',7],macro=False)*100
               for arm in ('pointwise','edge') for role in ('selected','final')]
-        axes[1].bar(np.arange(4)+(j-.5)*.34,vals,.34,color=color,label=label)
+        fits.append((label,color,vals))
     constant=value('LocalConstantPlot','local',['arms','pointwise','constant_baseline','id_accuracy'],macro=False)*100
-    axes[1].axhline(constant,color=GRAY,linestyle=':',linewidth=.9,label='training-selected constant (ID)')
-    axes[1].set(ylabel='Accuracy at cap 8 (%)',xticks=range(4),xticklabels=['Pointwise\nselected','Pointwise\nfinal','Edge\nselected','Edge\nfinal'],ylim=(0,110))
-    axes[1].tick_params(axis='x',labelsize=6.6)
-    axes[1].legend(fontsize=6.4,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2)
+    def draw_loss(ax):
+        for (arm, _), (steps, vals, style, color, label) in losses.items():
+            ax.plot(steps,vals,style,color=color,label=label,marker='o' if arm=='pointwise' else 's',markersize=3)
+        ax.set(xlabel='Optimizer update',ylabel='Cross-entropy (nats)',ylim=(0,None))
+        ax.legend(fontsize=6.8,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2)
+    def draw_fit(ax):
+        for j,(label,color,vals) in enumerate(fits):
+            ax.bar(np.arange(4)+(j-.5)*.34,vals,.34,color=color,label=label,
+                   hatch='' if j==0 else '//',edgecolor='white',linewidth=.4)
+        ax.axhline(constant,color=GRAY,linestyle=':',linewidth=.9,label='Constant (ID)')
+        ax.set(ylabel='Accuracy at cap 8 (%)',xticks=range(4),
+               xticklabels=['Pointwise\nselected','Pointwise\nfinal','Edge\nselected','Edge\nfinal'],ylim=(0,110))
+        ax.tick_params(axis='x',labelsize=7)
+        ax.legend(fontsize=7,loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2)
+    fig, axes = plt.subplots(1,2,figsize=(6.8,2.75),layout='constrained')
+    draw_loss(axes[0]); draw_fit(axes[1])
     save(fig,'learning')
-
+    for name, draw in [('learning_loss',draw_loss),('learning_accuracy',draw_fit)]:
+        fig, ax = plt.subplots(figsize=(3.35,2.7),layout='constrained')
+        draw(ax); save(fig,name)
 
 def numbers():
     value('TestPassed','test_verification',['tests_passed'],fmt='.0f')
@@ -245,9 +308,9 @@ def build():
                          'src/data/encode.py','src/data/operators.py','configs/project_spec_v3.json',
                          f'runs/{IDS["audit"]}/config.yaml',f'runs/{IDS["calibration"]}/environment.json'):
             FILES[relative]=hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()
-        with plt.rc_context({'font.family':'DejaVu Sans','font.size':8,'axes.titlesize':9,'axes.labelsize':8,
+        with plt.rc_context({'font.family':'DejaVu Sans','font.size':8.5,'axes.titlesize':9,'axes.labelsize':8.5,
                              'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.6,
-                             'xtick.labelsize':7,'ytick.labelsize':7,'legend.frameon':False,
+                             'xtick.labelsize':7.5,'ytick.labelsize':7.5,'legend.frameon':False,
                              'pdf.fonttype':42,'svg.fonttype':'none','lines.linewidth':1.2}):
             numbers();figures()
         write_json(HERE/'values.json',RECORDS)
@@ -257,7 +320,8 @@ def build():
         (HERE/'values.tex').write_text('% Generated from retained metrics by report/build.py\n' + ''.join(
             '\\newcommand{\\'+r['name']+'}{'+r['display']+'}\n' for r in RECORDS if r['macro']))
         sources={}
-        for name in ('build.py','check.py','render.py','style.css','midterm.tex','references.bib','architecture.mmd','test_verification.json'):
+        for name in ('build.py','check.py','render.py','style.css','midterm.tex','references.bib','architecture.mmd',
+                     'test_verification.json','illustrative_example.json','solver_followup_proposal.json'):
             relative=f'report/{name}';sources[relative]=hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()
             destination=run.path/'source'/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/relative,destination)
         manifest={'files':FILES,'report_source_files':sources,'source_runs':IDS,'base_commit':run.record['commit_sha'],

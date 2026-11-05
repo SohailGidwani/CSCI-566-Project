@@ -45,10 +45,16 @@ def render():
     equation_records = []
     parser = MathTextParser('path')
 
-    def contains(node, kind):
+    def contains(node, kind, text=None):
         if isinstance(node, dict):
-            return node.get('t') == kind or any(contains(v, kind) for v in node.values())
-        return isinstance(node, list) and any(contains(v, kind) for v in node)
+            return (node.get('t') == kind and (text is None or node.get('c') == text)) or any(contains(v, kind, text) for v in node.values())
+        return isinstance(node, list) and any(contains(v, kind, text) for v in node)
+
+    def image_stems(node):
+        if isinstance(node, dict):
+            if node.get('t') == 'Image': return [Path(node['c'][2][0]).stem]
+            return [stem for value in node.values() for stem in image_stems(value)]
+        return [stem for value in node for stem in image_stems(value)] if isinstance(node, list) else []
 
     def walk(node):
         if isinstance(node, list): return [walk(v) for v in node]
@@ -82,14 +88,36 @@ def render():
                 'forced_loops':'Per-depth ID accuracy through sixteen forced loops for S3 and Latin-square selected checkpoints.',
                 'binding':'Correctness and prediction agreement after target-preserving presentation edits and target-changing queried-label edits.',
                 'learning':'Local-binding validation loss rises as minibatch loss falls; training accuracy improves without held-out retrieval gains.'}
+            descriptions.update({
+                'puzzle_example':'Illustrative six-node graph, not a benchmark sample. The path labels 1,2,4 yield S3 class 3 and Latin class 4; highlighting is for the reader only.',
+                'forced_s3':'Selected S3 checkpoint: ID accuracy by depth across sixteen forced loops; common axes with the adjacent Latin panel.',
+                'forced_latin':'Selected Latin-square checkpoint: ID accuracy by depth across sixteen forced loops; common axes with the adjacent S3 panel.',
+                'binding_accuracy':'Original versus edited-target accuracy on fixed 64-case train and ID subsets of the final depth-one checkpoint.',
+                'binding_agreement':'Prediction agreement after edge-order, entity-name and queried-label edits. Query edits change targets, so unchanged predictions are undesirable.',
+                'learning_loss':'Local-binding ID loss rises while training minibatch loss falls. Markers distinguish the two encoder arms.',
+                'learning_accuracy':'Supplementary local-binding selected/final full-pool train and ID accuracies at cap 8, also reported in Table 2.'})
             node['c'][1] = [{'t':'Str','c':descriptions[Path(node['c'][2][0]).stem]}]
         if node.get('t') == 'Div' and contains(node, 'Image'):
-            node['c'][0][1].extend(['figure-block', 'wide'])
+            stems = image_stems(node)
+            node['c'][0][1].append('figure-block')
+            if len(stems) > 1:
+                node['c'][0][1].extend(['wide', 'figure-pair'])
+            else:
+                node['c'][0][1].append('wide' if stems[0] in ('architecture','audit') else 'column-figure')
         if node.get('t') == 'Div' and contains(node, 'Table'):
-            node['c'][0][1].append('wide')
+            node['c'][0][1].append('column-table' if contains(node, 'Str', 'Arm') else 'wide')
         return {k:walk(v) for k,v in node.items()}
 
     ast = walk(ast)
+    grouped = []
+    for block in ast['blocks']:
+        if (block.get('t') == 'Div' and 'figure-pair' in block['c'][0][1]
+                and grouped and grouped[-1].get('t') == 'Header'):
+            # Column-spanning figures otherwise strand their preceding heading.
+            grouped.append({'t':'Div','c':[['', ['wide','figure-group'], []], [grouped.pop(), block]]})
+        else:
+            grouped.append(block)
+    ast['blocks'] = grouped
     ast['blocks'][0]['c'][0][0] = 'report-title'
     appendix = next(i for i,b in enumerate(ast['blocks']) if b.get('t') == 'Header'
                     and b['c'][1][0] == 'evidence-register-and-reporting-scope')

@@ -1,0 +1,23 @@
+{
+  "benchmark_sample": false,
+  "kind": "illustrative_schematic",
+  "left_fold": {
+    "parallel": 3,
+    "sequential": 4
+  },
+  "path_highlighting": "reader explanation only; never a model feature",
+  "path_labels": [
+    1,
+    2,
+    4
+  ],
+  "query": [
+    "s",
+    "t"
+  ],
+  "right_grouping": {
+    "parallel": 3,
+    "sequential": 5
+  },
+  "source": "src/data/operators.py; frozen v3 tables"
+}

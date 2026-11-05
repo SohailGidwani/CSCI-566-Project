@@ -3,7 +3,7 @@
   "weasyprint": "67.0",
   "tinycss2": "1.5.1",
   "tinycss2_path": "/Users/sohail/miniconda3/pkgs/tinycss2-1.5.1-pyhcf101f3_0/site-packages/tinycss2",
-  "math_nodes": 35,
+  "math_nodes": 38,
   "equations": [
     {
       "file": "equations/8254c329a92850f6.svg",
@@ -18,6 +18,11 @@
     {
       "file": "equations/3c14cc16f3a7083a.svg",
       "tex": "r_1-\\sum_{i=2}^k r_i\\; (\\mathrm{mod}\\;6)",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
       "display": false
     },
     {
@@ -86,6 +91,11 @@
       "display": false
     },
     {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
       "file": "equations/8f854692d8bc8def.svg",
       "tex": "1/6",
       "display": false
@@ -103,41 +113,6 @@
     {
       "file": "equations/349ba76d907adfab.svg",
       "tex": "\\times",
-      "display": false
-    },
-    {
-      "file": "equations/8518c51538bce5e3.svg",
-      "tex": "S_t=\\prod_{j<t}(1-\\lambda_j),\\quad p_t=S_t\\lambda_t\\ (t<T).",
-      "display": true
-    },
-    {
-      "file": "equations/f945e94d3c000c49.svg",
-      "tex": "p_T=S_T",
-      "display": false
-    },
-    {
-      "file": "equations/2c1df24ccdda5ba3.svg",
-      "tex": "\\mathcal{L}=\\sum_{t=1}^{T}p_t\\,\\mathrm{CE}(q_t,y)+\\beta\\,\\mathrm{KL}(p\\Vert g).",
-      "display": true
-    },
-    {
-      "file": "equations/85437d23e9ffe6be.svg",
-      "tex": "g_t=\\alpha(1-\\alpha)^{t-1}",
-      "display": false
-    },
-    {
-      "file": "equations/4610b8b9967b1dc2.svg",
-      "tex": "t<T",
-      "display": false
-    },
-    {
-      "file": "equations/370eb95f82dec229.svg",
-      "tex": "g_T=(1-\\alpha)^{T-1}",
-      "display": false
-    },
-    {
-      "file": "equations/67c204a35c35f65d.svg",
-      "tex": "\\alpha=.2",
       "display": false
     },
     {
@@ -178,6 +153,46 @@
     {
       "file": "equations/4893e9df8b5496eb.svg",
       "tex": "\\alpha",
+      "display": false
+    },
+    {
+      "file": "equations/349ba76d907adfab.svg",
+      "tex": "\\times",
+      "display": false
+    },
+    {
+      "file": "equations/8518c51538bce5e3.svg",
+      "tex": "S_t=\\prod_{j<t}(1-\\lambda_j),\\quad p_t=S_t\\lambda_t\\ (t<T).",
+      "display": true
+    },
+    {
+      "file": "equations/f945e94d3c000c49.svg",
+      "tex": "p_T=S_T",
+      "display": false
+    },
+    {
+      "file": "equations/2c1df24ccdda5ba3.svg",
+      "tex": "\\mathcal{L}=\\sum_{t=1}^{T}p_t\\,\\mathrm{CE}(q_t,y)+\\beta\\,\\mathrm{KL}(p\\Vert g).",
+      "display": true
+    },
+    {
+      "file": "equations/85437d23e9ffe6be.svg",
+      "tex": "g_t=\\alpha(1-\\alpha)^{t-1}",
+      "display": false
+    },
+    {
+      "file": "equations/4610b8b9967b1dc2.svg",
+      "tex": "t<T",
+      "display": false
+    },
+    {
+      "file": "equations/370eb95f82dec229.svg",
+      "tex": "g_T=(1-\\alpha)^{T-1}",
+      "display": false
+    },
+    {
+      "file": "equations/67c204a35c35f65d.svg",
+      "tex": "\\alpha=.2",
       "display": false
     }
   ],

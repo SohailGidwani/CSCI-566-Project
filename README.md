@@ -6,11 +6,17 @@ Sohail Haresh Gidwani (lead), Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler D
 
 We study whether useful recurrent computation responds differently to parallel-friendly and sequential-favoring composition on matched graph inputs. The graph, query, relation labels and visible input length are paired across conditions; the answer-generating operator changes.
 
-**Current stage — November 4, 2026:** the controlled testbed, correctness checks, leakage audit, non-halting pilots and binding diagnostics are implemented. Pilots reveal strong training fit with poor held-out generalization. Learned halting and external validation remain gated future work. **Depths 7–12 stay sealed.**
+**Current stage — November 5, 2026:** the controlled testbed, correctness checks, leakage audit, non-halting pilots and binding diagnostics are implemented. Pilots reveal strong training fit with poor held-out generalization. Learned halting and external validation remain gated future work. **Depths 7–12 stay sealed.**
 
 [Midterm report (review PDF)](report/midterm.pdf) · [Report sources and rebuild instructions](report/README.md) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Remaining plan](notes/midterm-plan.md)
 
 Midterm deadline: **November 9, 2026, 11:59 pm Pacific**. The report covers progress, literature review, initial results and the updated plan, with explicit responses to the TA feedback on halting stability and benchmark extensions. It remains for author review before submission.
+
+## A worked puzzle
+
+![Illustrative graph with query s to t and path labels 1, 2, 4. The same path yields S3 class 3 and Latin class 4.](report/figures/puzzle_example.svg)
+
+This hand-specified schematic is **not a generated benchmark sample or a measured result**. Solid edges highlight the answer path for the reader; gold paths never enter model inputs. The real dataset always has 24 nodes, 32 edges and 100 atomic tokens. [Symbolically checked example](report/illustrative_example.json).
 
 ## Dataflow and model
 
@@ -53,7 +59,7 @@ Order/name edits preserve the gold label; queried-relation edits change it. High
 
 ![In the matched local-binding experiment, validation cross-entropy rises as minibatch cross-entropy falls. Whole-pool training fit improves while held-out retrieval stays weak.](report/figures/learning.svg)
 
-The intervention did not resolve held-out retrieval under the fixed budget. All figures are exported from retained metrics, not illustrative predictions. [Full-precision values and source pointers](report/evidence.csv) · [Input hashes](report/source_manifest.json) · [Editable diagram](report/architecture.mmd).
+The intervention did not resolve held-out retrieval under the fixed budget. Empirical plots are exported from retained metrics. The worked puzzle is a separately labeled schematic, not an experimental result. [Full-precision values and source pointers](report/evidence.csv) · [Input hashes](report/source_manifest.json) · [Editable diagram](report/architecture.mmd).
 
 ## Data contract and operators
 
@@ -107,6 +113,8 @@ Each `runs/<id>/` retains resolved config, source/config hashes, environment, st
 ## Artifacts and reproduction
 
 Checkpoints, datasets, large traces, manifests, source snapshots and Drive-upload staging folders are Git-ignored. The shared **CSCI-566-Structure-Compute/artifacts/** Drive folder holds those larger artifacts for teammates; Git holds code, small metrics, summaries, notes and report figures. Uploads are manual, with actual locations/status recorded in [notes/artifacts.md](notes/artifacts.md). Preserve historical runs and frozen upload bundles.
+
+The report also provides [standalone vector panels and placement details](report/README.md#figure-placement). Its [next solver diagnostic](report/solver_followup_proposal.json) is a proposal, not an active run.
 
 For report regeneration, use the existing Python environment and follow [report/README.md](report/README.md):
 
