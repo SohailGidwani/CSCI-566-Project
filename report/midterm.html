@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Can a Neural Network Learn How Long to Think? - Midterm
+Progress Report</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+<meta name="author" content="Sohail Haresh Gidwani; Manaswi Kalyan; Aditya Raj Vepamaninti; Tyler Davis">
+</head>
+<body>
+<div id="report-title" class="center">
+<p><span><strong>Midterm Progress Report for CSCI 566: Deep
+Learning</strong></span></p>
+<p><span><strong>Can a Neural Network Learn How Long to
+Think?</strong></span></p>
+<p><strong>Sohail Haresh Gidwani</strong><br />
+sgidwani@usc.edu</p>
+<p><strong>Manaswi Kalyan</strong><br />
+mkalyan@usc.edu</p>
+<p><strong>Aditya Raj Vepamaninti</strong><br />
+vepamani@usc.edu</p>
+<p><strong>Tyler Davis</strong><br />
+twdavis@usc.edu</p>
+<p><span>November 4, 2026. Review draft.</span></p>
+</div>
+<div class="paper-body">
+<section class="unnumbered abstract">
+<h2 class="unnumbered">Abstract</h2>
+<p>We study whether a recurrent Transformer learns to use different
+amounts of computation for parallel-friendly and sequential-favoring
+composition on matched graphs. We have implemented the dataset,
+correctness and leakage checks, and a shared recurrent model. The
+initial models fit the training data but generalize poorly: final
+training accuracy reaches 94.08–95.75%, compared with 17.75–20.00% on
+held-out graphs. Increasing the training pool under a fixed update
+budget did not resolve this gap. A depth-one diagnostic exposed
+difficulty retrieving a single queried edge label, and adding local
+edge/query context improved training fit without a held-out advantage.
+We therefore prioritize solver learning before training a stopping head.
+This report presents the completed experiments and a revised plan for
+warm-started halting, collapse monitoring, and conditional arithmetic
+and CLRS-derived evaluation. Depths 7–12 remain sealed.</p>
+</section>
+<h1 data-number="1" id="progress-so-far"><span
+class="header-section-number">1</span> Progress so far</h1>
+<p>At matched graph depth and input size, does the composition rule
+change how much useful recurrent computation a model learns to use?
+Associative operations permit balanced regrouping. Non-associativity
+removes that direct regrouping rule, although it does not establish a
+lower bound on neural loops. We aim to measure the compute–depth
+relationship in both conditions.</p>
+<p>Each puzzle has 24 nodes, 32 directed edges and exactly one
+source-to-target path. The answer is the left fold of its
+<img class="equation-inline" src="equations/8254c329a92850f6.svg" style="width:7.0pt;vertical-align:-0.0pt" alt="k">
+relation labels. Shuffled edge triples and four query/readout tokens
+give 100 atomic tokens and six answer classes. Paired conditions share
+the graph, query and labels; only the composition table changes. The
+core rules are order-sensitive associative
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3">
+composition and a fixed non-associative Latin square. Addition mod 6 and
+subtraction mod 6 are controls: subtraction is non-associative, yet its
+fold reduces to
+<img class="equation-inline" src="equations/3c14cc16f3a7083a.svg" style="width:88.0pt;vertical-align:-10.0pt" alt="r_1-\sum_{i=2}^k r_i\; (\mathrm{mod}\;6)">.</p>
+<div class="center figure-block wide">
+<div class="minipage figure-block wide">
+<p><img src="figures/architecture.svg"
+alt="Graph-family splitting, atomic encoding and shared recurrent layer; audit metadata excluded and future stopping separated." /></p>
+<p><strong>Figure 1.</strong> Data flow and recurrent model. Solid
+arrows show implemented computation; the dashed stopping branch is
+planned. Each loop receives the original input. Depth, gold path and
+distractor count are available only to the audit. The attached halting
+MLP has not been trained as a stopping policy.</p>
+</div>
+</div>
+<p>The generator, independent solver, encoder, audit and experiment
+infrastructure are complete. We have run non-halting pilots in both core
+conditions. Confidence exits, the halting objective and warm-start
+training remain to be implemented. The main obstacle is learning:
+neither condition yet solves held-out graphs reliably.</p>
+<h2 class="unnumbered"
+id="implemented-experimental-protocol">Implemented experimental
+protocol</h2>
+<p>The pointwise encoding is
+<img class="equation-inline" src="equations/c1990a0f106dc5db.svg" style="width:124.0pt;vertical-align:-4.0pt" alt="e=E_{\mathrm{token}}(x)+E_{\mathrm{position}}(x)">.
+Current code initializes
+<img class="equation-inline" src="equations/669e31ec3fe92908.svg" style="width:31.0pt;vertical-align:-2.0pt" alt="h_0=0">
+and repeats
+<img class="equation-display" src="equations/b279a89b95aeff6c.svg" style="width:126.0pt;vertical-align:-2.0pt" alt="h_t=F_\theta\!\left(\mathrm{LN}(h_{t-1}+W_{\mathrm{in}}e)\right).">
+The answer distribution
+<img class="equation-inline" src="equations/919224812081875b.svg" style="width:10.0pt;vertical-align:-3.0pt" alt="q_t">
+is a linear projection and softmax of the normalized READOUT state. One
+pre-norm bidirectional Transformer layer is shared across all loops.
+Pilots use width 128, four heads, FFN width 512, FP32, batch 32, AdamW
+(LR
+<img class="equation-inline" src="equations/03a3b39355154ca3.svg" style="width:44.0pt;vertical-align:-1.0pt" alt="3\times10^{-4}">,
+weight decay .01) and gradient clipping at 1. The original model has
+265,863 parameters, including the unused halting head. Each batch
+samples a horizon uniformly from 1–8; training minimizes answer
+cross-entropy (CE) at that final step.</p>
+<p>Core pilots train on depths 1–4. We select the checkpoint with the
+lowest cap-8 in-distribution (ID) validation CE on 400 held-out cases,
+100 per depth, taking the earliest checkpoint on ties. Depths 5–6 are
+reserved for the later pilot proxy split; they do not select these
+solver checkpoints. Final training and validation will span 1–6. Graph
+families are split before augmentation. Depth, solution path, answer,
+generator seed and true distractor count are excluded from the token
+tensor.</p>
+<h1 data-number="2" id="literature-review"><span
+class="header-section-number">2</span> Literature review</h1>
+<p>Adaptive Computation Time (ACT) learns the number of internal
+recurrent steps through a differentiable stopping mechanism <span
+class="citation" data-cites="graves2016">(Graves 2016)</span>. Universal
+Transformers combine shared recurrent self-attention with dynamic
+per-position halting <span class="citation"
+data-cites="dehghani2019">(Dehghani et al. 2019)</span>. PonderNet
+models a conditional stopping hazard and minimizes expected prediction
+loss with KL regularization toward a geometric prior <span
+class="citation" data-cites="banino2021">(Banino et al. 2021)</span>. We
+plan to use this supervised objective with finite-cap tail handling. Its
+stability on our graph task remains an experimental question.</p>
+<p>Bansal et al. study overthinking under additional recurrence and
+retain an explicit copy of the input through a recall architecture <span
+class="citation" data-cites="bansal2022">(Bansal et al. 2022)</span>.
+Fan et al. investigate looped Transformers for length generalization,
+including input injection and step-dependent supervision <span
+class="citation" data-cites="fan2025">(Fan et al. 2025)</span>. Our
+model also receives the original input at every step. Its training
+horizon is sampled independently of graph depth, however, and it
+receives no step-dependent algorithmic targets. We retain absolute token
+positions and omit recurrence-index embeddings; forced rollouts test
+whether extra iterations help or harm predictions.</p>
+<p>Kohli et al. are the closest related study. Their recurrent-depth
+Transformers compose parametric knowledge and extrapolate reasoning
+depth, while additional loops can cause overthinking. They combine
+output-distribution convergence and low entropy for adaptive stopping
+<span class="citation" data-cites="kohli2026">(Kohli et al.
+2026)</span>. We focus on graphs supplied in each input and hold the
+graph constant while changing its composition rule. Comparing stopping
+policies on one checkpoint will further isolate the effect of stopping
+from solver training. We do not claim a new recurrent architecture or
+establish methodological novelty.</p>
+<p>CLRS provides classical algorithmic tasks with reference trajectories
+and algorithm-specific inputs and outputs <span class="citation"
+data-cites="velickovic2022">(Veličković et al. 2022)</span>. It would
+broaden evaluation beyond our custom graph family. Its canonical
+size-extrapolation protocol changes problem size between training and
+test, whereas our core study holds visible size fixed. We therefore
+distinguish a possible fixed-size, <em>CLRS-derived</em> BFS/DFS
+extension from a standard CLRS benchmark result. The present synthetic
+experiments alone have limited external validity.</p>
+<h1 data-number="3" id="initial-results"><span
+class="header-section-number">3</span> Initial results</h1>
+<h2 data-number="3.1" id="correctness-and-leakage-screening"><span
+class="header-section-number">3.1</span> Correctness and leakage
+screening</h2>
+<p>All four tables pass closure and Latin-square checks; only
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3">
+and addition pass associativity. An independent path counter and solver
+verify unique paths and gold labels. Symbolic answers are unchanged by
+entity renaming or edge reordering. Our first random-DAG generator
+failed the shallow-depth screen. We revised it to match query degrees
+and the global degree sequence. The current
+<code>degree-matched-flow-v3</code> audit uses 1,200 training and 1,200
+held-out graph families, balanced across depths 1–6.
+<span>[A]</span></p>
+<p>Logistic and forest depth accuracy are both 16.92%, near uniform
+chance (Figure 2). Their 95% bootstrap intervals are [14.83, 19.00]% and
+[14.83, 19.00]%, respectively. Refitted permutation tests give
+<img class="equation-inline" src="equations/500be27224b6c043.svg" style="width:43.0pt;vertical-align:-3.0pt" alt="p=0.38">
+for both, using 99 permutations and 1,000 group-bootstrap resamples.
+These probes found no signal in the tested shallow features; untested
+shortcuts may remain. The true off-path edge count,
+<img class="equation-inline" src="equations/112d62a2b49727fa.svg" style="width:32.0pt;vertical-align:-1.0pt" alt="32-k">,
+perfectly identifies depth and serves as an oracle positive control
+excluded from model inputs.</p>
+<div class="center figure-block wide">
+<div class="minipage figure-block wide">
+<p><img src="figures/audit.svg"
+alt="Held-out shallow depth classifiers near uniform chance, with bootstrap intervals and a perfect deliberate-leak positive control." /></p>
+<p><strong>Figure 2.</strong> Held-out shallow depth screening on the
+repaired generator. Intervals describe graph-family sample uncertainty,
+not training-seed variation. The dashed line is uniform chance,
+<img class="equation-inline" src="equations/8f854692d8bc8def.svg" style="width:17.0pt;vertical-align:-1.0pt" alt="1/6">.
+The oracle count is deliberately unavailable to the model. Source:
+A.</p>
+</div>
+</div>
+<h2 data-number="3.2"
+id="fixed-recurrent-baselines-and-the-generalization-gap"><span
+class="header-section-number">3.2</span> Fixed recurrent baselines and
+the generalization gap</h2>
+<p>A width-32 model reaches 100.00% and 100.00% accuracy on 64 training
+examples at 100 updates with four loops. This verifies that the training
+pipeline can memorize a small dataset. The width-128 pilot uses 1,200
+cases and 2,000 updates per condition. ID CE selects update 250 in both
+conditions; replaying the final checkpoints reveals the large
+training–validation gap in Table 1. <span>[B,C,D]</span></p>
+<div class="center wide">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Training pool / condition</th>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: right;">Update</th>
+<th style="text-align: right;">Train@8</th>
+<th style="text-align: right;">ID@8</th>
+<th style="text-align: right;">ID@16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1,200 /
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3"></td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">29.92</td>
+<td style="text-align: right;">15.50</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">1,200 /
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3"></td>
+<td style="text-align: left;">final</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">94.08</td>
+<td style="text-align: right;">17.75</td>
+<td style="text-align: right;">15.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">1,200 / Latin</td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">29.75</td>
+<td style="text-align: right;">17.00</td>
+<td style="text-align: right;">16.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">1,200 / Latin</td>
+<td style="text-align: left;">final</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">95.75</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">20.75</td>
+</tr>
+<tr>
+<td style="text-align: left;">10,000 /
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3"></td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">19.16</td>
+<td style="text-align: right;">17.00</td>
+<td style="text-align: right;">17.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">10,000 / Latin</td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">16.24</td>
+<td style="text-align: right;">16.25</td>
+<td style="text-align: right;">16.00</td>
+</tr>
+</tbody>
+</table>
+<div class="minipage">
+<p><strong>Table 1.</strong> Accuracy (%), seed 566, full training pools
+and the same 400-case held-out ID pool. @8/@16 denote fixed evaluation
+exits. Selection uses ID CE, not highest displayed accuracy. Final
+whole-pool accuracy for the 10k pilot was not evaluated. Original-pilot
+constants are missing; training-selected constants for the 10k
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3">/Latin
+conditions achieve 15.25%/21.00% ID accuracy. Sources: C–E.</p>
+</div>
+</div>
+<p>The 10k follow-up holds updates and sampled horizons fixed. Each
+example is therefore reused less often than in the original pilot.
+Held-out accuracy remains poor, but this fixed-update comparison cannot
+rule out benefits from more data with additional optimization. Neither
+experiment establishes the intended difference in useful compute between
+operators.</p>
+<h2 data-number="3.3"
+id="forced-loop-behavior-and-depth-one-retrieval"><span
+class="header-section-number">3.3</span> Forced-loop behavior and
+depth-one retrieval</h2>
+<div class="center figure-block wide">
+<div class="minipage figure-block wide">
+<p><img src="figures/forced_loops.svg"
+alt="Per-depth ID accuracy through sixteen forced loops for S3 and Latin-square selected checkpoints." /></p>
+<p><strong>Figure 3.</strong> ID accuracy by depth and forced loop for
+the selected original checkpoints, 100 held-out cases per depth and
+condition. The dotted vertical line marks training cap 8; the dashed
+horizontal line is
+<img class="equation-inline" src="equations/8f854692d8bc8def.svg" style="width:17.0pt;vertical-align:-1.0pt" alt="1/6">.
+Each saved trace executed all 16 loops. These are one-seed descriptive
+curves, with no seed-variability error bars. Source: C; selected outputs
+independently replayed in D.</p>
+</div>
+</div>
+<p>Longer forced rollouts do not consistently improve these checkpoints
+(Figure 3). The final
+<img class="equation-inline" src="equations/cdc525abf7a300b5.svg" style="width:12.0pt;vertical-align:-2.0pt" alt="S_3">
+model falls from 17.75% at loop 8 to 15.50% at loop 16, while the Latin
+model changes from 20.00% to 20.75%. We retain both selected and final
+results as fixed-loop baselines for the later stopping comparison.</p>
+<p>To separate retrieval from multi-edge composition, we restricted the
+same task format to
+<img class="equation-inline" src="equations/9b19467654aed1a2.svg" style="width:26.0pt;vertical-align:-0.0pt" alt="k=1">.
+All four operator targets then coincide. The original model reaches
+88.00% full-training accuracy at update 2,000 but only 18.50% ID
+accuracy; the selected model has 28.33%/18.00% train/ID accuracy. A
+constant class selected from training labels alone achieves 20.25% on
+ID. Even this depth-one diagnostic has not established reliable held-out
+retrieval. <span>[F]</span></p>
+<div class="center figure-block wide">
+<div class="minipage figure-block wide">
+<p><img src="figures/binding.svg"
+alt="Correctness and prediction agreement after target-preserving presentation edits and target-changing queried-label edits." /></p>
+<p><strong>Figure 4.</strong> Final depth-one checkpoint on the first 64
+training and first 64 ID cases, cap 8. Left: correctness against each
+current target. Right: agreement with the original prediction.
+Order/name edits preserve targets; queried-relation edits change all 64
+targets, so high unchanged-prediction agreement is undesirable for that
+edit. Accuracy and agreement measure different properties. Source:
+G.</p>
+</div>
+</div>
+<p>On the training subset, accuracy falls from 90.62% on original inputs
+to 6.25% against the edited query targets. Predictions remain unchanged
+in 93.75% of cases. The model is also sensitive to edge order and entity
+names (Figure 4). This pattern is consistent with memorization, although
+it does not isolate a cause in the architecture or optimizer. Probe
+results use 64 cases per split; whole-pool evaluations use 1,200/400.
+Relevant-edge versus distractor edits also differ in token position,
+which prevents attributing their difference solely to relevance.</p>
+<h2 data-number="3.4" id="a-matched-local-binding-intervention"><span
+class="header-section-number">3.4</span> A matched local-binding
+intervention</h2>
+<p>We next added the same local MLP to two depth-one models. The
+pointwise control repeats a token embedding in its local context; the
+edge/query model groups the visible triples. Both have 331,655
+parameters and use matching fresh initialization, source cases, batch
+indices and horizons. They retain absolute positions and global
+attention. This isolates the local grouping choice under a matched
+parameter budget, but the two models still have different effective
+function classes; neither is restricted to one-hop message passing. Both
+pass the 64-example overfit check and fresh 500-step timing calibration
+before the pilot. <span>[H,I]</span></p>
+<div class="center figure-block wide">
+<div class="minipage figure-block wide">
+<p><img src="figures/learning.svg"
+alt="Local-binding validation loss rises as minibatch loss falls; training accuracy improves without held-out retrieval gains." /></p>
+<p><strong>Figure 5.</strong> Matched local-binding pilot. Left: ID CE
+(solid) and the evaluated training minibatch CE (dashed); minibatch CE
+is not whole-training-pool loss. Right: full-pool accuracy at cap 8 for
+selected (update 250) and final (2,000) checkpoints. The dotted line is
+the training-selected constant’s ID accuracy. Both arms overfit without
+a reliable held-out advantage. Source: H.</p>
+</div>
+</div>
+<div class="center wide">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arm</th>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: right;">Train@8</th>
+<th style="text-align: right;">ID@8</th>
+<th style="text-align: right;">ID@16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pointwise</td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">27.00</td>
+<td style="text-align: right;">18.50</td>
+<td style="text-align: right;">19.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pointwise</td>
+<td style="text-align: left;">final</td>
+<td style="text-align: right;">86.25</td>
+<td style="text-align: right;">19.50</td>
+<td style="text-align: right;">18.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edge/query</td>
+<td style="text-align: left;">selected</td>
+<td style="text-align: right;">35.75</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">21.25</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edge/query</td>
+<td style="text-align: left;">final</td>
+<td style="text-align: right;">96.83</td>
+<td style="text-align: right;">19.25</td>
+<td style="text-align: right;">18.75</td>
+</tr>
+</tbody>
+</table>
+<p><span><strong>Table 2.</strong> Accuracy (%), 1,200 train / 400 ID
+depth-one cases. Both selected by earliest minimum ID@8 CE. Shared
+training-selected constant: 20.25% ID. Source: H.</span></p>
+</div>
+<p>The edge/query model fits training examples faster, but its selected
+ID accuracy remains below the shared constant baseline (Table 2). Local
+grouping did not resolve retrieval under this budget. The small
+differences on reused validation, including cap 16, are descriptive
+one-seed results. The experiment ended at its planned 2,000 updates per
+model.</p>
+<h2 data-number="3.5" id="runtime-verification-and-limitations"><span
+class="header-section-number">3.5</span> Runtime, verification and
+limitations</h2>
+<p>On Sohail’s M4 Pro (24 GB), MPS/FP32, batch 32 and cap 8, the
+original calibration averages 0.05608 s/step (570.6 examples/s). The
+local pointwise/edge arms average 0.05909/0.05937 s/step after 20
+warmups and 500 measured synchronized steps each. These repeated
+preloaded batches exclude generation and evaluation. They supported a
+fixed 2,000-update-per-arm budget: a 236.9 s cap-8-equivalent training
+estimate, not an end-to-end measurement. The sampled-horizon local
+pilot’s observed total wall time is 161.64 s; process peak RSS is
+581.73 MB, not accelerator peak memory. <span>[H,I,J]</span></p>
+<p>The complete unit suite passed 87 tests in 40.402 s with 0 skips in
+Sohail’s normal Terminal on November 4. This includes the MPS
+forward/backward smoke test; most other tests use CPU. The result is
+recorded from his supplied Terminal transcript and verifies
+implementation behavior, not learned reasoning. CPU CI remains
+independent of GPU availability.</p>
+<p>All neural pilots use seed 566, and validation is reused during
+engineering and checkpoint selection. Exact generator and environment
+versions are retained with each run. We have not measured trained-model
+online latency or early-exit savings. Reliable held-out learning and
+multi-seed comparisons are still needed before drawing conclusions about
+structure-sensitive compute.</p>
+<h1 data-number="4" id="updated-plan-for-the-remainder"><span
+class="header-section-number">4</span> Updated plan for the
+remainder</h1>
+<h2 data-number="4.1"
+id="learned-halting-and-stability-safeguards"><span
+class="header-section-number">4.1</span> Learned halting and stability
+safeguards</h2>
+<p>The TA feedback identified collapse to immediate stopping or to the
+loop cap as a primary risk. Our results reveal an earlier problem: the
+solver must first generalize. We will specify a numerical held-out
+acceptance criterion before one bounded follow-up to the depth-one
+diagnostic. Both core conditions must pass before training a stopping
+head. If learning remains unreliable, the final analysis will focus on
+that failure rather than adaptive compute.</p>
+<p>After that gate, we will test probability/gradient correctness and
+train the attached head with the benchmarked backbone frozen (checksum
+verified). Optional joint fine-tuning uses
+0.1<img class="equation-inline" src="equations/349ba76d907adfab.svg" style="width:9.0pt;vertical-align:-0.0pt" alt="\times">
+LR. The finite-cap objective is
+<img class="equation-display" src="equations/8518c51538bce5e3.svg" style="width:169.0pt;vertical-align:-12.0pt" alt="S_t=\prod_{j&lt;t}(1-\lambda_j),\quad p_t=S_t\lambda_t\ (t&lt;T).">
+Remaining survival mass is assigned to the terminal exit,
+<img class="equation-inline" src="equations/f945e94d3c000c49.svg" style="width:36.0pt;vertical-align:-3.0pt" alt="p_T=S_T">,
+giving
+<img class="equation-display" src="equations/2c1df24ccdda5ba3.svg" style="width:157.0pt;vertical-align:-10.0pt" alt="\mathcal{L}=\sum_{t=1}^{T}p_t\,\mathrm{CE}(q_t,y)+\beta\,\mathrm{KL}(p\Vert g).">
+The prior is
+<img class="equation-inline" src="equations/85437d23e9ffe6be.svg" style="width:81.0pt;vertical-align:-3.0pt" alt="g_t=\alpha(1-\alpha)^{t-1}">
+for
+<img class="equation-inline" src="equations/4610b8b9967b1dc2.svg" style="width:24.0pt;vertical-align:-0.0pt" alt="t&lt;T">,
+with
+<img class="equation-inline" src="equations/370eb95f82dec229.svg" style="width:77.0pt;vertical-align:-3.0pt" alt="g_T=(1-\alpha)^{T-1}">.
+At
+<img class="equation-inline" src="equations/67c204a35c35f65d.svg" style="width:32.0pt;vertical-align:-1.0pt" alt="\alpha=.2">,
+its terminal mass is 21.0% at cap 8 versus 8.6% at cap 12 (analytic
+values, not observed cap hits). Terminal forcing removes direct hazard
+supervision at the cap.</p>
+<div class="center wide">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Specified v3 trigger</th>
+<th style="text-align: left;">Planned response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Loop-1 mass
+<img class="equation-inline" src="equations/301a09abe4091c10.svg" style="width:32.0pt;vertical-align:-1.0pt" alt="&gt;.80">
+on depth
+<img class="equation-inline" src="equations/e04640abc77fe517.svg" style="width:20.0pt;vertical-align:-0.0pt" alt="\geq4">
+ID</td>
+<td style="text-align: left;">Lower
+<img class="equation-inline" src="equations/f3f3804480e8551a.svg" style="width:7.0pt;vertical-align:-3.0pt" alt="\beta">;
+inspect loop-1 answers and warm start.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cap-hit
+<img class="equation-inline" src="equations/45bf2ac97836d691.svg" style="width:32.0pt;vertical-align:-1.0pt" alt="&gt;.30"></td>
+<td style="text-align: left;">Raise
+<img class="equation-inline" src="equations/4893e9df8b5496eb.svg" style="width:7.0pt;vertical-align:-1.0pt" alt="\alpha">
+or use the allowed longer cap; inspect survival.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Proxy cap-hit
+<img class="equation-inline" src="equations/92f36b2302688747.svg" style="width:33.0pt;vertical-align:-0.0pt" alt="&gt;2\times">
+ID cap-hit</td>
+<td style="text-align: left;">Prefer randomized caps; report
+extrapolation risk.</td>
+</tr>
+</tbody>
+</table>
+<p><span><strong>Table 3.</strong> Designed safeguards; none has yet
+been exercised by a learned-halting run. Aggregation, zero-denominator
+handling and bounded response order will be frozen before running
+them.</span></p>
+</div>
+<p>Halting pilots train on 1–4 and use proxy depths 5–6 to select
+<img class="equation-inline" src="equations/f3f3804480e8551a.svg" style="width:7.0pt;vertical-align:-3.0pt" alt="\beta">
+(initial .001/.01/.1),
+<img class="equation-inline" src="equations/4893e9df8b5496eb.svg" style="width:7.0pt;vertical-align:-1.0pt" alt="\alpha">
+(initial .2), and cap 12 versus per-batch uniform 8–12. Final models
+train/validate on 1–6. Preserve raw hazards beyond the training cap and
+log pre-forcing survival at 8, 12 and 16. The completed runtime
+calibration is <em>not</em> this future penalty calibration.</p>
+<p>Compare fixed, KL-plus-entropy and learned exits on one learned
+checkpoint before end-to-end comparisons. Confidence requires two
+consecutive passes starting at loop 2. Sampled hazards and a
+deterministic CDF companion have separate metrics. Separate expected
+loops, executed blocks and measured runtime; full-trace mixtures are not
+early exits. A one-seed from-scratch ablation tests warm-start
+dependence. OOD 7–12 stays sealed until the final protocol freeze.</p>
+<h2 data-number="4.2" id="arithmetic-and-external-evaluation"><span
+class="header-section-number">4.2</span> Arithmetic and external
+evaluation</h2>
+<p>The TA feedback also recommends an established algorithmic or
+arithmetic task. Addition/subtraction configs and analysis are prepared,
+with requests 018/019 deferred. These controls test algebra on the same
+graph family, so they cannot alone address external validity. After
+stable three-seed core comparisons, we will make a go/no-go decision on
+fixed-size CLRS-derived BFS/DFS. It requires a tested node-state
+adapter, specified targets, tie-breaking and hint semantics, and a
+separately calibrated budget. This extension is not implemented.
+Standard CLRS trains/evaluates at size 16 and tests at size 64 <span
+class="citation" data-cites="velickovic2022">(Veličković et al.
+2022)</span>; a fixed-size adaptation would be reported separately. If
+time or learning results prevent it, the final report will retain the
+external-validity limitation.</p>
+<h2 class="unnumbered"
+id="schedule-decisions-and-reproducibility">Schedule, decisions and
+reproducibility</h2>
+<div class="center wide">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dates</th>
+<th style="text-align: left;">Deliverable and condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Nov 4–5</td>
+<td style="text-align: left;">Verify and freeze midterm PDF by Nov 5;
+submit Nov 9, 23:59 Pacific.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nov 6–12</td>
+<td style="text-align: left;">Freeze one bounded solver diagnostic and
+held-out acceptance criterion; reassess scope if it fails.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nov 13–19</td>
+<td style="text-align: left;">After solver learning: test halting
+probabilities/gradients, warm-start the head, select proxy settings and
+monitor collapse.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nov 20–24</td>
+<td style="text-align: left;">After stable pilots: freeze
+settings/manifests; compare seeds 566/567/568 and same-checkpoint
+policies. OOD only after protocol freeze.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nov 25–27</td>
+<td style="text-align: left;">After core comparisons: arithmetic
+controls if budget permits; decide on a separately calibrated
+CLRS-derived task.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nov 28–30</td>
+<td style="text-align: left;">Freeze verified poster/demo; present Nov
+30.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dec 1–7</td>
+<td style="text-align: left;">Finish analysis and handoff; freeze final
+PDF Dec 6; submit Dec 7, 23:59 Pacific.</td>
+</tr>
+</tbody>
+</table>
+<p><span><strong>Table 4.</strong> Remaining plan, conditional on the
+preceding results. Sohail executes heavy jobs through the M4 Pro
+queue.</span></p>
+</div>
+</div>
+<section id="references" class="unnumbered references paper-body">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-banino2021" class="csl-entry" role="listitem">
+Banino, Andrea, Jan Balaguer, and Charles Blundell. 2021.
+<em><span>PonderNet</span>: Learning to Ponder</em>. arXiv:2107.05407.
+<a
+href="https://arxiv.org/abs/2107.05407">https://arxiv.org/abs/2107.05407</a>.
+</div>
+<div id="ref-bansal2022" class="csl-entry" role="listitem">
+Bansal, Arpit, Avi Schwarzschild, Eitan Borgnia, et al. 2022.
+<em>End-to-End Algorithm Synthesis with Recurrent Networks: Logical
+Extrapolation Without Overthinking</em>. arXiv:2202.05826. <a
+href="https://arxiv.org/abs/2202.05826">https://arxiv.org/abs/2202.05826</a>.
+</div>
+<div id="ref-dehghani2019" class="csl-entry" role="listitem">
+Dehghani, Mostafa, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, and
+Łukasz Kaiser. 2019. <span>“Universal Transformers.”</span>
+<em>International Conference on Learning Representations</em>. <a
+href="https://arxiv.org/abs/1807.03819">https://arxiv.org/abs/1807.03819</a>.
+</div>
+<div id="ref-fan2025" class="csl-entry" role="listitem">
+Fan, Ying, Yilun Du, Kannan Ramchandran, and Kangwook Lee. 2025.
+<span>“Looped Transformers for Length Generalization.”</span>
+<em>International Conference on Learning Representations</em>. <a
+href="https://arxiv.org/abs/2409.15647">https://arxiv.org/abs/2409.15647</a>.
+</div>
+<div id="ref-graves2016" class="csl-entry" role="listitem">
+Graves, Alex. 2016. <em>Adaptive Computation Time for Recurrent Neural
+Networks</em>. arXiv:1603.08983. <a
+href="https://arxiv.org/abs/1603.08983">https://arxiv.org/abs/1603.08983</a>.
+</div>
+<div id="ref-kassis2026" class="csl-entry" role="listitem">
+Kassis, Timothy, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey
+M. Brueckner. 2026. <em>Scientific Agent Skills: A Library of Procedural
+Knowledge for Research Agents</em>. arXiv:2609.00065. <a
+href="https://arxiv.org/abs/2609.00065">https://arxiv.org/abs/2609.00065</a>.
+</div>
+<div id="ref-kohli2026" class="csl-entry" role="listitem">
+Kohli, Harsh, Srinivasan Parthasarathy, Huan Sun, and Yuekun Yao. 2026.
+<span>“Loop, Think, &amp; Generalize: Implicit Reasoning in
+Recurrent-Depth Transformers.”</span> <em>Conference on Language
+Modeling</em>. <a
+href="https://arxiv.org/abs/2604.07822">https://arxiv.org/abs/2604.07822</a>.
+</div>
+<div id="ref-velickovic2022" class="csl-entry" role="listitem">
+Veličković, Petar, Adrià Puigdomènech Badia, David Budden, et al. 2022.
+<span>“The <span>CLRS</span> Algorithmic Reasoning Benchmark.”</span>
+<em>International Conference on Machine Learning</em>. <a
+href="https://arxiv.org/abs/2205.15659">https://arxiv.org/abs/2205.15659</a>.
+</div>
+</div>
+</section>
+<section id="evidence-register-and-reporting-scope"
+class="unnumbered paper-body appendix">
+<h1 class="unnumbered">Evidence register and reporting scope</h1>
+<div class="center wide">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Run</th>
+<th style="text-align: left;">Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;"><code>20261024-223415-34ca3a84</code></td>
+<td style="text-align: left;">Repaired generator audit; CPU;
+depths1–6.</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;"><code>20261024-225005-6b4b2551</code></td>
+<td style="text-align: left;">Current-data 64-example overfit; both core
+conditions.</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><code>20261021-000948-0b8e5e48</code></td>
+<td style="text-align: left;">Original non-halting pilot; depths 1–4 ID
+selection.</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;"><code>20261024-213605-a0d7347c</code></td>
+<td style="text-align: left;">Zero-update selected/final checkpoint
+replay.</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;"><code>20261026-201158-5295f871</code></td>
+<td style="text-align: left;">10k-pool pilot; constants from same-run
+analysis.json.</td>
+</tr>
+<tr>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;"><code>20261026-211304-27430798</code></td>
+<td style="text-align: left;">Original depth-one retrieval; 1,200 train
+/ 400 ID.</td>
+</tr>
+<tr>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;"><code>20261103-131355-6ce73048</code></td>
+<td style="text-align: left;">Zero-update first 64/split binding
+probe.</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;"><code>20261103-175655-7c556da4</code></td>
+<td style="text-align: left;">Matched local-binding pilot; depth one
+only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">I</td>
+<td style="text-align: left;"><code>20261103-174204-aa5f191a</code></td>
+<td style="text-align: left;">Fresh local-arm 500-step MPS
+calibration.</td>
+</tr>
+<tr>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;"><code>20261020-234554-3b19a205</code></td>
+<td style="text-align: left;">Original model 500-step MPS
+calibration.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each run has a matching <code>notes/runs/&lt;id&gt;.md</code>,
+resolved config, environment, run record and metrics. Cached
+verification runs <code>20261103-131722-8d8e0889</code> and
+<code>20261103-185900-b892bff9</code> independently check G/H
+provenance, saved labels/traces and reported metrics without additional
+model executions. Current source is based on commit
+<code>85ecc087468c</code>; each historical run retains its own source
+identity. The report’s manifest hashes its exact input files; current
+repository code is not retroactively assigned to older experiments.</p>
+<h2 class="unnumbered"
+id="selection-denominators-and-uncertainty">Selection, denominators and
+uncertainty</h2>
+<p>Table 1 uses full training pools and 400 ID cases; original/final
+replay D evaluates the same 1,200/400 cases as C. All core ID depths 1–4
+have 100 cases each. E retains the same ID pool and fixed update/horizon
+schedule; final E whole-pool accuracy is unevaluated. F/H use depth one
+only; operator targets coincide at that depth. G and H binding probes
+use the first 64 cases in each split, not independent random samples of
+the full pool. Gold-preserving edits and changed-target edits are
+reported separately.</p>
+<p>All neural comparisons are exploratory seed-566 pilots on reused
+validation. The audit’s bootstrap unit is the held-out graph family; its
+uncertainty does not represent variability across training seeds.
+Near-chance surface screening cannot certify absence of untested
+topology cues. The local encoder arms have matched nominal parameter
+count and exposure, but unequal effective function classes. No final OOD
+accuracy, learned stopping distribution, accuracy–expected-compute
+frontier or measured early-exit latency is available.</p>
+<p>Saved configs, seeds, source hashes, environment capture and per-run
+notes support reproduction. Tests cover symbolic correctness, split and
+input boundaries, recurrent execution, and evaluation. The November 4
+normal-Terminal suite passed all 87 tests, including the MPS smoke, in
+40.402 s with 0 skips. Its supplied transcript is recorded in the daily
+log and summarized separately in
+<code>report/test_verification.json</code>; it is not a scientific
+experiment. Checkpoints and large traces are excluded from Git and
+shared through the team’s Drive; upload status is tracked
+separately.</p>
+<h2 class="unnumbered" id="reproduction">Reproduction</h2>
+<p>From the repository root, in the existing project Python environment,
+run <code>python3 -m report.build</code>, then
+<code>python3 -m report.check</code>. The local renderer uses Pandoc,
+Matplotlib SVG math, WeasyPrint and Poppler; renderer versions and the
+dependency path are retained in
+<code>report/render_environment.json</code>. It copies retained metric
+values, writes CSV/JSON and vector/PNG figures, renders this PDF and
+creates page previews plus a run note. It never calls a model or changes
+historical runs. Visual inspection and author review are required after
+regeneration. Sohail leads models, training and integration. Manaswi
+contributed data generation, statistics and replay checks; Aditya
+contributed evaluation, plots and binding-probe tooling; Tyler
+contributed run infrastructure and latency/arithmetic preparation.
+Future experimental execution remains evidence-gated. The report
+sources, numeric export and figure scripts are retained together, so a
+teammate can regenerate the displays without loading a checkpoint.</p>
+<h2 class="unnumbered"
+id="report-preparation-and-evidence-access">Report preparation and
+evidence access</h2>
+<p>Codex assisted with drafting and figures using Scientific Agent
+Skills <span class="citation" data-cites="kassis2026">(Kassis et al.
+2026)</span>. Numeric checks compare the report’s exported values with
+retained records. The authors still need to review the scientific
+wording and contribution statements. Editable sources, evidence pointers
+and rebuild instructions are in <code>report/</code>. Preparing this
+report required no new model training, inference or OOD evaluation.</p>
+</section>
+</body>
+</html>

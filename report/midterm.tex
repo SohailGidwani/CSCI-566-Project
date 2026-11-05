@@ -1,0 +1,194 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,hyperref}
+\hypersetup{hidelinks,
+ pdftitle={Can a Neural Network Learn How Long to Think? - Midterm Progress Report},
+ pdfauthor={Sohail Haresh Gidwani; Manaswi Kalyan; Aditya Raj Vepamaninti; Tyler Davis}}
+\pagestyle{plain}
+\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\newcommand{\reportfigure}[3]{\begin{center}\begin{minipage}{\linewidth}\centering
+ \includegraphics[width=.98\linewidth]{figures/#2.pdf}\par\vspace{3pt}
+ {\footnotesize\textbf{Figure #1.} #3\par}\end{minipage}\end{center}}
+\newcommand{\source}[1]{{\small[#1]}}
+\input{values.tex}
+\begin{document}
+\fontsize{10.4}{12.5}\selectfont
+\thispagestyle{empty}
+\begin{center}
+{\large\bfseries Midterm Progress Report for CSCI 566: Deep Learning}\par
+{\large\bfseries Can a Neural Network Learn How Long to Think?}\par\vspace{9pt}
+\textbf{Sohail Haresh Gidwani}\\sgidwani@usc.edu\par
+\textbf{Manaswi Kalyan}\\mkalyan@usc.edu\par
+\textbf{Aditya Raj Vepamaninti}\\vepamani@usc.edu\par
+\textbf{Tyler Davis}\\twdavis@usc.edu\par
+{\small November 4, 2026. Review draft.}
+\end{center}
+\begin{abstract}
+We study whether a recurrent Transformer learns to use different amounts of computation for parallel-friendly and sequential-favoring composition on matched graphs. We have implemented the dataset, correctness and leakage checks, and a shared recurrent model. The initial models fit the training data but generalize poorly: final training accuracy reaches \CoreSFinalTrain--\CoreLFinalTrain\%, compared with \CoreSFinalID--\CoreLFinalID\% on held-out graphs. Increasing the training pool under a fixed update budget did not resolve this gap. A depth-one diagnostic exposed difficulty retrieving a single queried edge label, and adding local edge/query context improved training fit without a held-out advantage. We therefore prioritize solver learning before training a stopping head. This report presents the completed experiments and a revised plan for warm-started halting, collapse monitoring, and conditional arithmetic and CLRS-derived evaluation. Depths 7--12 remain sealed.
+\end{abstract}
+\section{Progress so far}
+At matched graph depth and input size, does the composition rule change how much useful recurrent computation a model learns to use? Associative operations permit balanced regrouping. Non-associativity removes that direct regrouping rule, although it does not establish a lower bound on neural loops. We aim to measure the compute--depth relationship in both conditions.
+
+Each puzzle has 24 nodes, 32 directed edges and exactly one source-to-target path. The answer is the left fold of its $k$ relation labels. Shuffled edge triples and four query/readout tokens give 100 atomic tokens and six answer classes. Paired conditions share the graph, query and labels; only the composition table changes. The core rules are order-sensitive associative $S_3$ composition and a fixed non-associative Latin square. Addition mod 6 and subtraction mod 6 are controls: subtraction is non-associative, yet its fold reduces to $r_1-\sum_{i=2}^k r_i\; (\mathrm{mod}\;6)$.
+\reportfigure{1}{architecture}{Data flow and recurrent model. Solid arrows show implemented computation; the dashed stopping branch is planned. Each loop receives the original input. Depth, gold path and distractor count are available only to the audit. The attached halting MLP has not been trained as a stopping policy.}
+The generator, independent solver, encoder, audit and experiment infrastructure are complete. We have run non-halting pilots in both core conditions. Confidence exits, the halting objective and warm-start training remain to be implemented. The main obstacle is learning: neither condition yet solves held-out graphs reliably.
+
+\subsection*{Implemented experimental protocol}
+The pointwise encoding is $e=E_{\mathrm{token}}(x)+E_{\mathrm{position}}(x)$. Current code initializes $h_0=0$ and repeats
+\[
+ h_t=F_\theta\!\left(\mathrm{LN}(h_{t-1}+W_{\mathrm{in}}e)\right).
+\]
+The answer distribution $q_t$ is a linear projection and softmax of the normalized READOUT state. One pre-norm bidirectional Transformer layer is shared across all loops. Pilots use width 128, four heads, FFN width 512, FP32, batch 32, AdamW (LR $3\times10^{-4}$, weight decay .01) and gradient clipping at 1. The original model has 265,863 parameters, including the unused halting head. Each batch samples a horizon uniformly from 1--8; training minimizes answer cross-entropy (CE) at that final step.
+
+Core pilots train on depths 1--4. We select the checkpoint with the lowest cap-8 in-distribution (ID) validation CE on 400 held-out cases, 100 per depth, taking the earliest checkpoint on ties. Depths 5--6 are reserved for the later pilot proxy split; they do not select these solver checkpoints. Final training and validation will span 1--6. Graph families are split before augmentation. Depth, solution path, answer, generator seed and true distractor count are excluded from the token tensor.
+
+
+\section{Literature review}
+Adaptive Computation Time (ACT) learns the number of internal recurrent steps through a differentiable stopping mechanism \cite{graves2016}. Universal Transformers combine shared recurrent self-attention with dynamic per-position halting \cite{dehghani2019}. PonderNet models a conditional stopping hazard and minimizes expected prediction loss with KL regularization toward a geometric prior \cite{banino2021}. We plan to use this supervised objective with finite-cap tail handling. Its stability on our graph task remains an experimental question.
+
+Bansal et al. study overthinking under additional recurrence and retain an explicit copy of the input through a recall architecture \cite{bansal2022}. Fan et al. investigate looped Transformers for length generalization, including input injection and step-dependent supervision \cite{fan2025}. Our model also receives the original input at every step. Its training horizon is sampled independently of graph depth, however, and it receives no step-dependent algorithmic targets. We retain absolute token positions and omit recurrence-index embeddings; forced rollouts test whether extra iterations help or harm predictions.
+
+Kohli et al. are the closest related study. Their recurrent-depth Transformers compose parametric knowledge and extrapolate reasoning depth, while additional loops can cause overthinking. They combine output-distribution convergence and low entropy for adaptive stopping \cite{kohli2026}. We focus on graphs supplied in each input and hold the graph constant while changing its composition rule. Comparing stopping policies on one checkpoint will further isolate the effect of stopping from solver training. We do not claim a new recurrent architecture or establish methodological novelty.
+
+CLRS provides classical algorithmic tasks with reference trajectories and algorithm-specific inputs and outputs \cite{velickovic2022}. It would broaden evaluation beyond our custom graph family. Its canonical size-extrapolation protocol changes problem size between training and test, whereas our core study holds visible size fixed. We therefore distinguish a possible fixed-size, \emph{CLRS-derived} BFS/DFS extension from a standard CLRS benchmark result. The present synthetic experiments alone have limited external validity.
+
+\section{Initial results}
+\subsection{Correctness and leakage screening}
+All four tables pass closure and Latin-square checks; only $S_3$ and addition pass associativity. An independent path counter and solver verify unique paths and gold labels. Symbolic answers are unchanged by entity renaming or edge reordering. Our first random-DAG generator failed the shallow-depth screen. We revised it to match query degrees and the global degree sequence. The current \texttt{degree-matched-flow-v3} audit uses 1,200 training and 1,200 held-out graph families, balanced across depths 1--6. \source{A}
+
+Logistic and forest depth accuracy are both \AuditLogAcc\%, near uniform chance (Figure 2). Their 95\% bootstrap intervals are [\AuditLogLo, \AuditLogHi]\% and [\AuditForestLo, \AuditForestHi]\%, respectively. Refitted permutation tests give $p=\AuditLogP$ for both, using 99 permutations and 1,000 group-bootstrap resamples. These probes found no signal in the tested shallow features; untested shortcuts may remain. The true off-path edge count, $32-k$, perfectly identifies depth and serves as an oracle positive control excluded from model inputs.
+\reportfigure{2}{audit}{Held-out shallow depth screening on the repaired generator. Intervals describe graph-family sample uncertainty, not training-seed variation. The dashed line is uniform chance, $1/6$. The oracle count is deliberately unavailable to the model. Source: A.}
+
+\subsection{Fixed recurrent baselines and the generalization gap}
+A width-32 model reaches \OverfitS\% and \OverfitL\% accuracy on 64 training examples at 100 updates with four loops. This verifies that the training pipeline can memorize a small dataset. The width-128 pilot uses 1,200 cases and 2,000 updates per condition. ID CE selects update 250 in both conditions; replaying the final checkpoints reveals the large training--validation gap in Table 1. \source{B,C,D}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Training pool / condition & Checkpoint & Update & Train@8 & ID@8 & ID@16\\\midrule
+1,200 / $S_3$ & selected & 250 & \CoreSSelectedTrain & \CoreSSelectedID & \CoreSSelectedIDLong\\
+1,200 / $S_3$ & final & 2,000 & \CoreSFinalTrain & \CoreSFinalID & \CoreSFinalIDLong\\
+1,200 / Latin & selected & 250 & \CoreLSelectedTrain & \CoreLSelectedID & \CoreLSelectedIDLong\\
+1,200 / Latin & final & 2,000 & \CoreLFinalTrain & \CoreLFinalID & \CoreLFinalIDLong\\\midrule
+10,000 / $S_3$ & selected & 1,000 & \DataSTrain & \DataSID & \DataSLong\\
+10,000 / Latin & selected & 1,000 & \DataLTrain & \DataLID & \DataLLong\\\bottomrule
+\end{tabular}\par\vspace{4pt}
+\begin{minipage}{.98\linewidth}\footnotesize\textbf{Table 1.} Accuracy (\%), seed 566, full training pools and the same 400-case held-out ID pool. @8/@16 denote fixed evaluation exits. Selection uses ID CE, not highest displayed accuracy. Final whole-pool accuracy for the 10k pilot was not evaluated. Original-pilot constants are missing; training-selected constants for the 10k $S_3$/Latin conditions achieve \DataSConstant\%/\DataLConstant\% ID accuracy. Sources: C--E.\end{minipage}
+\end{center}
+The 10k follow-up holds updates and sampled horizons fixed. Each example is therefore reused less often than in the original pilot. Held-out accuracy remains poor, but this fixed-update comparison cannot rule out benefits from more data with additional optimization. Neither experiment establishes the intended difference in useful compute between operators.
+
+\subsection{Forced-loop behavior and depth-one retrieval}
+\reportfigure{3}{forced_loops}{ID accuracy by depth and forced loop for the selected original checkpoints, 100 held-out cases per depth and condition. The dotted vertical line marks training cap 8; the dashed horizontal line is $1/6$. Each saved trace executed all 16 loops. These are one-seed descriptive curves, with no seed-variability error bars. Source: C; selected outputs independently replayed in D.}
+Longer forced rollouts do not consistently improve these checkpoints (Figure 3). The final $S_3$ model falls from \CoreSFinalID\% at loop 8 to \CoreSFinalIDLong\% at loop 16, while the Latin model changes from \CoreLFinalID\% to \CoreLFinalIDLong\%. We retain both selected and final results as fixed-loop baselines for the later stopping comparison.
+
+To separate retrieval from multi-edge composition, we restricted the same task format to $k=1$. All four operator targets then coincide. The original model reaches \RetrievalFinalTrain\% full-training accuracy at update 2,000 but only \RetrievalFinalID\% ID accuracy; the selected model has \RetrievalSelectedTrain\%/\RetrievalSelectedID\% train/ID accuracy. A constant class selected from training labels alone achieves \ConstantID\% on ID. Even this depth-one diagnostic has not established reliable held-out retrieval. \source{F}
+
+\reportfigure{4}{binding}{Final depth-one checkpoint on the first 64 training and first 64 ID cases, cap 8. Left: correctness against each current target. Right: agreement with the original prediction. Order/name edits preserve targets; queried-relation edits change all 64 targets, so high unchanged-prediction agreement is undesirable for that edit. Accuracy and agreement measure different properties. Source: G.}
+On the training subset, accuracy falls from \ProbeTrainOriginal\% on original inputs to \ProbeTrainQuery\% against the edited query targets. Predictions remain unchanged in \ProbeTrainUnchanged\% of cases. The model is also sensitive to edge order and entity names (Figure 4). This pattern is consistent with memorization, although it does not isolate a cause in the architecture or optimizer. Probe results use 64 cases per split; whole-pool evaluations use 1,200/400. Relevant-edge versus distractor edits also differ in token position, which prevents attributing their difference solely to relevance.
+
+\subsection{A matched local-binding intervention}
+We next added the same local MLP to two depth-one models. The pointwise control repeats a token embedding in its local context; the edge/query model groups the visible triples. Both have 331,655 parameters and use matching fresh initialization, source cases, batch indices and horizons. They retain absolute positions and global attention. This isolates the local grouping choice under a matched parameter budget, but the two models still have different effective function classes; neither is restricted to one-hop message passing. Both pass the 64-example overfit check and fresh 500-step timing calibration before the pilot. \source{H,I}
+\reportfigure{5}{learning}{Matched local-binding pilot. Left: ID CE (solid) and the evaluated training minibatch CE (dashed); minibatch CE is not whole-training-pool loss. Right: full-pool accuracy at cap 8 for selected (update 250) and final (2,000) checkpoints. The dotted line is the training-selected constant's ID accuracy. Both arms overfit without a reliable held-out advantage. Source: H.}
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Arm & Checkpoint & Train@8 & ID@8 & ID@16\\\midrule
+Pointwise & selected & \PointwiseSelectedTrain & \PointwiseSelectedID & \PointwiseSelectedIDLong\\
+Pointwise & final & \PointwiseFinalTrain & \PointwiseFinalID & \PointwiseFinalIDLong\\
+Edge/query & selected & \EdgeSelectedTrain & \EdgeSelectedID & \EdgeSelectedIDLong\\
+Edge/query & final & \EdgeFinalTrain & \EdgeFinalID & \EdgeFinalIDLong\\\bottomrule
+\end{tabular}\par\vspace{3pt}
+{\footnotesize\textbf{Table 2.} Accuracy (\%), 1,200 train / 400 ID depth-one cases. Both selected by earliest minimum ID@8 CE. Shared training-selected constant: \LocalConstantID\% ID. Source: H.}
+\end{center}
+The edge/query model fits training examples faster, but its selected ID accuracy remains below the shared constant baseline (Table 2). Local grouping did not resolve retrieval under this budget. The small differences on reused validation, including cap 16, are descriptive one-seed results. The experiment ended at its planned 2,000 updates per model.
+
+\subsection{Runtime, verification and limitations}
+On Sohail's M4 Pro (24 GB), MPS/FP32, batch 32 and cap 8, the original calibration averages \CoreSeconds\ s/step (\CoreThroughput\ examples/s). The local pointwise/edge arms average \PointwiseSeconds/\EdgeSeconds\ s/step after 20 warmups and 500 measured synchronized steps each. These repeated preloaded batches exclude generation and evaluation. They supported a fixed 2,000-update-per-arm budget: a \BudgetEstimate\ s cap-8-equivalent training estimate, not an end-to-end measurement. The sampled-horizon local pilot's observed total wall time is \LocalWall\ s; process peak RSS is \LocalRSS\ MB, not accelerator peak memory. \source{H,I,J}
+
+The complete unit suite passed \TestPassed\ tests in \TestWall\ s with \TestSkipped\ skips in Sohail's normal Terminal on November 4. This includes the MPS forward/backward smoke test; most other tests use CPU. The result is recorded from his supplied Terminal transcript and verifies implementation behavior, not learned reasoning. CPU CI remains independent of GPU availability.
+
+All neural pilots use seed 566, and validation is reused during engineering and checkpoint selection. Exact generator and environment versions are retained with each run. We have not measured trained-model online latency or early-exit savings. Reliable held-out learning and multi-seed comparisons are still needed before drawing conclusions about structure-sensitive compute.
+
+\section{Updated plan for the remainder}
+\subsection{Learned halting and stability safeguards}
+The TA feedback identified collapse to immediate stopping or to the loop cap as a primary risk. Our results reveal an earlier problem: the solver must first generalize. We will specify a numerical held-out acceptance criterion before one bounded follow-up to the depth-one diagnostic. Both core conditions must pass before training a stopping head. If learning remains unreliable, the final analysis will focus on that failure rather than adaptive compute.
+
+After that gate, we will test probability/gradient correctness and train the attached head with the benchmarked backbone frozen (checksum verified). Optional joint fine-tuning uses 0.1$\times$ LR. The finite-cap objective is
+\[
+ S_t=\prod_{j<t}(1-\lambda_j),\quad p_t=S_t\lambda_t\ (t<T).
+\]
+Remaining survival mass is assigned to the terminal exit, $p_T=S_T$, giving
+\[
+ \mathcal{L}=\sum_{t=1}^{T}p_t\,\mathrm{CE}(q_t,y)+\beta\,\mathrm{KL}(p\Vert g).
+\]
+The prior is $g_t=\alpha(1-\alpha)^{t-1}$ for $t<T$, with $g_T=(1-\alpha)^{T-1}$. At $\alpha=.2$, its terminal mass is 21.0\% at cap 8 versus 8.6\% at cap 12 (analytic values, not observed cap hits). Terminal forcing removes direct hazard supervision at the cap.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.45\linewidth}p{.49\linewidth}@{}}\toprule
+Specified v3 trigger & Planned response\\\midrule
+Loop-1 mass $>.80$ on depth $\geq4$ ID & Lower $\beta$; inspect loop-1 answers and warm start.\\
+Cap-hit $>.30$ & Raise $\alpha$ or use the allowed longer cap; inspect survival.\\
+Proxy cap-hit $>2\times$ ID cap-hit & Prefer randomized caps; report extrapolation risk.\\\bottomrule
+\end{tabular}\par\vspace{3pt}
+{\footnotesize\textbf{Table 3.} Designed safeguards; none has yet been exercised by a learned-halting run. Aggregation, zero-denominator handling and bounded response order will be frozen before running them.}
+\end{center}
+Halting pilots train on 1--4 and use proxy depths 5--6 to select $\beta$ (initial .001/.01/.1), $\alpha$ (initial .2), and cap 12 versus per-batch uniform 8--12. Final models train/validate on 1--6. Preserve raw hazards beyond the training cap and log pre-forcing survival at 8, 12 and 16. The completed runtime calibration is \emph{not} this future penalty calibration.
+
+Compare fixed, KL-plus-entropy and learned exits on one learned checkpoint before end-to-end comparisons. Confidence requires two consecutive passes starting at loop 2. Sampled hazards and a deterministic CDF companion have separate metrics. Separate expected loops, executed blocks and measured runtime; full-trace mixtures are not early exits. A one-seed from-scratch ablation tests warm-start dependence. OOD 7--12 stays sealed until the final protocol freeze.
+
+\subsection{Arithmetic and external evaluation}
+The TA feedback also recommends an established algorithmic or arithmetic task. Addition/subtraction configs and analysis are prepared, with requests 018/019 deferred. These controls test algebra on the same graph family, so they cannot alone address external validity. After stable three-seed core comparisons, we will make a go/no-go decision on fixed-size CLRS-derived BFS/DFS. It requires a tested node-state adapter, specified targets, tie-breaking and hint semantics, and a separately calibrated budget. This extension is not implemented. Standard CLRS trains/evaluates at size 16 and tests at size 64 \cite{velickovic2022}; a fixed-size adaptation would be reported separately. If time or learning results prevent it, the final report will retain the external-validity limitation.
+
+\subsection*{Schedule, decisions and reproducibility}
+\begin{center}\small
+\begin{tabular}{@{}p{.16\linewidth}p{.78\linewidth}@{}}\toprule
+Dates & Deliverable and condition\\\midrule
+Nov 4--5 & Verify and freeze midterm PDF by Nov 5; submit Nov 9, 23:59 Pacific.\\
+Nov 6--12 & Freeze one bounded solver diagnostic and held-out acceptance criterion; reassess scope if it fails.\\
+Nov 13--19 & After solver learning: test halting probabilities/gradients, warm-start the head, select proxy settings and monitor collapse.\\
+Nov 20--24 & After stable pilots: freeze settings/manifests; compare seeds 566/567/568 and same-checkpoint policies. OOD only after protocol freeze.\\
+Nov 25--27 & After core comparisons: arithmetic controls if budget permits; decide on a separately calibrated CLRS-derived task.\\
+Nov 28--30 & Freeze verified poster/demo; present Nov 30.\\
+Dec 1--7 & Finish analysis and handoff; freeze final PDF Dec 6; submit Dec 7, 23:59 Pacific.\\\bottomrule
+\end{tabular}\par\vspace{4pt}
+{\footnotesize\textbf{Table 4.} Remaining plan, conditional on the preceding results. Sohail executes heavy jobs through the M4 Pro queue.}
+\end{center}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Evidence register and reporting scope}
+\begin{center}\small
+\begin{tabular}{@{}lp{.38\linewidth}p{.42\linewidth}@{}}\toprule
+ID & Run & Scope\\\midrule
+A & \texttt{20261024-223415-34ca3a84} & Repaired generator audit; CPU; depths1--6.\\
+B & \texttt{20261024-225005-6b4b2551} & Current-data 64-example overfit; both core conditions.\\
+C & \texttt{20261021-000948-0b8e5e48} & Original non-halting pilot; depths 1--4 ID selection.\\
+D & \texttt{20261024-213605-a0d7347c} & Zero-update selected/final checkpoint replay.\\
+E & \texttt{20261026-201158-5295f871} & 10k-pool pilot; constants from same-run analysis.json.\\
+F & \texttt{20261026-211304-27430798} & Original depth-one retrieval; 1,200 train / 400 ID.\\
+G & \texttt{20261103-131355-6ce73048} & Zero-update first 64/split binding probe.\\
+H & \texttt{20261103-175655-7c556da4} & Matched local-binding pilot; depth one only.\\
+I & \texttt{20261103-174204-aa5f191a} & Fresh local-arm 500-step MPS calibration.\\
+J & \texttt{20261020-234554-3b19a205} & Original model 500-step MPS calibration.\\\bottomrule
+\end{tabular}
+\end{center}
+Each run has a matching \texttt{notes/runs/<id>.md}, resolved config, environment, run record and metrics. Cached verification runs \texttt{20261103-131722-8d8e0889} and \texttt{20261103-185900-b892bff9} independently check G/H provenance, saved labels/traces and reported metrics without additional model executions. Current source is based on commit \texttt{85ecc087468c}; each historical run retains its own source identity. The report's manifest hashes its exact input files; current repository code is not retroactively assigned to older experiments.
+
+\subsection*{Selection, denominators and uncertainty}
+Table 1 uses full training pools and 400 ID cases; original/final replay D evaluates the same 1,200/400 cases as C. All core ID depths 1--4 have 100 cases each. E retains the same ID pool and fixed update/horizon schedule; final E whole-pool accuracy is unevaluated. F/H use depth one only; operator targets coincide at that depth. G and H binding probes use the first 64 cases in each split, not independent random samples of the full pool. Gold-preserving edits and changed-target edits are reported separately.
+
+All neural comparisons are exploratory seed-566 pilots on reused validation. The audit's bootstrap unit is the held-out graph family; its uncertainty does not represent variability across training seeds. Near-chance surface screening cannot certify absence of untested topology cues. The local encoder arms have matched nominal parameter count and exposure, but unequal effective function classes. No final OOD accuracy, learned stopping distribution, accuracy--expected-compute frontier or measured early-exit latency is available.
+
+Saved configs, seeds, source hashes, environment capture and per-run notes support reproduction. Tests cover symbolic correctness, split and input boundaries, recurrent execution, and evaluation. The November 4 normal-Terminal suite passed all \TestPassed\ tests, including the MPS smoke, in \TestWall\ s with \TestSkipped\ skips. Its supplied transcript is recorded in the daily log and summarized separately in \texttt{report/test\_verification.json}; it is not a scientific experiment. Checkpoints and large traces are excluded from Git and shared through the team's Drive; upload status is tracked separately.
+
+\subsection*{Reproduction}
+From the repository root, in the existing project Python environment, run \texttt{python3 -m report.build}, then \texttt{python3 -m report.check}. The local renderer uses Pandoc, Matplotlib SVG math, WeasyPrint and Poppler; renderer versions and the dependency path are retained in \texttt{report/render\_environment.json}. It copies retained metric values, writes CSV/JSON and vector/PNG figures, renders this PDF and creates page previews plus a run note. It never calls a model or changes historical runs. Visual inspection and author review are required after regeneration.
+Sohail leads models, training and integration. Manaswi contributed data generation, statistics and replay checks; Aditya contributed evaluation, plots and binding-probe tooling; Tyler contributed run infrastructure and latency/arithmetic preparation. Future experimental execution remains evidence-gated. The report sources, numeric export and figure scripts are retained together, so a teammate can regenerate the displays without loading a checkpoint.
+
+\subsection*{Report preparation and evidence access}
+Codex assisted with drafting and figures using Scientific Agent Skills \cite{kassis2026}. Numeric checks compare the report's exported values with retained records. The authors still need to review the scientific wording and contribution statements. Editable sources, evidence pointers and rebuild instructions are in \texttt{report/}. Preparing this report required no new model training, inference or OOD evaluation.
+
+
+\end{document}

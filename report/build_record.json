@@ -1,0 +1,7 @@
+{
+  "command": "/Users/sohail/miniconda3/bin/python3 -m report.build",
+  "model_executions": 0,
+  "report_pdf_sha256": "853d080bcb06dea8b576eccba4ecdf79b5df5090c3bdc33cf3e5fb511956240f",
+  "review_status": "automated checks complete; visual and author review tracked in notes",
+  "run_id": "20261104-175027-3b25885b"
+}

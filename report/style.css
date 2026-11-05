@@ -1,0 +1,43 @@
+@page {
+  size: Letter;
+  margin: 0.75in 0.75in 0.67in;
+  @bottom-center { content: counter(page); font: 10pt "Times New Roman", serif; color: black; }
+}
+@page:first { @top-left { content: none; } @top-right { content: none; } }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.17 "Times New Roman", "Liberation Serif", serif; color: black; }
+.paper-body { columns: 2; column-gap: 0.25in; column-fill: balance; }
+p { margin: 0 0 5pt; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+h1 { font-size: 12pt; margin: 11pt 0 5pt; break-after: avoid; }
+h2 { font-size: 10.5pt; margin: 9pt 0 4pt; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 7pt 0 4pt; break-after: avoid; }
+a { color: black; text-decoration: none; overflow-wrap: anywhere; }
+code { font: 8pt "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+.pagebreak { break-before: page; }
+.center { text-align: center; }
+#report-title { margin: 0 0 15pt; text-align: center; }
+#report-title p { text-align: center; margin: 0; hyphens: none; }
+#report-title p:nth-child(-n+2) { font-size: 14pt; font-weight: bold; line-height: 1.12; }
+#report-title p:nth-child(2) { margin-bottom: 12pt; }
+#report-title p:nth-child(n+3):nth-child(-n+6) { display: inline-block; width: 49%; vertical-align: top; margin-bottom: 8pt; }
+#report-title p:last-child { font-size: 9pt; margin-top: 2pt; }
+.abstract { margin: 0 9pt 10pt; }
+.abstract > h2 { text-align: center; font-size: 11pt; margin: 0 0 9pt; }
+.figure-block { break-inside: avoid; margin: 8pt 0; }
+.figure-block p { text-align: justify; font-size: 9pt; line-height: 1.15; margin: 4pt 0; }
+.wide { column-span: all; break-inside: avoid; }
+.figure-block img:not(.equation-inline):not(.equation-display) { width: 100%; display: block; }
+.equation-inline { height: auto; max-width: 100%; }
+.equation-display { display: block; height: auto; max-width: 100%; margin: 8pt auto; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 5pt; font-size: 9pt; line-height: 1.15; break-inside: avoid; }
+th { text-align: left; border-top: .8pt solid black; border-bottom: .4pt solid black; }
+td, th { padding: 4pt 5pt; vertical-align: top; }
+.wide td:first-child, .wide th:first-child { white-space: nowrap; }
+tbody tr:last-child td { border-bottom: .8pt solid black; }
+thead { display: table-header-group; }
+.references { font-size: 9.5pt; line-height: 1.17; break-before: page; }
+.references > h1, .appendix > h1 { column-span: all; }
+.csl-entry { margin-bottom: 7pt; text-align: left; break-inside: avoid; }
+.appendix { font-size: 9.5pt; line-height: 1.17; break-before: page; }
+.appendix table { font-size: 8.5pt; }
+.appendix td, .appendix th { padding: 3pt 5pt; }

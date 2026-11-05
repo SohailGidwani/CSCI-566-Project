@@ -8,6 +8,7 @@
 - [artifacts](artifacts.md): recommended shared-drive layout and actual upload status.
 - Arithmetic control/decoy comparison: [Z6 add/sub plan](arithmetic-plan.md).
 - Midterm methods text: [hardware/runtime/reproducibility paragraph](midterm-runtime-paragraph.md).
+- Midterm artifact: [review PDF](../report/midterm.pdf), [editable sources and rebuild checks](../report/README.md), [illustrated project README](../README.md). Author review is pending; report generation does not clear the solver-learning gate.
 - Implementation ledgers: [first milestone](milestone-plan.md), [bounded solver pilot](pilot-plan.md), [solver diagnostic](solver-diagnostic-plan.md), [depth-1 retrieval](retrieval-plan.md), [input-binding investigation](binding-plan.md), [midterm finish plan](midterm-plan.md), [approved local binding ablation](binding-ablation-design.md), [implementation plan](binding-ablation-plan.md).
 - End: rewrite status with verified state, problems, exact next steps per owner, open questions, and blockers.
 - Commit code, small metrics/summaries, and notes together. No merge without full CPU tests, notes, and Sohail's review. Never add tool/AI attribution to commit messages or PR descriptions.

@@ -1,0 +1,3 @@
+# Optional report renderer; keep separate from the model-training environment.
+weasyprint==67.0
+tinycss2==1.5.1

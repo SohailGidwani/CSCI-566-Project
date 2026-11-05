@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/report/build.py", line 259, in build
+    subprocess.run(['tectonic','--only-cached','--untrusted','--keep-logs','--outdir',str(build_dir),str(HERE/'midterm.tex')],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=HERE,stdout=log,stderr=subprocess.STDOUT,check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/miniconda3/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['tectonic', '--only-cached', '--untrusted', '--keep-logs', '--outdir', '/Users/sohail/Documents/CSCI-566-Project/report/.build', '/Users/sohail/Documents/CSCI-566-Project/report/midterm.tex']' returned non-zero exit status 1.

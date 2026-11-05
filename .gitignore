@@ -7,6 +7,7 @@ __pycache__/
 .superpowers/
 /drive-upload/
 /drive-upload-next/
+/report/.build/
 build/
 dist/
 runs/**/checkpoints/

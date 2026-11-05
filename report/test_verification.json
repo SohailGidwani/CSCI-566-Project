@@ -1,0 +1,17 @@
+{
+  "kind": "user_reported_unit_test_verification",
+  "date": "2026-11-04",
+  "owner": "Sohail Haresh Gidwani",
+  "command": "/Users/sohail/miniconda3/bin/python3 -m unittest discover -v",
+  "source": "Complete normal-Terminal output supplied by Sohail in this conversation; recorded in notes/log/2026-11-04.md at 15:22 PST.",
+  "tests_run": 87,
+  "tests_passed": 87,
+  "tests_skipped": 0,
+  "wall_seconds": 40.402,
+  "timing_scope": "Elapsed time printed by unittest, not a measurement of the complete shell process.",
+  "status": "OK",
+  "mps_smoke_test": "tests.test_model.ModelTests.test_mps_smoke_finite",
+  "mps_smoke_status": "passed",
+  "scope": "Most tests use CPU. The MPS-specific test performs a small GPU forward/backward check. This is implementation verification, not a neural learning or latency result.",
+  "independently_rerun_for_report": false
+}

@@ -1,0 +1,20 @@
+stage: report_artifacts
+seed: 566
+training:
+  dtype: not applicable; copied source metrics
+source_runs:
+  audit: 20261024-223415-34ca3a84
+  overfit: 20261024-225005-6b4b2551
+  core: 20261021-000948-0b8e5e48
+  diagnostic: 20261024-213605-a0d7347c
+  data: 20261026-201158-5295f871
+  retrieval: 20261026-211304-27430798
+  binding: 20261103-131355-6ce73048
+  local: 20261103-175655-7c556da4
+  calibration: 20261020-234554-3b19a205
+  localcal: 20261103-174204-aa5f191a
+  localoverfit: 20261103-172328-e082426c
+  bindingcheck: 20261103-131722-8d8e0889
+  localcheck: 20261103-185900-b892bff9
+model_executions: 0
+optimizer_updates: 0

@@ -1,0 +1,11 @@
+flowchart LR
+    graph["Paired graph and query<br/>24 nodes; 32 edges"] --> split["Grouped family split<br/>rename and shuffle"]
+    split --> enc["Encode once: e<br/>100 atomic tokens"]
+    zero["Initial state h0 = 0"] --> block["One shared Transformer layer"]
+    enc -->|"original input every loop"| block
+    block -->|"recurrent state; same weights"| block
+    block --> answer["READOUT: six answer logits<br/>fixed exit at T"]
+    answer -.-> future["Future stopping policy<br/>not trained or evaluated"]
+    audit["Audit metadata only:<br/>depth, path and distractor count<br/>excluded from model inputs"]
+    classDef planned fill:#f4f7fa,stroke:#627080,stroke-dasharray:5 4;
+    class future,audit planned;

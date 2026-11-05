@@ -1,0 +1,185 @@
+{
+  "renderer": "WeasyPrint",
+  "weasyprint": "67.0",
+  "tinycss2": "1.5.1",
+  "tinycss2_path": "/Users/sohail/miniconda3/pkgs/tinycss2-1.5.1-pyhcf101f3_0/site-packages/tinycss2",
+  "math_nodes": 35,
+  "equations": [
+    {
+      "file": "equations/8254c329a92850f6.svg",
+      "tex": "k",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/3c14cc16f3a7083a.svg",
+      "tex": "r_1-\\sum_{i=2}^k r_i\\; (\\mathrm{mod}\\;6)",
+      "display": false
+    },
+    {
+      "file": "equations/c1990a0f106dc5db.svg",
+      "tex": "e=E_{\\mathrm{token}}(x)+E_{\\mathrm{position}}(x)",
+      "display": false
+    },
+    {
+      "file": "equations/669e31ec3fe92908.svg",
+      "tex": "h_0=0",
+      "display": false
+    },
+    {
+      "file": "equations/b279a89b95aeff6c.svg",
+      "tex": "h_t=F_\\theta\\!\\left(\\mathrm{LN}(h_{t-1}+W_{\\mathrm{in}}e)\\right).",
+      "display": true
+    },
+    {
+      "file": "equations/919224812081875b.svg",
+      "tex": "q_t",
+      "display": false
+    },
+    {
+      "file": "equations/03a3b39355154ca3.svg",
+      "tex": "3\\times10^{-4}",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/500be27224b6c043.svg",
+      "tex": "p=0.38",
+      "display": false
+    },
+    {
+      "file": "equations/112d62a2b49727fa.svg",
+      "tex": "32-k",
+      "display": false
+    },
+    {
+      "file": "equations/8f854692d8bc8def.svg",
+      "tex": "1/6",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/8f854692d8bc8def.svg",
+      "tex": "1/6",
+      "display": false
+    },
+    {
+      "file": "equations/cdc525abf7a300b5.svg",
+      "tex": "S_3",
+      "display": false
+    },
+    {
+      "file": "equations/9b19467654aed1a2.svg",
+      "tex": "k=1",
+      "display": false
+    },
+    {
+      "file": "equations/349ba76d907adfab.svg",
+      "tex": "\\times",
+      "display": false
+    },
+    {
+      "file": "equations/8518c51538bce5e3.svg",
+      "tex": "S_t=\\prod_{j<t}(1-\\lambda_j),\\quad p_t=S_t\\lambda_t\\ (t<T).",
+      "display": true
+    },
+    {
+      "file": "equations/f945e94d3c000c49.svg",
+      "tex": "p_T=S_T",
+      "display": false
+    },
+    {
+      "file": "equations/2c1df24ccdda5ba3.svg",
+      "tex": "\\mathcal{L}=\\sum_{t=1}^{T}p_t\\,\\mathrm{CE}(q_t,y)+\\beta\\,\\mathrm{KL}(p\\Vert g).",
+      "display": true
+    },
+    {
+      "file": "equations/85437d23e9ffe6be.svg",
+      "tex": "g_t=\\alpha(1-\\alpha)^{t-1}",
+      "display": false
+    },
+    {
+      "file": "equations/4610b8b9967b1dc2.svg",
+      "tex": "t<T",
+      "display": false
+    },
+    {
+      "file": "equations/370eb95f82dec229.svg",
+      "tex": "g_T=(1-\\alpha)^{T-1}",
+      "display": false
+    },
+    {
+      "file": "equations/67c204a35c35f65d.svg",
+      "tex": "\\alpha=.2",
+      "display": false
+    },
+    {
+      "file": "equations/301a09abe4091c10.svg",
+      "tex": ">.80",
+      "display": false
+    },
+    {
+      "file": "equations/e04640abc77fe517.svg",
+      "tex": "\\geq4",
+      "display": false
+    },
+    {
+      "file": "equations/f3f3804480e8551a.svg",
+      "tex": "\\beta",
+      "display": false
+    },
+    {
+      "file": "equations/45bf2ac97836d691.svg",
+      "tex": ">.30",
+      "display": false
+    },
+    {
+      "file": "equations/4893e9df8b5496eb.svg",
+      "tex": "\\alpha",
+      "display": false
+    },
+    {
+      "file": "equations/92f36b2302688747.svg",
+      "tex": ">2\\times",
+      "display": false
+    },
+    {
+      "file": "equations/f3f3804480e8551a.svg",
+      "tex": "\\beta",
+      "display": false
+    },
+    {
+      "file": "equations/4893e9df8b5496eb.svg",
+      "tex": "\\alpha",
+      "display": false
+    }
+  ],
+  "network_assets": false
+}
