@@ -26,7 +26,7 @@
 \textbf{Manaswi Kalyan}\\mkalyan@usc.edu\par
 \textbf{Aditya Raj Vepamaninti}\\vepamani@usc.edu\par
 \textbf{Tyler Davis}\\twdavis@usc.edu\par
-{\small November 5, 2026. Review draft.}
+{\small November 5, 2026.}
 \end{center}
 \begin{abstract}
 We study whether a recurrent Transformer learns to use different amounts of computation for parallel-friendly and sequential-favoring composition on matched graphs. We have implemented the dataset, correctness and leakage checks, and a shared recurrent model. The initial models fit the training data but generalize poorly: final training accuracy reaches \CoreSFinalTrain--\CoreLFinalTrain\%, compared with \CoreSFinalID--\CoreLFinalID\% on held-out graphs. Increasing the training pool under a fixed update budget did not resolve this gap. A depth-one diagnostic exposed difficulty retrieving a single queried edge label, and adding local edge/query context improved training fit without a held-out advantage. We therefore prioritize solver learning before training a stopping head. This report presents the completed experiments and a revised plan for warm-started halting, collapse monitoring, and conditional arithmetic and CLRS-derived evaluation. Depths 7--12 remain sealed.

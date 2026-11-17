@@ -1,0 +1,36 @@
+LOCAL GIT EVIDENCE — captured 2026-11-16; these are Git metadata, not proof of push time.
+Author email addresses are omitted by the selected output format.
+
+$ git log --all --follow --reverse --format=%H | %s | author=%aI | committer=%cI -- report/midterm.pdf
+26f08cde143d74ba890ee1c869d65e4035a0fc03 | Add midterm review report and reproducible figures | author=2026-11-04T17:53:17-08:00 | committer=2026-11-04T17:53:17-08:00
+2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456 | Refine midterm figures and solver follow-up plan | author=2026-11-05T00:34:41-08:00 | committer=2026-11-05T00:34:41-08:00
+
+$ git diff 2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456 -- report/midterm.tex
+diff --git a/report/midterm.tex b/report/midterm.tex
+index fc07515..b25b203 100644
+--- a/report/midterm.tex
++++ b/report/midterm.tex
+@@ -26,7 +26,7 @@
+ \textbf{Manaswi Kalyan}\\mkalyan@usc.edu\par
+ \textbf{Aditya Raj Vepamaninti}\\vepamani@usc.edu\par
+ \textbf{Tyler Davis}\\twdavis@usc.edu\par
+-{\small November 5, 2026. Review draft.}
++{\small November 5, 2026.}
+ \end{center}
+ \begin{abstract}
+ We study whether a recurrent Transformer learns to use different amounts of computation for parallel-friendly and sequential-favoring composition on matched graphs. We have implemented the dataset, correctness and leakage checks, and a shared recurrent model. The initial models fit the training data but generalize poorly: final training accuracy reaches \CoreSFinalTrain--\CoreLFinalTrain\%, compared with \CoreSFinalID--\CoreLFinalID\% on held-out graphs. Increasing the training pool under a fixed update budget did not resolve this gap. A depth-one diagnostic exposed difficulty retrieving a single queried edge label, and adding local edge/query context improved training fit without a held-out advantage. We therefore prioritize solver learning before training a stopping head. This report presents the completed experiments and a revised plan for warm-started halting, collapse monitoring, and conditional arithmetic and CLRS-derived evaluation. Depths 7--12 remain sealed.
+
+$ git diff --name-status 26f08cde143d74ba890ee1c869d65e4035a0fc03^ 26f08cde143d74ba890ee1c869d65e4035a0fc03 -- report/midterm.pdf report/midterm.tex report/references.bib report/evidence.csv report/values.json report/build.py report/render.py
+A	report/build.py
+A	report/evidence.csv
+A	report/midterm.pdf
+A	report/midterm.tex
+A	report/references.bib
+A	report/render.py
+A	report/values.json
+
+$ git diff --name-status 26f08cde143d74ba890ee1c869d65e4035a0fc03 2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456 -- report/midterm.pdf report/midterm.tex report/references.bib report/evidence.csv report/values.json report/build.py report/render.py
+M	report/build.py
+M	report/midterm.pdf
+M	report/midterm.tex
+M	report/render.py

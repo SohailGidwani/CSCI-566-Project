@@ -1,6 +1,6 @@
 {
   "author_review": "pending; automated source/format checks are not human verification",
-  "base_commit": "26f08cde143d74ba890ee1c869d65e4035a0fc03",
+  "base_commit": "2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456",
   "files": {
     "configs/project_spec_v3.json": "997900347697d43a845c8cf91e38720e4deabdf24fdac07635b50269e4f7dd89",
     "report/test_verification.json": "8f0e4b40cb83fcd7f78fbc515bdc9a4f8a6188377017cd564edbb3ac9b57a090",
@@ -35,7 +35,7 @@
     "report/build.py": "02970fc16a73f0c946e6e911d5338ae2945845d1b096a3ed3a398e6734c7dc31",
     "report/check.py": "01e03df73e89daca26e03322059c94f22537e5dcf44fa6aaa3863cef8b1a9461",
     "report/illustrative_example.json": "c079ab06ade70c71c5a8d567cede29c7925994d6442de5299270729b4479903c",
-    "report/midterm.tex": "1551d9d464d988a20cbde290d456bc822820a20413912d4c5cab9b27ae6db3db",
+    "report/midterm.tex": "4fab8a6c3b4013fe64d07ac961c18d1c9bd40a3fd82a57a8d90811dfbacf342c",
     "report/references.bib": "6ff1cb7384567cd10148da9996c72c8531b4e0508cba170da7c0d9eb1a469118",
     "report/render.py": "7e9747071c056cf146eeda36628262b40a9804216cfb041c2e203b31978b46a9",
     "report/solver_followup_proposal.json": "0b5196ec24c1b66cbed1b6311ea5d01031d68262a90ad1d02c41f7373523b1ba",

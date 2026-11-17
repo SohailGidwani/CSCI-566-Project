@@ -8,9 +8,9 @@ We study whether useful recurrent computation responds differently to parallel-f
 
 **Current stage — November 5, 2026:** the controlled testbed, correctness checks, leakage audit, non-halting pilots and binding diagnostics are implemented. Pilots reveal strong training fit with poor held-out generalization. Learned halting and external validation remain gated future work. **Depths 7–12 stay sealed.**
 
-[Midterm report (review PDF)](report/midterm.pdf) · [Report sources and rebuild instructions](report/README.md) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Remaining plan](notes/midterm-plan.md)
+[Midterm report (PDF)](report/midterm.pdf) · [Report sources and rebuild instructions](report/README.md) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Remaining plan](notes/midterm-plan.md)
 
-Midterm deadline: **November 9, 2026, 11:59 pm Pacific**. The report covers progress, literature review, initial results and the updated plan, with explicit responses to the TA feedback on halting stability and benchmark extensions. It remains for author review before submission.
+Midterm deadline: **November 9, 2026, 11:59 pm Pacific**. The report covers progress, literature review, initial results and the updated plan, with explicit responses to the TA feedback on halting stability and benchmark extensions. The submission artifact is `report/midterm.pdf`.
 
 ## A worked puzzle
 

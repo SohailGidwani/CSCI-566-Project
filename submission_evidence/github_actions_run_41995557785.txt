@@ -1,0 +1,165 @@
+Window: "Refine midterm figures and so…ani/CSCI-566-Project@2c3e781", App: Google Chrome.
+0 standard window URL: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785, Secondary Actions: Raise, Refine midterm figures and solver follow-up plan · SohailGidwani/CSCI-566-Project@2c3e781 - Google Chrome - Sohail
+	1 container URL: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785, Refine midterm figures and solver follow-up plan · SohailGidwani/CSCI-566-Project@2c3e781 - Google Chrome - Sohail
+		2 container
+			3 toolbar
+				4 button Back
+				5 button (disabled) Forward
+				6 button Reload
+				7 button Home
+				8 button Open tab in split view
+				9 container
+					10 pop up button View site information
+					11 text field (settable) Address and search bar, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785, Placeholder: Ask Google or type a URL
+					12 button Install GitHub
+					13 button Bookmark this tab
+				14 pop up button Extensions
+				15 button Sohail
+				16 pop up button Chrome
+			17 container
+				18 scroll area
+					19 HTML content Refine midterm figures and solver follow-up plan · SohailGidwani/CSCI-566-Project@2c3e781, URL: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785
+						20 container
+							21 link Skip to content, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785#start-of-content
+							22 container Global navigation menu
+								23 pop up button Open menu
+								24 link Homepage ( g then d ), Value: github.com/
+								25 container Breadcrumbs
+									26 content list
+										27 container
+											28 link SohailGidwani, Value: github.com/SohailGidwani
+										29 container
+											30 link CSCI-566-Project, Value: github.com/SohailGidwani/CSCI-566-Project
+											31 pop up button Switch repository ( option shift r )
+								32 button Open quick search dialog, type / to search
+								33 link Chat with Copilot, Value: github.com/copilot
+								34 pop up button Open Copilot…
+								35 pop up button Create new...
+								36 link All issues, Value: github.com/issues
+								37 link All pull requests, Value: github.com/pulls
+								38 link All repositories, Value: github.com/repos
+								39 link You have no unread notifications ( g then n ), Value: github.com/notifications
+								40 pop up button Open user navigation menu
+									41 image Sohail Gidwani
+								42 heading Repository navigation, Value: 2
+									43 text Repository navigation
+								44 container Repository
+									45 content list
+										46 link Code, Value: github.com/SohailGidwani/CSCI-566-Project
+										47 link Issues, Value: github.com/SohailGidwani/CSCI-566-Project/issues
+										48 link Pull requests, Value: github.com/SohailGidwani/CSCI-566-Project/pulls
+										49 link Agents, Value: github.com/SohailGidwani/CSCI-566-Project/agents?author=SohailGidwani
+										50 link Actions, Value: github.com/SohailGidwani/CSCI-566-Project/actions
+										51 link Projects, Value: github.com/SohailGidwani/CSCI-566-Project/projects
+										52 link Wiki, Value: github.com/SohailGidwani/CSCI-566-Project/wiki
+										53 link Security and quality, Value: github.com/SohailGidwani/CSCI-566-Project/security
+										54 link Insights, Value: github.com/SohailGidwani/CSCI-566-Project/pulse
+										55 link Settings, Value: github.com/SohailGidwani/CSCI-566-Project/settings
+						56 container
+							57 link CPU tests, Value: github.com/SohailGidwani/CSCI-566-Project/actions/workflows/tests.yml
+							58 image completed successfully: 
+							59 heading Refine midterm figures and solver follow-up plan #54, Value: 1
+								60 text Refine midterm figures and solver follow-up plan  #54
+							61 button Re-run all jobs
+							62 pop up button Workflow run options
+							63 container Workflow run
+								64 content list
+									65 link Summary, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785
+									66 heading All jobs, Value: 4
+										67 text All jobs
+									68 pop up button Filter by job status
+									69 content list
+										70 link test, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/job/127137735474
+									71 container
+										72 heading Run details, Value: 3
+											73 text Run details
+										74 content list Run details
+											75 link Usage, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/usage
+											76 link Workflow file, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/workflow
+											77 link Lockfile, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/lockfile
+							78 container Workflow run summary
+								79 text Triggered via push 
+								80 container Nov 5, 2026, 12:34 AM PST
+									81 text 2 weeks ago
+								82 link @SohailGidwani SohailGidwani, Value: github.com/SohailGidwani
+								83 text pushed
+								84 link  2c3e781, Value: github.com/SohailGidwani/CSCI-566-Project/commit/2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456
+								85 link main, Value: github.com/SohailGidwani/CSCI-566-Project/tree/refs/heads/main
+								86 text Status Success Total duration
+								87 link 2m 32s, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/usage
+								88 text Artifacts
+								89 link 1, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785#artifacts
+							90 container Workflow run graph
+								91 container
+									92 container
+										93 heading tests.yml, Value: 2
+											94 link tests.yml, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/workflow
+										95 text on: push
+									96 link completed successfully: test 2m 28s, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/job/127137735474
+									97 button (disabled) Fit to window
+									98 button (disabled) Zoom out
+									99 button (disabled) Zoom in
+							100 container Annotations
+								101 heading Annotations, Value: 2
+									102 text Annotations
+								103 text 1 warning and 1 notice
+								104 table
+									105 row
+										106 cell
+											107 link test, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/job/127137735474#step:17:2
+											108 container
+												109 text Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: 
+												110 link https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/, Value: github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+											111 button Show more
+									112 row
+										113 cell
+											114 link test, Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/job/127137735474
+											115 container
+												116 text "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see 
+												117 link https://github.com/actions/runner-images/issues/14748, Value: github.com/actions/runner-images/issues/14748
+												118 text "
+							119 container Artifacts
+								120 heading Artifacts, Value: 2
+									121 text Artifacts
+								122 text Produced during runtime
+								123 table
+									124 row
+										125 column header
+											126 text Name
+										127 column header
+											128 text Size
+										129 column header
+											130 text Digest
+									131 row
+										132 cell
+											133 link Download smoke-records (opens in a new tab), Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/artifacts/13399803700
+											134 link Download smoke-records (opens in a new tab), Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/artifacts/13399803700
+										135 cell
+											136 text 1.23 MB
+										137 cell
+											138 text sha256:d37abc6c7c40f2f278f5f7db491f1143a68b50619b7cb419fee9522be176dca1
+											139 button Copy artifact digest
+										140 cell
+											141 link Download smoke-records (opens in a new tab), Value: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785/artifacts/13399803700
+											142 button Delete smoke-records
+			143 pop up button Tab search
+			144 container
+				145 tab group
+					146 tab (selected, settable, boolean) Refine midterm figures and solver follow-up plan · SohailGidwani/CSCI-566-Project@2c3e781, Value: on
+						147 button Close
+			148 button New Tab
+			149 button Open Gemini in Chrome
+	150 menu button Window sharing
+151 menu bar
+	152 Chrome
+	153 File
+	154 Edit
+	155 View
+	156 History
+	157 Bookmarks
+	158 Profiles
+	159 Tab
+	160 Window
+	161 Help
+
+The focused UI element is 19 HTML content Refine midterm figures and solver follow-up plan · SohailGidwani/CSCI-566-Project@2c3e781, URL: github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785

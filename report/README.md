@@ -2,7 +2,7 @@
 
 [Read the PDF](midterm.pdf) · [Read the HTML](midterm.html) · [Editable TeX](midterm.tex) · [References](references.bib)
 
-This is the November 5, 2026 **review draft** for Sohail Haresh Gidwani, Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler Davis. It covers progress, literature, initial results and the remaining plan, including both TA comments. The two-column format follows the team's pre-proposal: compact centered title/authors, Times-style black text, a plain abstract and numbered sections. Color is reserved for data distinctions in plots. Author review is still required before submission; the preproposal's two-page limit is not a midterm rule.
+This is the November 5, 2026 **midterm report** for Sohail Haresh Gidwani, Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler Davis. It covers progress, literature, initial results and the remaining plan, including both TA comments. The two-column format follows the team's pre-proposal: compact centered title/authors, Times-style black text, a plain abstract and numbered sections. Color is reserved for data distinctions in plots. The submission artifact is `midterm.pdf`; the preproposal's two-page limit is not a midterm rule.
 
 ## Rebuild and check
 

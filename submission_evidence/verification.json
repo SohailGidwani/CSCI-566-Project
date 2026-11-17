@@ -1,0 +1,112 @@
+{
+  "collected_at": "2026-11-16T10:22:53.200082-08:00",
+  "member": "Sohail Haresh Gidwani",
+  "reported_deadline_pacific": "2026-11-15T23:59:00-08:00",
+  "deadline_source": "User-supplied extension; not inferred from older README deadline.",
+  "local_commits": [
+    {
+      "sha": "26f08cde143d74ba890ee1c869d65e4035a0fc03",
+      "message": "Add midterm review report and reproducible figures",
+      "author_date": "2026-11-04T17:53:17-08:00",
+      "committer_date": "2026-11-04T17:53:17-08:00",
+      "pacific_author_date": "2026-11-04T17:53:17-08:00",
+      "utc_author_date": "2026-11-05T01:53:17+00:00",
+      "pdf_bytes": 163894,
+      "pdf_sha256": "853d080bcb06dea8b576eccba4ecdf79b5df5090c3bdc33cf3e5fb511956240f",
+      "pdf_git_blob": "f9c1a0fa455eb65e55ed04771a101c1d9589acb3",
+      "pdf_pages": 8,
+      "required_components": {
+        "Progress so far": true,
+        "Literature review": true,
+        "Initial results": true,
+        "Updated plan": true
+      }
+    },
+    {
+      "sha": "2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456",
+      "message": "Refine midterm figures and solver follow-up plan",
+      "author_date": "2026-11-05T00:34:41-08:00",
+      "committer_date": "2026-11-05T00:34:41-08:00",
+      "pacific_author_date": "2026-11-05T00:34:41-08:00",
+      "utc_author_date": "2026-11-05T08:34:41+00:00",
+      "pdf_bytes": 224068,
+      "pdf_sha256": "7eca0e5b5af6f72d316f65e3eb3bd4e0a0399011cc75154eb78a6015b0b586b4",
+      "pdf_git_blob": "6a8050bc5f15c54a238ce77f4649b4adca8c6779",
+      "pdf_pages": 9,
+      "required_components": {
+        "Progress so far": true,
+        "Literature review": true,
+        "Initial results": true,
+        "Updated plan": true
+      },
+      "current_tex_equals_historical_after_draft_label_removal": true,
+      "current_pdf_text_equals_historical_after_draft_label_removal": true,
+      "numeric_exports_byte_identical_to_current": {
+        "report/values.json": true,
+        "report/values.tex": true,
+        "report/evidence.csv": true
+      }
+    }
+  ],
+  "current_working_pdf_sha256": "62e589ab654029232b2b037e5525fee525f5c7ba964738ef17257398e5828195",
+  "current_HEAD": "2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456",
+  "push_date_verified": true,
+  "github_server_records": [
+    {
+      "url": "https://github.com/SohailGidwani/CSCI-566-Project/actions/runs/41995557785",
+      "run_id": 41995557785,
+      "run_number": 54,
+      "event": "push",
+      "commit_sha": "2c3e781d4fa0e6f5fc6c79842e99ee569d9f6456",
+      "observed_trigger_text": "Triggered via push",
+      "timestamp_title": "Nov 5, 2026, 12:34 AM PST",
+      "timestamp_precision": "minute; observed in native accessibility title, not obtained from API",
+      "provenance": "Authenticated GitHub Actions summary read through native Chrome accessibility; raw transcript retained.",
+      "status": "Success",
+      "total_duration": "2m 32s",
+      "establishes": "The commit was available remotely on November 5 by the push-triggered workflow; no claim about earliest-ever push or exact push seconds."
+    }
+  ],
+  "push_date_verification_scope": "Authenticated GitHub Actions UI corroborates a push-triggered run for this exact commit on November 5; the exact first-push second is not established.",
+  "first_push_exact_timestamp_verified": false,
+  "screenshots": {
+    "01_github_commit_history.png": {
+      "width": 2560,
+      "height": 1410,
+      "sha256": "8f3fcc0d889a8314318bfa7d6a91f9fceba8e7588780692428469a9add97ffd9",
+      "native_original": "originals/01_github_commit_history.jpg",
+      "native_original_sha256": "fe2ad53f19c7a64ab34f727bade654403f6e5984700cee3717059d9c5dca4af4",
+      "decoded_pixels_identical": true,
+      "capture": "Native JPEG retained unmodified; lossless PNG container conversion only, no cropping, annotations, compositing or pixel edits."
+    },
+    "02_github_commit_details.png": {
+      "width": 2560,
+      "height": 1410,
+      "sha256": "3d579f4c3c986e875e3bef5c004a81274446acf8b1e8c3529f51613e1d247da6",
+      "native_original": "originals/02_github_commit_details.jpg",
+      "native_original_sha256": "322ac3f8633f4f11c065bfe281c30fc142a95f2b7764de35dd45624f90db88c6",
+      "decoded_pixels_identical": true,
+      "capture": "Native JPEG retained unmodified; lossless PNG container conversion only, no cropping, annotations, compositing or pixel edits."
+    },
+    "03_github_historical_report.png": {
+      "width": 2560,
+      "height": 1410,
+      "sha256": "89275465b386e51e1e54d889a00194d82d60daea06f7c1a6c7887b6afadbd7e6",
+      "native_original": "originals/03_github_historical_report.jpg",
+      "native_original_sha256": "966b5c02f4566801f48383997c30846a88209e99b807133b85d89f9e5bcf227b",
+      "decoded_pixels_identical": true,
+      "capture": "Native JPEG retained unmodified; lossless PNG container conversion only, no cropping, annotations, compositing or pixel edits."
+    }
+  },
+  "integrity_verification": {
+    "existing_files_checked": 608,
+    "existing_files_digest_before": "e21c63db153c29244b3974a631961d9f6ffadbc27a821d05ebc74f3f296d28bf",
+    "existing_files_digest_after": "e21c63db153c29244b3974a631961d9f6ffadbc27a821d05ebc74f3f296d28bf",
+    "existing_files_unchanged": true,
+    "HEAD_and_refs_unchanged": true,
+    "preexisting_working_changes_unchanged": true,
+    "all_three_versions_numeric_exports_identical": true,
+    "numeric_record_count": 254,
+    "git_mutations_performed": false
+  }
+}

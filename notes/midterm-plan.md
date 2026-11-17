@@ -167,3 +167,8 @@ Retained history: both PR4/PR5 are merged at main85ecc087468c8e1f0b58e4c10945c37
 - Review focus: changed-target query edits must use changed gold labels; gold-path highlighting in the schematic must not be described as model input; standalone panels must keep denominators/checkpoint/cap scopes; single-column fonts/captions must be readable; proposed thresholds must not enter measured results or clear the solver gate.
 
 - Final verification:20261105-001328-51129808,254unchanged source-bound records,12exports,9pages. Fresh reviewer found noCritical/Important issue; its minor stranded heading was fixed with a PDF page-co-location regression. All9pages reviewed; changed pages rechecked. Review draft remains; author feedback, final edits and publication are pending.
+
+## Final label removal · November 16
+
+- Sohail explicitly requested removal of “Review draft” before manual submission. Removed the visible title-page label, preserved the November5report date/evidence cutoff and all scientific text/values, and updated current README labels. Earlier draft/review entries above describe historical states.
+- Static build20261116-083315-b96a6ca1passed:254source-bound values,12exports,9pages,0model executions/updates. Title page visually checked; pages2–9pixel-identical to the committed PDF. Final file: `report/midterm.pdf`. No submission, push or additional author sign-off is inferred.
