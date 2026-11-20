@@ -1,0 +1,367 @@
+{
+  "arms": {
+    "multi": {
+      "checkpoint_id": "68c0882c09a2fc6096156b1a0d88fdd13af01d7243096851f039a6c4db6eb4b4",
+      "distinct_queries": 64,
+      "families": 32,
+      "history_sha256": "991b0049e47ad51fa48a981ca0b855b52b3f9f4c8c160d8e92ed1def35ba3616",
+      "horizon": 4,
+      "initial_parameter_hash": "5e849177d9c1e6adb381fb7f17a5b0130b60e0e1f24cc722a7f14f4e9067cfe2",
+      "presented_examples": 64,
+      "presented_rows": 16000,
+      "progress": [
+        {
+          "accuracy": 0.671875,
+          "cross_entropy": 0.7292678952217102,
+          "minibatch_loss": 0.739171028137207,
+          "pool": "presented_training",
+          "step": 50
+        },
+        {
+          "accuracy": 0.921875,
+          "cross_entropy": 0.22967389225959778,
+          "minibatch_loss": 0.3694301247596741,
+          "pool": "presented_training",
+          "step": 100
+        },
+        {
+          "accuracy": 0.96875,
+          "cross_entropy": 0.14547821879386902,
+          "minibatch_loss": 0.19811052083969116,
+          "pool": "presented_training",
+          "step": 150
+        },
+        {
+          "accuracy": 0.9375,
+          "cross_entropy": 0.13879215717315674,
+          "minibatch_loss": 0.2670271694660187,
+          "pool": "presented_training",
+          "step": 200
+        },
+        {
+          "accuracy": 0.90625,
+          "cross_entropy": 0.5222906470298767,
+          "minibatch_loss": 0.6209836602210999,
+          "pool": "presented_training",
+          "step": 250
+        },
+        {
+          "accuracy": 0.9375,
+          "cross_entropy": 0.20734597742557526,
+          "minibatch_loss": 0.13562487065792084,
+          "pool": "presented_training",
+          "step": 300
+        },
+        {
+          "accuracy": 0.953125,
+          "cross_entropy": 0.1282072812318802,
+          "minibatch_loss": 0.19250927865505219,
+          "pool": "presented_training",
+          "step": 350
+        },
+        {
+          "accuracy": 0.953125,
+          "cross_entropy": 0.20247691869735718,
+          "minibatch_loss": 0.1804904341697693,
+          "pool": "presented_training",
+          "step": 400
+        },
+        {
+          "accuracy": 0.984375,
+          "cross_entropy": 0.0436229333281517,
+          "minibatch_loss": 0.07894261181354523,
+          "pool": "presented_training",
+          "step": 450
+        },
+        {
+          "accuracy": 1.0,
+          "cross_entropy": 0.01461260486394167,
+          "minibatch_loss": 0.009998107329010963,
+          "pool": "presented_training",
+          "step": 500
+        }
+      ],
+      "schedule_hash": "2e26c25d11dc65ba13f47729b5bb312b213f156a1aaaa90a11594ad4665f5c43",
+      "selected_ce": null,
+      "selected_step": null,
+      "trace_sha256": "c6c9212e772ac326b7941c54f1765bf0aee0774b316f504c74e7712360bd1415",
+      "train_accuracy": 1.0,
+      "training_seconds": 16.168401542003267,
+      "unique_parameters": 265863,
+      "updates": 500
+    },
+    "single": {
+      "checkpoint_id": "18263cc590a100b820db843eff2c5d2d0bc120183d644dc716f6cc49c93eef97",
+      "distinct_queries": 32,
+      "families": 32,
+      "history_sha256": "402db17373bcb736996c1fa33f4e26df0b68c3b9bd93668769c13b927f5d8492",
+      "horizon": 4,
+      "initial_parameter_hash": "5e849177d9c1e6adb381fb7f17a5b0130b60e0e1f24cc722a7f14f4e9067cfe2",
+      "presented_examples": 64,
+      "presented_rows": 3200,
+      "progress": [
+        {
+          "accuracy": 0.9375,
+          "cross_entropy": 0.17112161219120026,
+          "minibatch_loss": 0.19104956090450287,
+          "pool": "presented_training",
+          "step": 50
+        },
+        {
+          "accuracy": 1.0,
+          "cross_entropy": 0.0008835613261908293,
+          "minibatch_loss": 0.0008882982074283063,
+          "pool": "presented_training",
+          "step": 100
+        }
+      ],
+      "schedule_hash": "9b23fda22b7affde4f5bc3ade6c045b3d3906127e80e87b172cc77de9a818f59",
+      "selected_ce": null,
+      "selected_step": null,
+      "trace_sha256": "f24a98c987f673c122642638776f78775ab5199234fcb790b914bfdc89b08160",
+      "train_accuracy": 1.0,
+      "training_seconds": 3.4812915830116253,
+      "unique_parameters": 265863,
+      "updates": 100
+    }
+  },
+  "bank_identity": "41a1c056b7e0af52cc710996f8bdb3d693d680daa5d840af0cf60e286ef546a0",
+  "experiment": "multi_query_v1",
+  "gate_passed": true,
+  "phase": "overfit",
+  "pools": {
+    "acceptance": {
+      "anchor_alternate": 200,
+      "anchor_original": 200,
+      "candidates": 400,
+      "families": 400,
+      "multi_label_counts": [
+        133,
+        131,
+        139,
+        127,
+        129,
+        141
+      ],
+      "query_rows": 800,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        136,
+        116,
+        136,
+        128,
+        144,
+        140
+      ],
+      "transitions": [
+        [
+          0,
+          13,
+          11,
+          12,
+          14,
+          18
+        ],
+        [
+          15,
+          0,
+          11,
+          15,
+          9,
+          7
+        ],
+        [
+          11,
+          22,
+          0,
+          7,
+          19,
+          18
+        ],
+        [
+          9,
+          17,
+          14,
+          0,
+          10,
+          15
+        ],
+        [
+          17,
+          10,
+          11,
+          12,
+          0,
+          15
+        ],
+        [
+          13,
+          12,
+          15,
+          16,
+          12,
+          0
+        ]
+      ]
+    },
+    "selection": {
+      "anchor_alternate": 200,
+      "anchor_original": 200,
+      "candidates": 400,
+      "families": 400,
+      "multi_label_counts": [
+        116,
+        126,
+        123,
+        158,
+        141,
+        136
+      ],
+      "query_rows": 800,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        108,
+        116,
+        142,
+        152,
+        140,
+        142
+      ],
+      "transitions": [
+        [
+          0,
+          7,
+          13,
+          18,
+          13,
+          8
+        ],
+        [
+          13,
+          0,
+          9,
+          11,
+          16,
+          14
+        ],
+        [
+          10,
+          9,
+          0,
+          16,
+          14,
+          10
+        ],
+        [
+          13,
+          15,
+          15,
+          0,
+          14,
+          21
+        ],
+        [
+          10,
+          17,
+          15,
+          16,
+          0,
+          15
+        ],
+        [
+          11,
+          15,
+          12,
+          19,
+          11,
+          0
+        ]
+      ]
+    },
+    "train": {
+      "anchor_alternate": 600,
+      "anchor_original": 600,
+      "candidates": 1200,
+      "families": 1200,
+      "multi_label_counts": [
+        419,
+        389,
+        420,
+        380,
+        389,
+        403
+      ],
+      "query_rows": 2400,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        406,
+        364,
+        408,
+        382,
+        422,
+        418
+      ],
+      "transitions": [
+        [
+          0,
+          53,
+          36,
+          40,
+          47,
+          41
+        ],
+        [
+          40,
+          0,
+          48,
+          41,
+          41,
+          35
+        ],
+        [
+          40,
+          37,
+          0,
+          39,
+          51,
+          47
+        ],
+        [
+          40,
+          33,
+          46,
+          0,
+          38,
+          32
+        ],
+        [
+          33,
+          27,
+          37,
+          30,
+          0,
+          34
+        ],
+        [
+          49,
+          34,
+          39,
+          41,
+          51,
+          0
+        ]
+      ]
+    }
+  },
+  "split": "ID",
+  "stage": "pilot"
+}

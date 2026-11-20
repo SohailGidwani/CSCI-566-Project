@@ -1,0 +1,7 @@
+task: multi_query
+config: configs/multi_query_overfit.yaml
+owner: Sohail Haresh Gidwani
+purpose: Mechanical paired-query overfit:32families/64presented rows each; no acceptance
+  predictions
+expected_wall_time: Up to 5 minutes estimated; bounded1500updates/arm horizon4, stop
+  at64/64

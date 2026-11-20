@@ -1,0 +1,7 @@
+task: multi_query
+config: configs/multi_query_calibrate.yaml
+owner: Sohail Haresh Gidwani
+purpose: Fresh paired-query calibration:20warmups plus500measured cap8steps per arm;
+  no held-out predictions
+expected_wall_time: About 2 minutes estimated; actual timing will determine pilot
+  budget

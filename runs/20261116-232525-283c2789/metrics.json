@@ -1,0 +1,57 @@
+{
+  "arms": {
+    "augmented": {
+      "examples": 64,
+      "horizon": 4,
+      "horizon_sequence_sha256": "b98bb216d3b94860ce212f907b97a187f50860d734f1cc082348cbb4c18365be",
+      "index_rng_state_sha256": "974b484dfbc7710c691c0882adb596d918140e7448d0c1aaa6373fb18eb4f9b0",
+      "initial_parameter_hash": "5e849177d9c1e6adb381fb7f17a5b0130b60e0e1f24cc722a7f14f4e9067cfe2",
+      "presentation_policy": "fixed cached presentations; mechanical overfit only",
+      "progress": [
+        {
+          "loss": 0.15139107406139374,
+          "step": 50,
+          "train_accuracy": 1.0
+        }
+      ],
+      "selected_ce": null,
+      "selected_step": null,
+      "steps": 50,
+      "train_accuracy": 1.0,
+      "training_seconds": 1.7883812079962809,
+      "unique_parameters": 265863
+    },
+    "fixed": {
+      "examples": 64,
+      "horizon": 4,
+      "horizon_sequence_sha256": "f807eb6dd1bf03a5b65f233814a783db88849c43712132c976fc9e678420576f",
+      "index_rng_state_sha256": "c7ca75e3007bce90e83e07cbf722f543547ec0886170b312ae7797a00138a511",
+      "initial_parameter_hash": "5e849177d9c1e6adb381fb7f17a5b0130b60e0e1f24cc722a7f14f4e9067cfe2",
+      "presentation_policy": "fixed cached presentations; mechanical overfit only",
+      "progress": [
+        {
+          "loss": 0.17986536026000977,
+          "step": 50,
+          "train_accuracy": 0.96875
+        },
+        {
+          "loss": 0.0020931954495608807,
+          "step": 100,
+          "train_accuracy": 1.0
+        }
+      ],
+      "selected_ce": null,
+      "selected_step": null,
+      "steps": 100,
+      "train_accuracy": 1.0,
+      "training_seconds": 4.9353548329963814,
+      "unique_parameters": 265863
+    }
+  },
+  "bank_identity": "86ada940ab342ba70db618c37e5eded4010fd7e382fbca0232d801618273f540",
+  "experiment": "serialization_v1",
+  "gate_passed": true,
+  "phase": "overfit",
+  "split": "ID",
+  "stage": "pilot"
+}

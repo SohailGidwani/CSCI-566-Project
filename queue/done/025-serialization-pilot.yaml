@@ -1,0 +1,7 @@
+config: configs/serialization_pilot.yaml
+purpose: Matched fixed-versus-fresh serialization pilot:2000updates per arm/check250;
+  frozen400case ID acceptance after selection
+owner: Sohail Haresh Gidwani
+expected_wall_time: 239.906s cap8-equivalent training estimate; sampled-horizon training
+  plus evaluation wall unmeasured
+task: serialization

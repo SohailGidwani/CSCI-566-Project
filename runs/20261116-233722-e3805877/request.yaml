@@ -1,0 +1,7 @@
+config: configs/serialization_calibrate.yaml
+purpose: Fresh pipeline calibration:20warmups and500measured cap8updates per serialization
+  arm before pilot budgeting
+owner: Sohail Haresh Gidwani
+expected_wall_time: A few minutes expected; unmeasured for this pipeline; fixed20warmups
+  plus500measured updates per arm
+task: serialization

@@ -1,0 +1,47 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: structured_confirmation
+seed: 566
+conditions:
+- parallel
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  validation_depths:
+  - 1
+  train_examples: 2400
+  validation_examples: 800
+model:
+  width: 128
+  attention_heads: 4
+  ffn_width: 512
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: mps
+  dtype: float32
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  max_steps: 8
+  steps: 0
+  cpu_threads: 1
+evaluation:
+  caps:
+  - 8
+  select_on: id_validation_only
+confirmation:
+  phase: evaluate
+  families: 400
+  source_run: 20261118-202943-68fbf2ce
+  namespace: structured-confirmation-v1
+  smoke_run: 20261118-204241-aaa0aafc
+  preflight_run: 20261118-204200-daf824ac

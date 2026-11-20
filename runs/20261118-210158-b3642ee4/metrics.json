@@ -1,0 +1,150 @@
+{
+  "bank_identity": "d89a063fbf68f742b4c0f11d609c61949b169b3ca03b1719fc4c411136ab4c76",
+  "checkpoint_id": "aeb9926f5656592e4ba39ca339a21b46e626d36f75df9f07dfb454460b62399e",
+  "confirmation_claim": "queue/confirmation-claims/d89a063fbf68f742b4c0f11d609c61949b169b3ca03b1719fc4c411136ab4c76.json",
+  "confirmation_consumed": true,
+  "confirmation_gate_passed": true,
+  "exclusion_manifests": {
+    "runs/20261116-230744-1ea1e7a4/manifest.jsonl": "7ed106102353d0a9d3b34c8402fd3c605b78d15038f43d62592d5a6b390a2ff9",
+    "runs/20261117-002313-32d5f418/manifest.jsonl": "3c3303fa25d385f8301bb5a4bf4788475a39ea083fa43286bf270e6234fd34e9"
+  },
+  "experiment": "structured_confirmation_v1",
+  "families": 400,
+  "fixture_untrained": false,
+  "gate_passed": true,
+  "generator_version": "degree-matched-flow-v3",
+  "optimizer_steps": 0,
+  "parameter_hash_after": "2590e36c59a3f078ca32045b97afb927e182f5d01d5a33c587c5db58b5885385",
+  "parameter_hash_before": "2590e36c59a3f078ca32045b97afb927e182f5d01d5a33c587c5db58b5885385",
+  "phase": "evaluate",
+  "split": "ID",
+  "stage": "pilot",
+  "table_hashes": {
+    "add": "91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541",
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83",
+    "sub": "2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6"
+  },
+  "views": {
+    "edge_order": {
+      "accuracy": 1.0,
+      "accuracy_by_loop": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "both_correct": 400,
+      "both_correct_rate": 1.0,
+      "correct": 800,
+      "correct_by_loop": [
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800
+      ],
+      "cross_entropy_by_loop": [
+        0.0005094098160043359,
+        0.00022105305106379092,
+        0.00019530009012669325,
+        0.00019423097546678036,
+        0.0001954490435309708,
+        0.00019695583614520729,
+        0.00019844595226459205,
+        0.0001996757637243718
+      ],
+      "examples": 800,
+      "families": 400,
+      "trace_sha256": "de7bd3670e7fc77b919f4ab705e5c98f04001b9a023ce8290446fe4bc14c0970",
+      "unchanged_predictions": 0
+    },
+    "entity_names": {
+      "accuracy": 1.0,
+      "accuracy_by_loop": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "both_correct": 400,
+      "both_correct_rate": 1.0,
+      "correct": 800,
+      "correct_by_loop": [
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800
+      ],
+      "cross_entropy_by_loop": [
+        0.0005107114557176828,
+        0.00022130346042104065,
+        0.00019541422079782933,
+        0.0001942768576554954,
+        0.00019551432342268527,
+        0.00019701231212820858,
+        0.00019842850451823324,
+        0.00019952468574047089
+      ],
+      "examples": 800,
+      "families": 400,
+      "trace_sha256": "a463afd360e30fa2eca4c7c605b394883475918729ae289f394b55ca30a361e9",
+      "unchanged_predictions": 0
+    },
+    "original": {
+      "accuracy": 1.0,
+      "accuracy_by_loop": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "both_correct": 400,
+      "both_correct_rate": 1.0,
+      "correct": 800,
+      "correct_by_loop": [
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800
+      ],
+      "cross_entropy_by_loop": [
+        0.0005094098160043359,
+        0.0002210531965829432,
+        0.00019530039571691304,
+        0.00019423082994762808,
+        0.00019544889801181853,
+        0.000196955690626055,
+        0.00019844595226459205,
+        0.0001996757637243718
+      ],
+      "examples": 800,
+      "families": 400,
+      "trace_sha256": "fccb7d4ecf8e078f21c06802400672db206ba1574256e486852f0a3c28c1737e",
+      "unchanged_predictions": 0
+    }
+  }
+}

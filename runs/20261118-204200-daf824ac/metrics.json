@@ -1,0 +1,26 @@
+{
+  "bank_identity": "d89a063fbf68f742b4c0f11d609c61949b169b3ca03b1719fc4c411136ab4c76",
+  "bank_sha256": "895bcec8b23f80a21abd216b09d00dcb8a40ed875620ab1e560b5cbc46c2cf31",
+  "checkpoint_id": "aeb9926f5656592e4ba39ca339a21b46e626d36f75df9f07dfb454460b62399e",
+  "exclusion_manifests": {
+    "runs/20261116-230744-1ea1e7a4/manifest.jsonl": "7ed106102353d0a9d3b34c8402fd3c605b78d15038f43d62592d5a6b390a2ff9",
+    "runs/20261117-002313-32d5f418/manifest.jsonl": "3c3303fa25d385f8301bb5a4bf4788475a39ea083fa43286bf270e6234fd34e9"
+  },
+  "experiment": "structured_confirmation_v1",
+  "families": 400,
+  "fixture_untrained": false,
+  "gate_passed": true,
+  "generator_version": "degree-matched-flow-v3",
+  "manifest_sha256": "86bd9bc8581c66359fba67e80d9a54235e62ebc43514539eb59d613442b578fc",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "split": "ID",
+  "stage": "pilot",
+  "table_hashes": {
+    "add": "91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541",
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83",
+    "sub": "2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6"
+  }
+}

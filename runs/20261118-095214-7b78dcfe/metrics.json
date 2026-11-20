@@ -1,0 +1,25 @@
+{
+  "bank_identity": "6d54148f235dab6bd7156070cd6427583146950c7bd467c81605cdc870ddd86b",
+  "experiment": "query_readout_v1",
+  "gate_passed": true,
+  "inputs_sha256": "bfcc6adf08ef1921f70b30a2b21b70dd61105512c91c3088fa89922e8c7ffdd4",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "pools": {
+    "selection": {
+      "families": 400,
+      "query_rows": 800
+    },
+    "train": {
+      "families": 1200,
+      "query_rows": 2400
+    }
+  },
+  "source_inputs": {
+    "runs/20261117-110723-60d6b0a7/traces/multi-selected-selection.pt": "9dd974ffb26e0ed769ebd7c292fec018c03f534d12c7d4a46e6028a386be269c",
+    "runs/20261117-110723-60d6b0a7/traces/multi-selected-train.pt": "26e1441c418fcc2b7297d95c4f9b96be0dc49dc186cd80dcf90181ee2b9b3ceb"
+  },
+  "split": "ID",
+  "stage": "pilot"
+}

@@ -113,3 +113,86 @@
 
 ## 2026-11-04 · checker review fixes · Sohail
 - Generic CPU smoke20261104-125013-5b0e68b5verified16depth1cases per split,0model executions/optimizer steps,6.481316208024509s/RSS238.0625MB; resolved config/hash and caller-input preservation checked. Two regressions cover generic smoke and invalid/oversized counts. Generator/operators/solver/real64case protocol unchanged; older logged evidence remains as recorded. Source hasha6164314e404513fe5cc8b6177eb6297621751aaffdb7e9c42347b70e46afa25; prototype Git commit unavailable truthfully.
+
+## 2026-11-16 · Frozen serialization acceptance bank
+- [Preflight20261116-230744-1ea1e7a4](runs/20261116-230744-1ea1e7a4.md): reused verified016source1200train/400selection; generator/operator/encoder unchanged.400unique id_test acceptance families, disjoint from source pools. Namespace serialization-acceptance-v2; smoke has separate namespace and validation partition.
+- Bank identity86ada940ab342ba70db618c37e5eded4010fd7e382fbca0232d801618273f540; bank file SHA25652504c18c1efb01a3cd8575fc315a3539f50ad499511a6fd1ca1a7a4eebabd91; manifest SHA2567ed106102353d0a9d3b34c8402fd3c605b78d15038f43d62592d5a6b390a2ff9. Four frozen views checked with independent solver/all operator tables; relation edit changes target, rename/order do not.0model executions/updates; not an input-cue audit or generalization result.
+
+## 2026-11-16 · Serialization acceptance consumed
+-02520261116-234225-0c2c9075evaluated the frozen v2/id_test acceptance bank after both arms selected checkpoints. Bank identity unchanged. Do not reuse these400families for tuning or call a future evaluation on them fresh. Depths7–12remain sealed.
+- Cached verification20261116-234829-2acfad67matched all saved token/target tensors to the frozen bank and checked all paired histories. Post-hoc visible-label plurality and queried-label response summaries are in the run note; neither changes the generator/table version or depth-leakage audit status.
+
+## 2026-11-17 · Query-endpoint case freeze
+- [Preflight20261116-235927-9b3a7170](runs/20261116-235927-9b3a7170.md): all1200training/400selection source025cases eligible,0excluded. Case identity6b460bd245b9faeb358206036a88a6dddbf6aec4038ffe34837c1e7949dc5c43. Per-case deterministic replacement from existing edges, both endpoint IDs/gold label changed, unique direct path and all four labels independently verified. Only slots97/98change.
+- Source accepted by exact selected-checkpoint/original input-trace hashes and protected inference implementation identity; old source archives unchanged. No generator/table change, no acceptance inputs loaded, no model predictions during freeze. Target transitions and eligible candidate counts retained in metrics/cache/manifest. Query-role distribution shift must be considered in interpretation.
+
+## 2026-11-17 · Query-endpoint probe completed
+-02620261117-000350-f55e8602used all1200training/400selection frozen cases with identical edge tokens and changed query endpoints/golds. Original replay exact for both selected checkpoints; no acceptance/OOD input evaluation or generator revision. Raw traces and all metric copies verified.
+- Code inspection: `_degree_completion` constructs the designated0→23path, and `generate` filters query candidates to `(0,23)` before entity renaming (`src/data/generator.py`). Thus query-node roles are not diversified merely by serialization augmentation. This is a design observation, not a new measured leakage result or proof of a learned shortcut.
+- Proposed next experiment: multiple valid queries/answers per graph within the same grouped split. Not yet specified/implemented/queued; changed training distribution needs an explicit protocol and independently checked labels.
+
+## 2026-11-17 · Multi-query adapter input freeze
+- [Preflight20261117-002313-32d5f418](runs/20261117-002313-32d5f418.md): unchanged degree-matched-flow-v3 generator plus multi_query_v1 adapter; namespace multi-query-v1,1200/400/400unique train/selection/acceptance families (2400/800/800rows),0candidate-family exclusions. Both endpoints and target differ within each shared-graph pair; independent all-table unique one-edge checks pass.
+- Bank identity41a1c056b7e0af52cc710996f8bdb3d693d680daa5d840af0cf60e286ef546a0; table hashes/generator version/manifests retained in ignoredbank.pt/manifest.jsonl and source snapshot. All400prior serialization acceptance family IDs excluded; no predictions made. Balanced control anchors600/600training,200/200selection and acceptance. Label counts/transitions in logged metrics.
+- This is a depth-one diagnostic with a changed query adapter, not a replacement mixed-depth leakage audit or a composition result. Before expanding depths, version and audit that distribution. Fresh acceptance is reserved for after both selected checkpoints freeze.
+
+-027 [20261117-004527-d5ac1266](runs/20261117-004527-d5ac1266.md): verified exact frozen first32families; single duplicates its32fixed query choices, multi presents all64distinct questions. Both64/64training answers at horizon4; no selection/acceptance prediction or bank change. Fresh calibration reuses the frozen input bank with new initialization and paired augmentations.
+
+-028 [20261117-102014-40f260b9](runs/20261117-102014-40f260b9.md): unchanged frozen bank41a1c056b7e0af52cc710996f8bdb3d693d680daa5d840af0cf60e286ef546a0; verified identical520family-batch schedules across arms. No acceptance predictions.029uses the same frozen bank and new initialization; no regeneration or generator/table change.
+
+-029 [20261117-110723-60d6b0a7](runs/20261117-110723-60d6b0a7.md): frozen bank and original/renamed/reordered pairs/golds verified against saved traces; both-arm initialization/family/horizon schedules matched. No generator/table change. This acceptance bank is now consumed and cannot be used for tuning. Selected multi training0/1200both-correct and1184unchanged, original acceptance0/400both and393unchanged; data incentive alone did not resolve retrieval under the tested setup.
+
+## 2026-11-18 · readout train/selection inputs
+- [Preflight20261118-095214-7b78dcfe](runs/20261118-095214-7b78dcfe.md) reuses only029selected-multi train/selection input traces:1200/400paired families,2400/800questions. Exact source hashes, independent all-table depth-one golds, identical paired graphs, changed endpoints/answers and group partitions verified. No generator/table revision and no acceptance trace loaded.
+- Frozen input identity `6d54148f235dab6bd7156070cd6427583146950c7bd467c81605cdc870ddd86b`; inputs.pt SHA256 `bfcc6adf08ef1921f70b30a2b21b70dd61105512c91c3088fa89922e8c7ffdd4`. Zero model executions/optimizer steps. This validates input integrity, not a new leakage-audit result.
+- CPU smoke uses separate readout-smoke-v1 train/validation namespace. Read-only verification reconstructed exact inputs/views and checked16finite saved traces/four checkpoints; no real acceptance predictions. Historical numerical/data sources match029; changed queue dispatch is outside that protected comparison.
+
+- 2026-11-18:030 20261118-100540-6b1dbc7f preserves readout frozen train/selection bank identity; overfit traces independently matched the first32training families/64distinct questions, all targets/finite raw outputs verified. Calibration uses training only. No acceptance input or new generator/table change.
+
+- 2026-11-18: verified031 20261118-104512-3c19de3c uses exact frozen1200train/400selection paired families and correctly labeled name/order interventions. Four checkpoints/16raw traces/twohistories checked without inference. No acceptance trace or OOD evaluation; generator/operator tables unchanged. Readout learning failure is not a new data-audit result.
+
+## 2026-11-18 · structured recovery input boundary
+- [Preflight20261118-192946-5e36dece](runs/20261118-192946-5e36dece.md): same029train/selection-only bank identity6d54148f235dab6bd7156070cd6427583146950c7bd467c81605cdc870ddd86b; inputs SHA256bfcc6adf08ef1921f70b30a2b21b70dd61105512c91c3088fa89922e8c7ffdd4. No acceptance/OOD input or generator/table change.
+- Changed internal encoding groups32visible edge triples plus query; engineered flags use endpoint equality only and preserve all edges/identities. This supplies depth-one binding; it is not learned matching or an audited mixed-depth representation yet. Renew input-only depth-cue review before mixed-depth training.
+- Generic CPU smoke reuses bounded readout-smoke-v1 train/validation fixtures, independent of real selection/acceptance groups. Eight raw traces/two checkpoints and all copied metrics verified without model execution.
+
+- 2026-11-18:032 20261118-193548-0452b5ec preparation verified on unchanged frozen train/selection bank; actual overfit trace exactly matches32training families/64distinct questions and all64golds. Calibration uses training only. New pilot routing admits only the pinned old dispatcher while numerical sources and all archives remain exact; this does not authorize changed-model calibration reuse.
+
+## 2026-11-18 · structured confirmation frozen inputs
+-033selected candidate verified before generation; [fresh preflight20261118-204200-daf824ac](runs/20261118-204200-daf824ac.md) freezes400new depth-one id_test families/800different-answer questions, namespace structured-confirmation-v1, seed566. Excludes4000group IDs from the two verified prior manifests (including consumed acceptance); no old acceptance prediction trace used. Original,renamed,reordered views have independent unique-path/gold checks under all four tables.
+- Generator degree-matched-flow-v3; bank identity `d89a063fbf68f742b4c0f11d609c61949b169b3ca03b1719fc4c411136ab4c76`; bank SHA256 `895bcec8b23f80a21abd216b09d00dcb8a40ed875620ab1e560b5cbc46c2cf31`; manifest SHA256 `86bd9bc8581c66359fba67e80d9a54235e62ebc43514539eb59d613442b578fc`.
+- Table add: `91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541`.
+- Table parallel: `9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df`.
+- Table sequential: `ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83`.
+- Table sub: `2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6`.
+- Excluded manifest `runs/20261116-230744-1ea1e7a4/manifest.jsonl`: `7ed106102353d0a9d3b34c8402fd3c605b78d15038f43d62592d5a6b390a2ff9`.
+- Excluded manifest `runs/20261117-002313-32d5f418/manifest.jsonl`: `3c3303fa25d385f8301bb5a4bf4788475a39ea083fa43286bf270e6234fd34e9`.
+- [Smoke20261118-204241-aaa0aafc](runs/20261118-204241-aaa0aafc.md) uses48validation families in smoke-structured-confirmation-v1 and an untrained width32fixture; never loads the real candidate or fresh id_testbank. Three finite traces/exact metrics/unchanged weight hash verified. No fresh real predictions yet; future mixed-depth representation/depth-cue audit still required.
+
+## 2026-11-19 · fresh retrieval confirmation verified
+- [03420261118-210158-b3642ee4](runs/20261118-210158-b3642ee4.md):400fresh families/800paired questions, each of three views400/400both-correct, zero updates and fixed033weights. Independent golds, excluded4000groups, frozen input/source hashes and raw trace/metric copies checked. Confirmation bank and durable claim now consumed. This does not certify mixed-depth composition or depth-cue safety.
+
+## 2026-11-19 · structured representation audit035
+- [20261119-121842-6ff8f7dd](runs/20261119-121842-6ff8f7dd.md): generator `degree-matched-flow-v3`, namespace `structured-audit-v1`, manifest SHA256 `fd5bb5a8460cbbc08235134e706e41b9a8cc1f7332d92dfc2ad05ec53781c84d`.1200unique families per train/validation partition,200per depth,zero cross-split overlap; same visible graphs for all four operators and independently verified golds. Original generator/tables unchanged.
+- Table add: `91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541`.
+- Table parallel: `9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df`.
+- Table sequential: `ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83`.
+- Table sub: `2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6`.
+- Full1–6 screen FAILED: logistic0.33666666666666667 and forest0.325, bothp0.01. Direct-edge predicate correctly identifies depth1on2400/2400graphs. This signal is derived from visible task structure, not hidden metadata. Do not attribute all classifier performance exclusively to this predicate without an ablation.
+- Conditional2–6 screen passed the preregistered shallow test: logistic0.204,p0.37; forest0.186,p0.82. Oracle32-kcontrol accuracy1.0. Passing is limited to284features/two classifiers/sample size and does not prove no leakage. Training authorization remains false pending an explicit mixed-depth protocol handling the known depth1cue.
+- Read-only verification checked archived/current audit sources, config/manifests/group counts, permutation p-values and gates, note copies; regenerated12deterministic examples across all depths/bothsplits and checked golds under all tables. No classifier refit or recurrent inference during verification.
+
+## 2026-11-20 · composition input bank
+- [20261120-114051-3f929e40](runs/20261120-114051-3f929e40.md): generator degree-matched-flow-v3, namespace structured-composition-v1, seed566,1200unique train families balanced1–4 and600unique validation families balanced1–6; canonical groups disjoint. One query/family, one token tensor shared by S3/Latin, independent solver labels/path lengths. All depths/paths/group identifiers stay outside model input. Manifest, table and bank hashes in run metrics.
+- Fixed presentations retain the audited generator distribution and visible depth1cue;035 full-depth failure remains recorded. Conditional2–6 audit is limited evidence, not absence of all cues. No held-out predictions, acceptance consumption or OOD access.
+
+## 2026-11-20 · limited pilot unit-fixture exposure and isolation fix
+- Before isolation, two-step width32 CPU unit fixtures reused first8real training families and first6validation families (4ID,2pseudo-OOD) from036. No logged full pilot smoke or real MPS pilot had run; preparation smoke never evaluated held-out rows. Temporary test outputs were not used for design/budget/selection decisions. Preserve original bank and disclose exposure; validation is not a fresh confirmation set.
+- Exposed validation canonical groups (depth:group): 1:5b8c3fa07d36bedf473053d7b3476ef61adc349a8b340af1a6551f1a8d538198, 2:bfdfb9e4d4b351c734a5bf9d8cb4b1527139556894275d3422ad9a07b8eaffe8, 3:b0defe5e0452ce8871d99dc8df9e89f7b812e9e726164c23c527f78ea69519c1, 4:b0f8cf088cd8121eba6481388418dd284ca960ca6092b6e06acd8a047aa98274, 5:db1f01d2a042f731a1121fccb6c2d87db86ea2d5973e2abc048551d509c1b34c, 6:c7c7fcc84eaf343c0c0be10662640029437b32820a004f48a5c32a0181b7ad55.
+- Corrected pilot smoke uses composition-pilot-smoke-v1 seed derivation, checks no overlap with real036manifest locally, and tests queued output disjointness. Real bank/source labels unchanged; OOD7–12sealed.
+
+- Pilot fixture [20261120-115929-a814cb92](runs/20261120-115929-a814cb92.md) verified disjoint from all1200train+600validation real groups.192fixturetrain/96fixturevalidation, generator unchanged; new generation seednamespace only, modelseed566. Fourcheckpoints/12raw traces and sourcebanklabels verified read-only. Actual037bank remains unchanged from036/preflight.
+
+## 2026-11-20 · 037 real pilot verification
+- [037](runs/20261120-121102-80d334cb.md): saved bank tokens/targets/depths/groups/manifest/table hashes exactly match036and input preflight; paired conditions share inputs. Source archives/config/request identities and independent gold checks verified without model execution. No generator/table/data revision.
+- Four checkpoints,12finite cap16answer/raw-head traces and both2000-update histories match reported metrics; selected/finalrole, training-onlybaseline, exact sampledhorizons/familyschedule, perdepthcounts and IDonlyselection verified. ID1–4and pseudo-OOD5–6 are consumed pilotdata. Preserve prior six-case unitfixture disclosure; OOD7–12 remains sealed.

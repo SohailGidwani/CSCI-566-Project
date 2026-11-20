@@ -1,0 +1,46 @@
+{
+  "audit_policy": "retain_visible_depth1_cue_report_separately",
+  "bank_sha256": "585918462c5029fb4b5c393a7a95dc12ec9f1b21a5c305c40093357befbd2634",
+  "depth_counts": {
+    "train": {
+      "1": 300,
+      "2": 300,
+      "3": 300,
+      "4": 300
+    },
+    "validation": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100
+    }
+  },
+  "experiment": "structured_composition_v1",
+  "gate_passed": true,
+  "generator_version": "degree-matched-flow-v3",
+  "heldout_predictions": 0,
+  "manifest_sha256": "16bdf3072af328cda5e83a2f0b20f43f923fa9514cf7c409295d43c3696452cd",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "preparation_gate_passed": false,
+  "prerequisites": {
+    "20261118-210158-b3642ee4": {
+      "metrics_sha256": "946e793ef84a14909cd3c6e440f5291dde691556914426c9fe088f2ce1545360",
+      "record_sha256": "2e8799ba7aa210239bc66e6bec414967ed2fa606b5d723b08aa9ba4de25d721d"
+    },
+    "20261119-121842-6ff8f7dd": {
+      "metrics_sha256": "75943b09096f1fdc3119f3e49b2311d82e4ed9a5ec072c2851000497ac9d9a18",
+      "record_sha256": "3a66cacbf99f84f98140a20d1ba775fce21551f58d11e2165374119463927226"
+    }
+  },
+  "presentation_policy": "fixed paired inputs; no presentation augmentation",
+  "split": "training_only",
+  "stage": "pilot",
+  "tables": {
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83"
+  }
+}

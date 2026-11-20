@@ -1,0 +1,2678 @@
+{
+  "audit_policy": "retain_visible_depth1_cue_report_separately",
+  "bank_sha256": "585918462c5029fb4b5c393a7a95dc12ec9f1b21a5c305c40093357befbd2634",
+  "candidate_gate_passed": false,
+  "cap8_equivalent_training_estimate_seconds": 193.48045051889494,
+  "conditions": {
+    "parallel": {
+      "constant_baseline": {
+        "selected_class": 3,
+        "training_counts": [
+          205,
+          206,
+          183,
+          207,
+          200,
+          199
+        ]
+      },
+      "final": {
+        "checkpoint_id": "ee58d49f3b39310c71e01b9b8a7ef631c743660912ae31ad76fc984c46a7b5ca",
+        "pseudo_ood": {
+          "by_depth": {
+            "5": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 4.905211925506592
+                },
+                "12": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 9.039105415344238
+                },
+                "16": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 9.031147003173828
+                },
+                "2": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 6.38381290435791
+                },
+                "4": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 7.824907302856445
+                },
+                "6": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 8.466429710388184
+                },
+                "8": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 8.805517196655273
+                }
+              }
+            },
+            "6": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.09,
+                  "correct": 9,
+                  "cross_entropy": 4.9034810066223145
+                },
+                "12": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 8.727821350097656
+                },
+                "16": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 8.816076278686523
+                },
+                "2": {
+                  "accuracy": 0.1,
+                  "correct": 10,
+                  "cross_entropy": 6.463933944702148
+                },
+                "4": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 7.6981401443481445
+                },
+                "6": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 8.25490951538086
+                },
+                "8": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 8.544048309326172
+                }
+              }
+            }
+          },
+          "constant_accuracy": 0.19,
+          "examples": 200,
+          "loops": {
+            "1": {
+              "accuracy": 0.125,
+              "correct": 25,
+              "cross_entropy": 4.904346466064453
+            },
+            "12": {
+              "accuracy": 0.15,
+              "correct": 30,
+              "cross_entropy": 8.883462905883789
+            },
+            "16": {
+              "accuracy": 0.145,
+              "correct": 29,
+              "cross_entropy": 8.923611640930176
+            },
+            "2": {
+              "accuracy": 0.125,
+              "correct": 25,
+              "cross_entropy": 6.423873424530029
+            },
+            "4": {
+              "accuracy": 0.145,
+              "correct": 29,
+              "cross_entropy": 7.761524200439453
+            },
+            "6": {
+              "accuracy": 0.14,
+              "correct": 28,
+              "cross_entropy": 8.360669136047363
+            },
+            "8": {
+              "accuracy": 0.145,
+              "correct": 29,
+              "cross_entropy": 8.674781799316406
+            }
+          },
+          "split": "pseudo-OOD5\u20136",
+          "trace_executed_block_evaluations": 3200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "52ab87d8f3221785aa9f93bc8a7d1ec78a5d0bbe057486d8505c4c2858ddf874"
+        },
+        "step": 2000,
+        "train": {
+          "by_depth": {
+            "1": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.9766666666666667,
+                  "correct": 293,
+                  "cross_entropy": 0.10250301659107208
+                },
+                "12": {
+                  "accuracy": 0.9833333333333333,
+                  "correct": 295,
+                  "cross_entropy": 0.13309301435947418
+                },
+                "16": {
+                  "accuracy": 0.97,
+                  "correct": 291,
+                  "cross_entropy": 0.21707843244075775
+                },
+                "2": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.032353755086660385
+                },
+                "4": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.025132304057478905
+                },
+                "6": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.03806015104055405
+                },
+                "8": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.06607617437839508
+                }
+              }
+            },
+            "2": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.98,
+                  "correct": 294,
+                  "cross_entropy": 0.10896263271570206
+                },
+                "12": {
+                  "accuracy": 0.98,
+                  "correct": 294,
+                  "cross_entropy": 0.09848008304834366
+                },
+                "16": {
+                  "accuracy": 0.9666666666666667,
+                  "correct": 290,
+                  "cross_entropy": 0.2532556354999542
+                },
+                "2": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.02611515484750271
+                },
+                "4": {
+                  "accuracy": 0.9966666666666667,
+                  "correct": 299,
+                  "cross_entropy": 0.010410737246274948
+                },
+                "6": {
+                  "accuracy": 0.9966666666666667,
+                  "correct": 299,
+                  "cross_entropy": 0.012957676313817501
+                },
+                "8": {
+                  "accuracy": 0.9966666666666667,
+                  "correct": 299,
+                  "cross_entropy": 0.01892792619764805
+                }
+              }
+            },
+            "3": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.08795886486768723
+                },
+                "12": {
+                  "accuracy": 0.9833333333333333,
+                  "correct": 295,
+                  "cross_entropy": 0.1395931988954544
+                },
+                "16": {
+                  "accuracy": 0.9666666666666667,
+                  "correct": 290,
+                  "cross_entropy": 0.2249007374048233
+                },
+                "2": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.025560922920703888
+                },
+                "4": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.03532571345567703
+                },
+                "6": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.06275014579296112
+                },
+                "8": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.09105359762907028
+                }
+              }
+            },
+            "4": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.09110767394304276
+                },
+                "12": {
+                  "accuracy": 0.9766666666666667,
+                  "correct": 293,
+                  "cross_entropy": 0.1270095258951187
+                },
+                "16": {
+                  "accuracy": 0.9633333333333334,
+                  "correct": 289,
+                  "cross_entropy": 0.2898660898208618
+                },
+                "2": {
+                  "accuracy": 1.0,
+                  "correct": 300,
+                  "cross_entropy": 0.01796896569430828
+                },
+                "4": {
+                  "accuracy": 0.9966666666666667,
+                  "correct": 299,
+                  "cross_entropy": 0.00876114796847105
+                },
+                "6": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.021632399410009384
+                },
+                "8": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.05240627005696297
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 900,
+            "loops": {
+              "1": {
+                "accuracy": 0.9866666666666667,
+                "correct": 888,
+                "cross_entropy": 0.09600972384214401
+              },
+              "12": {
+                "accuracy": 0.98,
+                "correct": 882,
+                "cross_entropy": 0.12169426679611206
+              },
+              "16": {
+                "accuracy": 0.9655555555555555,
+                "correct": 869,
+                "cross_entropy": 0.25600749254226685
+              },
+              "2": {
+                "accuracy": 0.9955555555555555,
+                "correct": 896,
+                "cross_entropy": 0.02321501635015011
+              },
+              "4": {
+                "accuracy": 0.9955555555555555,
+                "correct": 896,
+                "cross_entropy": 0.018165865913033485
+              },
+              "6": {
+                "accuracy": 0.9922222222222222,
+                "correct": 893,
+                "cross_entropy": 0.03244674578309059
+              },
+              "8": {
+                "accuracy": 0.9911111111111112,
+                "correct": 892,
+                "cross_entropy": 0.05412926524877548
+              }
+            }
+          },
+          "constant_accuracy": 0.1725,
+          "examples": 1200,
+          "loops": {
+            "1": {
+              "accuracy": 0.9841666666666666,
+              "correct": 1181,
+              "cross_entropy": 0.09763303399085999
+            },
+            "12": {
+              "accuracy": 0.9808333333333333,
+              "correct": 1177,
+              "cross_entropy": 0.12454394996166229
+            },
+            "16": {
+              "accuracy": 0.9666666666666667,
+              "correct": 1160,
+              "cross_entropy": 0.24627523124217987
+            },
+            "2": {
+              "accuracy": 0.9941666666666666,
+              "correct": 1193,
+              "cross_entropy": 0.025499699637293816
+            },
+            "4": {
+              "accuracy": 0.9933333333333333,
+              "correct": 1192,
+              "cross_entropy": 0.019907478243112564
+            },
+            "6": {
+              "accuracy": 0.9916666666666667,
+              "correct": 1190,
+              "cross_entropy": 0.03385009244084358
+            },
+            "8": {
+              "accuracy": 0.99,
+              "correct": 1188,
+              "cross_entropy": 0.05711599811911583
+            }
+          },
+          "split": "training1\u20134",
+          "trace_executed_block_evaluations": 19200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "fed4ecb4a96136f183ec45ee8a30e61568afe14ff62fe89506dd20009541131e"
+        },
+        "validation_id": {
+          "by_depth": {
+            "1": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 4.430778980255127
+                },
+                "12": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.887686252593994
+                },
+                "16": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.990157604217529
+                },
+                "2": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 5.787328720092773
+                },
+                "4": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.011463165283203
+                },
+                "6": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.49919319152832
+                },
+                "8": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 7.685406684875488
+                }
+              }
+            },
+            "2": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 4.146193027496338
+                },
+                "12": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 7.859838962554932
+                },
+                "16": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 7.9819817543029785
+                },
+                "2": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 5.451501846313477
+                },
+                "4": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 6.722813129425049
+                },
+                "6": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 7.322338104248047
+                },
+                "8": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.635256767272949
+                }
+              }
+            },
+            "3": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 4.56538724899292
+                },
+                "12": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 8.288887023925781
+                },
+                "16": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 8.407051086425781
+                },
+                "2": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 5.868194103240967
+                },
+                "4": {
+                  "accuracy": 0.25,
+                  "correct": 25,
+                  "cross_entropy": 7.022249221801758
+                },
+                "6": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 7.5254807472229
+                },
+                "8": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 7.840389251708984
+                }
+              }
+            },
+            "4": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 4.2267560958862305
+                },
+                "12": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 8.577622413635254
+                },
+                "16": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 8.674141883850098
+                },
+                "2": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 5.59187126159668
+                },
+                "4": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 6.901280403137207
+                },
+                "6": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 7.604920864105225
+                },
+                "8": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 8.078858375549316
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 300,
+            "loops": {
+              "1": {
+                "accuracy": 0.18666666666666668,
+                "correct": 56,
+                "cross_entropy": 4.312778949737549
+              },
+              "12": {
+                "accuracy": 0.19666666666666666,
+                "correct": 59,
+                "cross_entropy": 8.242115020751953
+              },
+              "16": {
+                "accuracy": 0.19333333333333333,
+                "correct": 58,
+                "cross_entropy": 8.354391098022461
+              },
+              "2": {
+                "accuracy": 0.19666666666666666,
+                "correct": 59,
+                "cross_entropy": 5.637188911437988
+              },
+              "4": {
+                "accuracy": 0.21,
+                "correct": 63,
+                "cross_entropy": 6.882114887237549
+              },
+              "6": {
+                "accuracy": 0.20333333333333334,
+                "correct": 61,
+                "cross_entropy": 7.484245777130127
+              },
+              "8": {
+                "accuracy": 0.2,
+                "correct": 60,
+                "cross_entropy": 7.851502418518066
+              }
+            }
+          },
+          "constant_accuracy": 0.1725,
+          "examples": 400,
+          "loops": {
+            "1": {
+              "accuracy": 0.185,
+              "correct": 74,
+              "cross_entropy": 4.342278957366943
+            },
+            "12": {
+              "accuracy": 0.205,
+              "correct": 82,
+              "cross_entropy": 8.153509140014648
+            },
+            "16": {
+              "accuracy": 0.2025,
+              "correct": 81,
+              "cross_entropy": 8.263333320617676
+            },
+            "2": {
+              "accuracy": 0.1975,
+              "correct": 79,
+              "cross_entropy": 5.674724102020264
+            },
+            "4": {
+              "accuracy": 0.215,
+              "correct": 86,
+              "cross_entropy": 6.9144511222839355
+            },
+            "6": {
+              "accuracy": 0.21,
+              "correct": 84,
+              "cross_entropy": 7.487983226776123
+            },
+            "8": {
+              "accuracy": 0.21,
+              "correct": 84,
+              "cross_entropy": 7.8099775314331055
+            }
+          },
+          "split": "ID1\u20134",
+          "trace_executed_block_evaluations": 6400,
+          "trace_executed_loops": 16,
+          "trace_sha256": "1bf4a9469fe0863f374254c873a2df667a945962b6554f9d034e9b7777d882b1"
+        }
+      },
+      "history_sha256": "cb7fa878e07767e7da1e10921eb17f48c095734056f94543921faa9abe4bada3",
+      "horizon_sequence_sha256": "230df9501b6b55c3109a318ffeebfd255e2c99cfa82e4014c425b655e16882e7",
+      "index_rng_state_sha256": "1dbc4345d44c17595828e27cb78a68f4dad0922914afd78cfd6a20477bfab726",
+      "initial_parameter_hash": "cc04593501dd142a4423fdbf51516bb44dd36c66db6fcee629aa5b122b3ecaf8",
+      "progress": [
+        {
+          "loss": 1.5777637958526611,
+          "step": 250,
+          "validation_accuracy": 0.18000000715255737,
+          "validation_examples": 400,
+          "validation_loss": 2.019012212753296
+        },
+        {
+          "loss": 0.7272799015045166,
+          "step": 500,
+          "validation_accuracy": 0.19499999284744263,
+          "validation_examples": 400,
+          "validation_loss": 2.794917345046997
+        },
+        {
+          "loss": 0.1512528955936432,
+          "step": 750,
+          "validation_accuracy": 0.19249999523162842,
+          "validation_examples": 400,
+          "validation_loss": 4.130615234375
+        },
+        {
+          "loss": 0.06974783539772034,
+          "step": 1000,
+          "validation_accuracy": 0.19750000536441803,
+          "validation_examples": 400,
+          "validation_loss": 5.293033599853516
+        },
+        {
+          "loss": 0.025339141488075256,
+          "step": 1250,
+          "validation_accuracy": 0.19499999284744263,
+          "validation_examples": 400,
+          "validation_loss": 6.265942573547363
+        },
+        {
+          "loss": 0.13631154596805573,
+          "step": 1500,
+          "validation_accuracy": 0.19249999523162842,
+          "validation_examples": 400,
+          "validation_loss": 6.882774829864502
+        },
+        {
+          "loss": 0.002606041496619582,
+          "step": 1750,
+          "validation_accuracy": 0.18250000476837158,
+          "validation_examples": 400,
+          "validation_loss": 7.432077407836914
+        },
+        {
+          "loss": 0.0009505176567472517,
+          "step": 2000,
+          "validation_accuracy": 0.20999999344348907,
+          "validation_examples": 400,
+          "validation_loss": 7.809978008270264
+        }
+      ],
+      "selected": {
+        "checkpoint_id": "c9aef437d5bd36e399cedaf2cc0161c6f5865f4718e0d4e166046e2873e96fe2",
+        "pseudo_ood": {
+          "by_depth": {
+            "5": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 1.882077693939209
+                },
+                "12": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 2.0350522994995117
+                },
+                "16": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 2.031752824783325
+                },
+                "2": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 1.9433352947235107
+                },
+                "4": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.0131871700286865
+                },
+                "6": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 2.0351402759552
+                },
+                "8": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 2.038874864578247
+                }
+              }
+            },
+            "6": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 1.9486674070358276
+                },
+                "12": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.1008293628692627
+                },
+                "16": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.100966453552246
+                },
+                "2": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 2.003641128540039
+                },
+                "4": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.0690152645111084
+                },
+                "6": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.0921754837036133
+                },
+                "8": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.0988872051239014
+                }
+              }
+            }
+          },
+          "constant_accuracy": 0.19,
+          "examples": 200,
+          "loops": {
+            "1": {
+              "accuracy": 0.215,
+              "correct": 43,
+              "cross_entropy": 1.915372610092163
+            },
+            "12": {
+              "accuracy": 0.195,
+              "correct": 39,
+              "cross_entropy": 2.0679409503936768
+            },
+            "16": {
+              "accuracy": 0.195,
+              "correct": 39,
+              "cross_entropy": 2.066359281539917
+            },
+            "2": {
+              "accuracy": 0.16,
+              "correct": 32,
+              "cross_entropy": 1.9734879732131958
+            },
+            "4": {
+              "accuracy": 0.17,
+              "correct": 34,
+              "cross_entropy": 2.0411012172698975
+            },
+            "6": {
+              "accuracy": 0.19,
+              "correct": 38,
+              "cross_entropy": 2.063657760620117
+            },
+            "8": {
+              "accuracy": 0.19,
+              "correct": 38,
+              "cross_entropy": 2.0688812732696533
+            }
+          },
+          "split": "pseudo-OOD5\u20136",
+          "trace_executed_block_evaluations": 3200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "7ebc0c14776e518867d12cc6b474f80f35790b2032f65825ea49fc59c6ebe1a2"
+        },
+        "step": 250,
+        "train": {
+          "by_depth": {
+            "1": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.37333333333333335,
+                  "correct": 112,
+                  "cross_entropy": 1.597414493560791
+                },
+                "12": {
+                  "accuracy": 0.41,
+                  "correct": 123,
+                  "cross_entropy": 1.477169156074524
+                },
+                "16": {
+                  "accuracy": 0.4066666666666667,
+                  "correct": 122,
+                  "cross_entropy": 1.4791979789733887
+                },
+                "2": {
+                  "accuracy": 0.41333333333333333,
+                  "correct": 124,
+                  "cross_entropy": 1.5257292985916138
+                },
+                "4": {
+                  "accuracy": 0.4066666666666667,
+                  "correct": 122,
+                  "cross_entropy": 1.4790841341018677
+                },
+                "6": {
+                  "accuracy": 0.4066666666666667,
+                  "correct": 122,
+                  "cross_entropy": 1.4717767238616943
+                },
+                "8": {
+                  "accuracy": 0.4033333333333333,
+                  "correct": 121,
+                  "cross_entropy": 1.4730082750320435
+                }
+              }
+            },
+            "2": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.35,
+                  "correct": 105,
+                  "cross_entropy": 1.6141356229782104
+                },
+                "12": {
+                  "accuracy": 0.38666666666666666,
+                  "correct": 116,
+                  "cross_entropy": 1.5651428699493408
+                },
+                "16": {
+                  "accuracy": 0.37666666666666665,
+                  "correct": 113,
+                  "cross_entropy": 1.5682042837142944
+                },
+                "2": {
+                  "accuracy": 0.36666666666666664,
+                  "correct": 110,
+                  "cross_entropy": 1.568850040435791
+                },
+                "4": {
+                  "accuracy": 0.36666666666666664,
+                  "correct": 110,
+                  "cross_entropy": 1.5504006147384644
+                },
+                "6": {
+                  "accuracy": 0.38,
+                  "correct": 114,
+                  "cross_entropy": 1.5537043809890747
+                },
+                "8": {
+                  "accuracy": 0.38666666666666666,
+                  "correct": 116,
+                  "cross_entropy": 1.5587022304534912
+                }
+              }
+            },
+            "3": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.3566666666666667,
+                  "correct": 107,
+                  "cross_entropy": 1.6047511100769043
+                },
+                "12": {
+                  "accuracy": 0.41333333333333333,
+                  "correct": 124,
+                  "cross_entropy": 1.540158748626709
+                },
+                "16": {
+                  "accuracy": 0.41,
+                  "correct": 123,
+                  "cross_entropy": 1.5421353578567505
+                },
+                "2": {
+                  "accuracy": 0.3933333333333333,
+                  "correct": 118,
+                  "cross_entropy": 1.552390694618225
+                },
+                "4": {
+                  "accuracy": 0.4166666666666667,
+                  "correct": 125,
+                  "cross_entropy": 1.5280312299728394
+                },
+                "6": {
+                  "accuracy": 0.42,
+                  "correct": 126,
+                  "cross_entropy": 1.5305640697479248
+                },
+                "8": {
+                  "accuracy": 0.41,
+                  "correct": 123,
+                  "cross_entropy": 1.535239338874817
+                }
+              }
+            },
+            "4": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.29333333333333333,
+                  "correct": 88,
+                  "cross_entropy": 1.6655298471450806
+                },
+                "12": {
+                  "accuracy": 0.38,
+                  "correct": 114,
+                  "cross_entropy": 1.5952415466308594
+                },
+                "16": {
+                  "accuracy": 0.37333333333333335,
+                  "correct": 112,
+                  "cross_entropy": 1.5968905687332153
+                },
+                "2": {
+                  "accuracy": 0.34,
+                  "correct": 102,
+                  "cross_entropy": 1.6099671125411987
+                },
+                "4": {
+                  "accuracy": 0.35,
+                  "correct": 105,
+                  "cross_entropy": 1.5836448669433594
+                },
+                "6": {
+                  "accuracy": 0.35,
+                  "correct": 105,
+                  "cross_entropy": 1.5852980613708496
+                },
+                "8": {
+                  "accuracy": 0.37,
+                  "correct": 111,
+                  "cross_entropy": 1.589896321296692
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 900,
+            "loops": {
+              "1": {
+                "accuracy": 0.3333333333333333,
+                "correct": 300,
+                "cross_entropy": 1.6281390190124512
+              },
+              "12": {
+                "accuracy": 0.3933333333333333,
+                "correct": 354,
+                "cross_entropy": 1.5668474435806274
+              },
+              "16": {
+                "accuracy": 0.38666666666666666,
+                "correct": 348,
+                "cross_entropy": 1.569076657295227
+              },
+              "2": {
+                "accuracy": 0.36666666666666664,
+                "correct": 330,
+                "cross_entropy": 1.5770694017410278
+              },
+              "4": {
+                "accuracy": 0.37777777777777777,
+                "correct": 340,
+                "cross_entropy": 1.5540255308151245
+              },
+              "6": {
+                "accuracy": 0.38333333333333336,
+                "correct": 345,
+                "cross_entropy": 1.5565221309661865
+              },
+              "8": {
+                "accuracy": 0.3888888888888889,
+                "correct": 350,
+                "cross_entropy": 1.561279296875
+              }
+            }
+          },
+          "constant_accuracy": 0.1725,
+          "examples": 1200,
+          "loops": {
+            "1": {
+              "accuracy": 0.3433333333333333,
+              "correct": 412,
+              "cross_entropy": 1.6204577684402466
+            },
+            "12": {
+              "accuracy": 0.3975,
+              "correct": 477,
+              "cross_entropy": 1.5444279909133911
+            },
+            "16": {
+              "accuracy": 0.39166666666666666,
+              "correct": 470,
+              "cross_entropy": 1.5466070175170898
+            },
+            "2": {
+              "accuracy": 0.37833333333333335,
+              "correct": 454,
+              "cross_entropy": 1.5642342567443848
+            },
+            "4": {
+              "accuracy": 0.385,
+              "correct": 462,
+              "cross_entropy": 1.535290241241455
+            },
+            "6": {
+              "accuracy": 0.38916666666666666,
+              "correct": 467,
+              "cross_entropy": 1.5353357791900635
+            },
+            "8": {
+              "accuracy": 0.3925,
+              "correct": 471,
+              "cross_entropy": 1.539211630821228
+            }
+          },
+          "split": "training1\u20134",
+          "trace_executed_block_evaluations": 19200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "e1cba853ec3c8560f64386f21f20954c073c802a517099678f09f5357eff65d8"
+        },
+        "validation_id": {
+          "by_depth": {
+            "1": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.12,
+                  "correct": 12,
+                  "cross_entropy": 1.987841010093689
+                },
+                "12": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.1083920001983643
+                },
+                "16": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.1065115928649902
+                },
+                "2": {
+                  "accuracy": 0.1,
+                  "correct": 10,
+                  "cross_entropy": 2.028005361557007
+                },
+                "4": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.0805954933166504
+                },
+                "6": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.1016416549682617
+                },
+                "8": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.108142137527466
+                }
+              }
+            },
+            "2": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 1.8072911500930786
+                },
+                "12": {
+                  "accuracy": 0.26,
+                  "correct": 26,
+                  "cross_entropy": 1.8836654424667358
+                },
+                "16": {
+                  "accuracy": 0.26,
+                  "correct": 26,
+                  "cross_entropy": 1.8838268518447876
+                },
+                "2": {
+                  "accuracy": 0.25,
+                  "correct": 25,
+                  "cross_entropy": 1.8211807012557983
+                },
+                "4": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 1.855776309967041
+                },
+                "6": {
+                  "accuracy": 0.27,
+                  "correct": 27,
+                  "cross_entropy": 1.8734720945358276
+                },
+                "8": {
+                  "accuracy": 0.26,
+                  "correct": 26,
+                  "cross_entropy": 1.8804858922958374
+                }
+              }
+            },
+            "3": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 1.8947147130966187
+                },
+                "12": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.065523862838745
+                },
+                "16": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.065325975418091
+                },
+                "2": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 1.9536198377609253
+                },
+                "4": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 2.027170181274414
+                },
+                "6": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.0552165508270264
+                },
+                "8": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.063591718673706
+                }
+              }
+            },
+            "4": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 1.883999228477478
+                },
+                "12": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 2.020294427871704
+                },
+                "16": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 2.017507791519165
+                },
+                "2": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 1.9334135055541992
+                },
+                "4": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 1.9968130588531494
+                },
+                "6": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 2.019455671310425
+                },
+                "8": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 2.0238289833068848
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 300,
+            "loops": {
+              "1": {
+                "accuracy": 0.20333333333333334,
+                "correct": 61,
+                "cross_entropy": 1.8620015382766724
+              },
+              "12": {
+                "accuracy": 0.19,
+                "correct": 57,
+                "cross_entropy": 1.9898276329040527
+              },
+              "16": {
+                "accuracy": 0.19333333333333333,
+                "correct": 58,
+                "cross_entropy": 1.988887071609497
+              },
+              "2": {
+                "accuracy": 0.18666666666666668,
+                "correct": 56,
+                "cross_entropy": 1.902738094329834
+              },
+              "4": {
+                "accuracy": 0.17,
+                "correct": 51,
+                "cross_entropy": 1.959919810295105
+              },
+              "6": {
+                "accuracy": 0.18666666666666668,
+                "correct": 56,
+                "cross_entropy": 1.9827146530151367
+              },
+              "8": {
+                "accuracy": 0.18333333333333332,
+                "correct": 55,
+                "cross_entropy": 1.989302158355713
+              }
+            }
+          },
+          "constant_accuracy": 0.1725,
+          "examples": 400,
+          "loops": {
+            "1": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 1.8934613466262817
+            },
+            "12": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 2.0194690227508545
+            },
+            "16": {
+              "accuracy": 0.185,
+              "correct": 74,
+              "cross_entropy": 2.0182933807373047
+            },
+            "2": {
+              "accuracy": 0.165,
+              "correct": 66,
+              "cross_entropy": 1.9340548515319824
+            },
+            "4": {
+              "accuracy": 0.1675,
+              "correct": 67,
+              "cross_entropy": 1.9900884628295898
+            },
+            "6": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 2.012446641921997
+            },
+            "8": {
+              "accuracy": 0.18,
+              "correct": 72,
+              "cross_entropy": 2.019012212753296
+            }
+          },
+          "split": "ID1\u20134",
+          "trace_executed_block_evaluations": 6400,
+          "trace_executed_loops": 16,
+          "trace_sha256": "6042b348ff28b656f13f078efc845b36fc1e7cf2bed60fbfcf8db33f27974f60"
+        }
+      },
+      "selected_ce": 2.019012212753296,
+      "selected_step": 250,
+      "steps": 2000,
+      "training_seconds": 65.74231566599337,
+      "unique_parameters": 286215
+    },
+    "sequential": {
+      "constant_baseline": {
+        "selected_class": 0,
+        "training_counts": [
+          217,
+          205,
+          185,
+          183,
+          205,
+          205
+        ]
+      },
+      "final": {
+        "checkpoint_id": "5a27fcf6afb135ee1e6070e9390ab782364f74e6776c89ece8e15d7ae9f0ed3b",
+        "pseudo_ood": {
+          "by_depth": {
+            "5": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 4.744101047515869
+                },
+                "12": {
+                  "accuracy": 0.11,
+                  "correct": 11,
+                  "cross_entropy": 9.248804092407227
+                },
+                "16": {
+                  "accuracy": 0.11,
+                  "correct": 11,
+                  "cross_entropy": 9.468912124633789
+                },
+                "2": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 6.109500885009766
+                },
+                "4": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 7.512533664703369
+                },
+                "6": {
+                  "accuracy": 0.1,
+                  "correct": 10,
+                  "cross_entropy": 8.30117130279541
+                },
+                "8": {
+                  "accuracy": 0.12,
+                  "correct": 12,
+                  "cross_entropy": 8.762048721313477
+                }
+              }
+            },
+            "6": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 4.19601583480835
+                },
+                "12": {
+                  "accuracy": 0.09,
+                  "correct": 9,
+                  "cross_entropy": 9.376818656921387
+                },
+                "16": {
+                  "accuracy": 0.09,
+                  "correct": 9,
+                  "cross_entropy": 9.530464172363281
+                },
+                "2": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 5.5784502029418945
+                },
+                "4": {
+                  "accuracy": 0.12,
+                  "correct": 12,
+                  "cross_entropy": 7.083432674407959
+                },
+                "6": {
+                  "accuracy": 0.1,
+                  "correct": 10,
+                  "cross_entropy": 8.040063858032227
+                },
+                "8": {
+                  "accuracy": 0.1,
+                  "correct": 10,
+                  "cross_entropy": 8.676791191101074
+                }
+              }
+            }
+          },
+          "constant_accuracy": 0.21,
+          "examples": 200,
+          "loops": {
+            "1": {
+              "accuracy": 0.14,
+              "correct": 28,
+              "cross_entropy": 4.470059394836426
+            },
+            "12": {
+              "accuracy": 0.1,
+              "correct": 20,
+              "cross_entropy": 9.312811851501465
+            },
+            "16": {
+              "accuracy": 0.1,
+              "correct": 20,
+              "cross_entropy": 9.499689102172852
+            },
+            "2": {
+              "accuracy": 0.15,
+              "correct": 30,
+              "cross_entropy": 5.843975067138672
+            },
+            "4": {
+              "accuracy": 0.125,
+              "correct": 25,
+              "cross_entropy": 7.297982692718506
+            },
+            "6": {
+              "accuracy": 0.1,
+              "correct": 20,
+              "cross_entropy": 8.17061710357666
+            },
+            "8": {
+              "accuracy": 0.11,
+              "correct": 22,
+              "cross_entropy": 8.71942138671875
+            }
+          },
+          "split": "pseudo-OOD5\u20136",
+          "trace_executed_block_evaluations": 3200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "945a32894b67b8d64dc4dc066493b0cfc4b12b3a99872c4c75a1b60fb0c26f4d"
+        },
+        "step": 2000,
+        "train": {
+          "by_depth": {
+            "1": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.97,
+                  "correct": 291,
+                  "cross_entropy": 0.12502308189868927
+                },
+                "12": {
+                  "accuracy": 0.98,
+                  "correct": 294,
+                  "cross_entropy": 0.13485978543758392
+                },
+                "16": {
+                  "accuracy": 0.97,
+                  "correct": 291,
+                  "cross_entropy": 0.25863656401634216
+                },
+                "2": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.03809095546603203
+                },
+                "4": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.043364327400922775
+                },
+                "6": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.06997604668140411
+                },
+                "8": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.08996091783046722
+                }
+              }
+            },
+            "2": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.96,
+                  "correct": 288,
+                  "cross_entropy": 0.15265046060085297
+                },
+                "12": {
+                  "accuracy": 0.9733333333333334,
+                  "correct": 292,
+                  "cross_entropy": 0.13837790489196777
+                },
+                "16": {
+                  "accuracy": 0.97,
+                  "correct": 291,
+                  "cross_entropy": 0.268615186214447
+                },
+                "2": {
+                  "accuracy": 0.98,
+                  "correct": 294,
+                  "cross_entropy": 0.055705007165670395
+                },
+                "4": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.03964842110872269
+                },
+                "6": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.0582398921251297
+                },
+                "8": {
+                  "accuracy": 0.99,
+                  "correct": 297,
+                  "cross_entropy": 0.07602286338806152
+                }
+              }
+            },
+            "3": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.9566666666666667,
+                  "correct": 287,
+                  "cross_entropy": 0.14989140629768372
+                },
+                "12": {
+                  "accuracy": 0.9533333333333334,
+                  "correct": 286,
+                  "cross_entropy": 0.3623693287372589
+                },
+                "16": {
+                  "accuracy": 0.9466666666666667,
+                  "correct": 284,
+                  "cross_entropy": 0.4880715012550354
+                },
+                "2": {
+                  "accuracy": 0.9833333333333333,
+                  "correct": 295,
+                  "cross_entropy": 0.052541885524988174
+                },
+                "4": {
+                  "accuracy": 0.9833333333333333,
+                  "correct": 295,
+                  "cross_entropy": 0.055094122886657715
+                },
+                "6": {
+                  "accuracy": 0.97,
+                  "correct": 291,
+                  "cross_entropy": 0.12310431152582169
+                },
+                "8": {
+                  "accuracy": 0.96,
+                  "correct": 288,
+                  "cross_entropy": 0.20037557184696198
+                }
+              }
+            },
+            "4": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.9733333333333334,
+                  "correct": 292,
+                  "cross_entropy": 0.10971162468194962
+                },
+                "12": {
+                  "accuracy": 0.9666666666666667,
+                  "correct": 290,
+                  "cross_entropy": 0.22966524958610535
+                },
+                "16": {
+                  "accuracy": 0.9633333333333334,
+                  "correct": 289,
+                  "cross_entropy": 0.31764525175094604
+                },
+                "2": {
+                  "accuracy": 0.9933333333333333,
+                  "correct": 298,
+                  "cross_entropy": 0.028657833114266396
+                },
+                "4": {
+                  "accuracy": 0.9966666666666667,
+                  "correct": 299,
+                  "cross_entropy": 0.0227216649800539
+                },
+                "6": {
+                  "accuracy": 0.9866666666666667,
+                  "correct": 296,
+                  "cross_entropy": 0.04738244414329529
+                },
+                "8": {
+                  "accuracy": 0.9733333333333334,
+                  "correct": 292,
+                  "cross_entropy": 0.09507187455892563
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 900,
+            "loops": {
+              "1": {
+                "accuracy": 0.9633333333333334,
+                "correct": 867,
+                "cross_entropy": 0.13741782307624817
+              },
+              "12": {
+                "accuracy": 0.9644444444444444,
+                "correct": 868,
+                "cross_entropy": 0.24347080290317535
+              },
+              "16": {
+                "accuracy": 0.96,
+                "correct": 864,
+                "cross_entropy": 0.358110636472702
+              },
+              "2": {
+                "accuracy": 0.9855555555555555,
+                "correct": 887,
+                "cross_entropy": 0.045634910464286804
+              },
+              "4": {
+                "accuracy": 0.9911111111111112,
+                "correct": 892,
+                "cross_entropy": 0.03915473446249962
+              },
+              "6": {
+                "accuracy": 0.9822222222222222,
+                "correct": 884,
+                "cross_entropy": 0.07624221593141556
+              },
+              "8": {
+                "accuracy": 0.9744444444444444,
+                "correct": 877,
+                "cross_entropy": 0.12382341921329498
+              }
+            }
+          },
+          "constant_accuracy": 0.18083333333333335,
+          "examples": 1200,
+          "loops": {
+            "1": {
+              "accuracy": 0.965,
+              "correct": 1158,
+              "cross_entropy": 0.13431912660598755
+            },
+            "12": {
+              "accuracy": 0.9683333333333334,
+              "correct": 1162,
+              "cross_entropy": 0.2163180261850357
+            },
+            "16": {
+              "accuracy": 0.9625,
+              "correct": 1155,
+              "cross_entropy": 0.33324211835861206
+            },
+            "2": {
+              "accuracy": 0.9858333333333333,
+              "correct": 1183,
+              "cross_entropy": 0.043748922646045685
+            },
+            "4": {
+              "accuracy": 0.99,
+              "correct": 1188,
+              "cross_entropy": 0.040207136422395706
+            },
+            "6": {
+              "accuracy": 0.9841666666666666,
+              "correct": 1181,
+              "cross_entropy": 0.07467567175626755
+            },
+            "8": {
+              "accuracy": 0.9783333333333334,
+              "correct": 1174,
+              "cross_entropy": 0.11535780876874924
+            }
+          },
+          "split": "training1\u20134",
+          "trace_executed_block_evaluations": 19200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "2d4ac56bc0e5fb1170f7f7a506a33e4818364408d796c070a984858925bc2452"
+        },
+        "validation_id": {
+          "by_depth": {
+            "1": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 4.209478855133057
+                },
+                "12": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.873391151428223
+                },
+                "16": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 8.02601432800293
+                },
+                "2": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 5.400990009307861
+                },
+                "4": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 6.613680839538574
+                },
+                "6": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 7.260437488555908
+                },
+                "8": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 7.614062309265137
+                }
+              }
+            },
+            "2": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 4.238029956817627
+                },
+                "12": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 8.812763214111328
+                },
+                "16": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 8.889508247375488
+                },
+                "2": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 5.542369365692139
+                },
+                "4": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 7.08402156829834
+                },
+                "6": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 7.980839252471924
+                },
+                "8": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 8.460172653198242
+                }
+              }
+            },
+            "3": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 4.224951267242432
+                },
+                "12": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 8.268701553344727
+                },
+                "16": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 8.440917015075684
+                },
+                "2": {
+                  "accuracy": 0.26,
+                  "correct": 26,
+                  "cross_entropy": 5.506927967071533
+                },
+                "4": {
+                  "accuracy": 0.24,
+                  "correct": 24,
+                  "cross_entropy": 6.778590202331543
+                },
+                "6": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 7.458904266357422
+                },
+                "8": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 7.889072895050049
+                }
+              }
+            },
+            "4": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 4.265814781188965
+                },
+                "12": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 8.846046447753906
+                },
+                "16": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 9.155548095703125
+                },
+                "2": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 5.694638729095459
+                },
+                "4": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 6.961741924285889
+                },
+                "6": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 7.682793140411377
+                },
+                "8": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 8.222816467285156
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 300,
+            "loops": {
+              "1": {
+                "accuracy": 0.19666666666666666,
+                "correct": 59,
+                "cross_entropy": 4.242931842803955
+              },
+              "12": {
+                "accuracy": 0.16666666666666666,
+                "correct": 50,
+                "cross_entropy": 8.64250373840332
+              },
+              "16": {
+                "accuracy": 0.17666666666666667,
+                "correct": 53,
+                "cross_entropy": 8.828657150268555
+              },
+              "2": {
+                "accuracy": 0.19333333333333333,
+                "correct": 58,
+                "cross_entropy": 5.5813117027282715
+              },
+              "4": {
+                "accuracy": 0.19666666666666666,
+                "correct": 59,
+                "cross_entropy": 6.941451072692871
+              },
+              "6": {
+                "accuracy": 0.16666666666666666,
+                "correct": 50,
+                "cross_entropy": 7.707512855529785
+              },
+              "8": {
+                "accuracy": 0.17,
+                "correct": 51,
+                "cross_entropy": 8.19068717956543
+              }
+            }
+          },
+          "constant_accuracy": 0.17,
+          "examples": 400,
+          "loops": {
+            "1": {
+              "accuracy": 0.1975,
+              "correct": 79,
+              "cross_entropy": 4.234569072723389
+            },
+            "12": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 8.450224876403809
+            },
+            "16": {
+              "accuracy": 0.1925,
+              "correct": 77,
+              "cross_entropy": 8.627995491027832
+            },
+            "2": {
+              "accuracy": 0.1975,
+              "correct": 79,
+              "cross_entropy": 5.53623104095459
+            },
+            "4": {
+              "accuracy": 0.2025,
+              "correct": 81,
+              "cross_entropy": 6.859509468078613
+            },
+            "6": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 7.595743179321289
+            },
+            "8": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 8.046531677246094
+            }
+          },
+          "split": "ID1\u20134",
+          "trace_executed_block_evaluations": 6400,
+          "trace_executed_loops": 16,
+          "trace_sha256": "d82d79da8c4564c8a393e1327edf3a172f51c48d8183b63ebe751848e4f6fc41"
+        }
+      },
+      "history_sha256": "6acd772cdef9898af62f0eb1fd4edddddd9420de6d08e19c4aafbb73abd413ef",
+      "horizon_sequence_sha256": "230df9501b6b55c3109a318ffeebfd255e2c99cfa82e4014c425b655e16882e7",
+      "index_rng_state_sha256": "1dbc4345d44c17595828e27cb78a68f4dad0922914afd78cfd6a20477bfab726",
+      "initial_parameter_hash": "cc04593501dd142a4423fdbf51516bb44dd36c66db6fcee629aa5b122b3ecaf8",
+      "progress": [
+        {
+          "loss": 1.5964308977127075,
+          "step": 250,
+          "validation_accuracy": 0.1875,
+          "validation_examples": 400,
+          "validation_loss": 2.05570912361145
+        },
+        {
+          "loss": 0.9930614829063416,
+          "step": 500,
+          "validation_accuracy": 0.1574999988079071,
+          "validation_examples": 400,
+          "validation_loss": 2.970632314682007
+        },
+        {
+          "loss": 0.2678776979446411,
+          "step": 750,
+          "validation_accuracy": 0.17000000178813934,
+          "validation_examples": 400,
+          "validation_loss": 4.186668872833252
+        },
+        {
+          "loss": 0.05091186612844467,
+          "step": 1000,
+          "validation_accuracy": 0.19249999523162842,
+          "validation_examples": 400,
+          "validation_loss": 5.37639045715332
+        },
+        {
+          "loss": 0.09228089451789856,
+          "step": 1250,
+          "validation_accuracy": 0.19750000536441803,
+          "validation_examples": 400,
+          "validation_loss": 6.279170989990234
+        },
+        {
+          "loss": 0.22605612874031067,
+          "step": 1500,
+          "validation_accuracy": 0.15000000596046448,
+          "validation_examples": 400,
+          "validation_loss": 7.193255424499512
+        },
+        {
+          "loss": 0.003162140492349863,
+          "step": 1750,
+          "validation_accuracy": 0.18000000715255737,
+          "validation_examples": 400,
+          "validation_loss": 7.727584362030029
+        },
+        {
+          "loss": 0.21169622242450714,
+          "step": 2000,
+          "validation_accuracy": 0.18250000476837158,
+          "validation_examples": 400,
+          "validation_loss": 8.046530723571777
+        }
+      ],
+      "selected": {
+        "checkpoint_id": "eb8b21f4376af1d34cbe9506505176e7efa9474240174a5636d049e28a04ea34",
+        "pseudo_ood": {
+          "by_depth": {
+            "5": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 1.9252538681030273
+                },
+                "12": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 1.9757074117660522
+                },
+                "16": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 1.9756659269332886
+                },
+                "2": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 1.9459916353225708
+                },
+                "4": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 1.9686490297317505
+                },
+                "6": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 1.9752238988876343
+                },
+                "8": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 1.9764348268508911
+                }
+              }
+            },
+            "6": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 1.9687060117721558
+                },
+                "12": {
+                  "accuracy": 0.12,
+                  "correct": 12,
+                  "cross_entropy": 2.0721826553344727
+                },
+                "16": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 2.0687665939331055
+                },
+                "2": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.02461314201355
+                },
+                "4": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 2.072434425354004
+                },
+                "6": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 2.080367088317871
+                },
+                "8": {
+                  "accuracy": 0.13,
+                  "correct": 13,
+                  "cross_entropy": 2.0783965587615967
+                }
+              }
+            }
+          },
+          "constant_accuracy": 0.21,
+          "examples": 200,
+          "loops": {
+            "1": {
+              "accuracy": 0.17,
+              "correct": 34,
+              "cross_entropy": 1.9469798803329468
+            },
+            "12": {
+              "accuracy": 0.16,
+              "correct": 32,
+              "cross_entropy": 2.0239450931549072
+            },
+            "16": {
+              "accuracy": 0.165,
+              "correct": 33,
+              "cross_entropy": 2.022216320037842
+            },
+            "2": {
+              "accuracy": 0.185,
+              "correct": 37,
+              "cross_entropy": 1.985302448272705
+            },
+            "4": {
+              "accuracy": 0.175,
+              "correct": 35,
+              "cross_entropy": 2.0205416679382324
+            },
+            "6": {
+              "accuracy": 0.185,
+              "correct": 37,
+              "cross_entropy": 2.0277955532073975
+            },
+            "8": {
+              "accuracy": 0.175,
+              "correct": 35,
+              "cross_entropy": 2.0274155139923096
+            }
+          },
+          "split": "pseudo-OOD5\u20136",
+          "trace_executed_block_evaluations": 3200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "1c3440a32f01ee02fd0a1d1f6c4c15fe596405e443c00ec3a97d0020efb90144"
+        },
+        "step": 250,
+        "train": {
+          "by_depth": {
+            "1": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.33666666666666667,
+                  "correct": 101,
+                  "cross_entropy": 1.6284316778182983
+                },
+                "12": {
+                  "accuracy": 0.39,
+                  "correct": 117,
+                  "cross_entropy": 1.5094141960144043
+                },
+                "16": {
+                  "accuracy": 0.4,
+                  "correct": 120,
+                  "cross_entropy": 1.5101640224456787
+                },
+                "2": {
+                  "accuracy": 0.35333333333333333,
+                  "correct": 106,
+                  "cross_entropy": 1.5620719194412231
+                },
+                "4": {
+                  "accuracy": 0.4033333333333333,
+                  "correct": 121,
+                  "cross_entropy": 1.5142543315887451
+                },
+                "6": {
+                  "accuracy": 0.39666666666666667,
+                  "correct": 119,
+                  "cross_entropy": 1.5050849914550781
+                },
+                "8": {
+                  "accuracy": 0.38333333333333336,
+                  "correct": 115,
+                  "cross_entropy": 1.5058159828186035
+                }
+              }
+            },
+            "2": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.3233333333333333,
+                  "correct": 97,
+                  "cross_entropy": 1.6136435270309448
+                },
+                "12": {
+                  "accuracy": 0.39666666666666667,
+                  "correct": 119,
+                  "cross_entropy": 1.527592658996582
+                },
+                "16": {
+                  "accuracy": 0.41333333333333333,
+                  "correct": 124,
+                  "cross_entropy": 1.5293644666671753
+                },
+                "2": {
+                  "accuracy": 0.37666666666666665,
+                  "correct": 113,
+                  "cross_entropy": 1.5606144666671753
+                },
+                "4": {
+                  "accuracy": 0.39,
+                  "correct": 117,
+                  "cross_entropy": 1.5260173082351685
+                },
+                "6": {
+                  "accuracy": 0.4066666666666667,
+                  "correct": 122,
+                  "cross_entropy": 1.5214061737060547
+                },
+                "8": {
+                  "accuracy": 0.39666666666666667,
+                  "correct": 119,
+                  "cross_entropy": 1.523398518562317
+                }
+              }
+            },
+            "3": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.35,
+                  "correct": 105,
+                  "cross_entropy": 1.5839879512786865
+                },
+                "12": {
+                  "accuracy": 0.44,
+                  "correct": 132,
+                  "cross_entropy": 1.4785429239273071
+                },
+                "16": {
+                  "accuracy": 0.43666666666666665,
+                  "correct": 131,
+                  "cross_entropy": 1.4821546077728271
+                },
+                "2": {
+                  "accuracy": 0.4033333333333333,
+                  "correct": 121,
+                  "cross_entropy": 1.5110044479370117
+                },
+                "4": {
+                  "accuracy": 0.43666666666666665,
+                  "correct": 131,
+                  "cross_entropy": 1.4672249555587769
+                },
+                "6": {
+                  "accuracy": 0.44,
+                  "correct": 132,
+                  "cross_entropy": 1.4642162322998047
+                },
+                "8": {
+                  "accuracy": 0.44333333333333336,
+                  "correct": 133,
+                  "cross_entropy": 1.4695242643356323
+                }
+              }
+            },
+            "4": {
+              "examples": 300,
+              "loops": {
+                "1": {
+                  "accuracy": 0.37666666666666665,
+                  "correct": 113,
+                  "cross_entropy": 1.5862979888916016
+                },
+                "12": {
+                  "accuracy": 0.38666666666666666,
+                  "correct": 116,
+                  "cross_entropy": 1.5136045217514038
+                },
+                "16": {
+                  "accuracy": 0.3933333333333333,
+                  "correct": 118,
+                  "cross_entropy": 1.5175936222076416
+                },
+                "2": {
+                  "accuracy": 0.38333333333333336,
+                  "correct": 115,
+                  "cross_entropy": 1.5275623798370361
+                },
+                "4": {
+                  "accuracy": 0.4033333333333333,
+                  "correct": 121,
+                  "cross_entropy": 1.4964534044265747
+                },
+                "6": {
+                  "accuracy": 0.41,
+                  "correct": 123,
+                  "cross_entropy": 1.4975371360778809
+                },
+                "8": {
+                  "accuracy": 0.3933333333333333,
+                  "correct": 118,
+                  "cross_entropy": 1.5039780139923096
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 900,
+            "loops": {
+              "1": {
+                "accuracy": 0.35,
+                "correct": 315,
+                "cross_entropy": 1.5946431159973145
+              },
+              "12": {
+                "accuracy": 0.4077777777777778,
+                "correct": 367,
+                "cross_entropy": 1.5065799951553345
+              },
+              "16": {
+                "accuracy": 0.41444444444444445,
+                "correct": 373,
+                "cross_entropy": 1.5097042322158813
+              },
+              "2": {
+                "accuracy": 0.3877777777777778,
+                "correct": 349,
+                "cross_entropy": 1.5330605506896973
+              },
+              "4": {
+                "accuracy": 0.41,
+                "correct": 369,
+                "cross_entropy": 1.4965651035308838
+              },
+              "6": {
+                "accuracy": 0.41888888888888887,
+                "correct": 377,
+                "cross_entropy": 1.4943866729736328
+              },
+              "8": {
+                "accuracy": 0.4111111111111111,
+                "correct": 370,
+                "cross_entropy": 1.498967170715332
+              }
+            }
+          },
+          "constant_accuracy": 0.18083333333333335,
+          "examples": 1200,
+          "loops": {
+            "1": {
+              "accuracy": 0.3466666666666667,
+              "correct": 416,
+              "cross_entropy": 1.6030901670455933
+            },
+            "12": {
+              "accuracy": 0.4033333333333333,
+              "correct": 484,
+              "cross_entropy": 1.5072884559631348
+            },
+            "16": {
+              "accuracy": 0.41083333333333333,
+              "correct": 493,
+              "cross_entropy": 1.5098191499710083
+            },
+            "2": {
+              "accuracy": 0.37916666666666665,
+              "correct": 455,
+              "cross_entropy": 1.5403133630752563
+            },
+            "4": {
+              "accuracy": 0.4083333333333333,
+              "correct": 490,
+              "cross_entropy": 1.5009872913360596
+            },
+            "6": {
+              "accuracy": 0.41333333333333333,
+              "correct": 496,
+              "cross_entropy": 1.4970611333847046
+            },
+            "8": {
+              "accuracy": 0.4041666666666667,
+              "correct": 485,
+              "cross_entropy": 1.50067937374115
+            }
+          },
+          "split": "training1\u20134",
+          "trace_executed_block_evaluations": 19200,
+          "trace_executed_loops": 16,
+          "trace_sha256": "0f1bab7eb0a6923f808dad732da95f5f1cc6db96e529098895e3d285a3b8a025"
+        },
+        "validation_id": {
+          "by_depth": {
+            "1": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 1.9623103141784668
+                },
+                "12": {
+                  "accuracy": 0.23,
+                  "correct": 23,
+                  "cross_entropy": 2.0148112773895264
+                },
+                "16": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 2.0112948417663574
+                },
+                "2": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 1.9797266721725464
+                },
+                "4": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 2.006340265274048
+                },
+                "6": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 2.0157861709594727
+                },
+                "8": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 2.0176403522491455
+                }
+              }
+            },
+            "2": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 1.9409987926483154
+                },
+                "12": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.0757100582122803
+                },
+                "16": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.074960947036743
+                },
+                "2": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 1.9886741638183594
+                },
+                "4": {
+                  "accuracy": 0.16,
+                  "correct": 16,
+                  "cross_entropy": 2.0420031547546387
+                },
+                "6": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.0633950233459473
+                },
+                "8": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.0720300674438477
+                }
+              }
+            },
+            "3": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.14,
+                  "correct": 14,
+                  "cross_entropy": 1.9567217826843262
+                },
+                "12": {
+                  "accuracy": 0.15,
+                  "correct": 15,
+                  "cross_entropy": 2.0876660346984863
+                },
+                "16": {
+                  "accuracy": 0.17,
+                  "correct": 17,
+                  "cross_entropy": 2.0854358673095703
+                },
+                "2": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.018496513366699
+                },
+                "4": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.072413206100464
+                },
+                "6": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.0865111351013184
+                },
+                "8": {
+                  "accuracy": 0.18,
+                  "correct": 18,
+                  "cross_entropy": 2.0894289016723633
+                }
+              }
+            },
+            "4": {
+              "examples": 100,
+              "loops": {
+                "1": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 1.9003989696502686
+                },
+                "12": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.040041446685791
+                },
+                "16": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.037662982940674
+                },
+                "2": {
+                  "accuracy": 0.21,
+                  "correct": 21,
+                  "cross_entropy": 1.9651384353637695
+                },
+                "4": {
+                  "accuracy": 0.22,
+                  "correct": 22,
+                  "cross_entropy": 2.0262033939361572
+                },
+                "6": {
+                  "accuracy": 0.2,
+                  "correct": 20,
+                  "cross_entropy": 2.042006015777588
+                },
+                "8": {
+                  "accuracy": 0.19,
+                  "correct": 19,
+                  "cross_entropy": 2.0437369346618652
+                }
+              }
+            }
+          },
+          "composition_2_4": {
+            "examples": 300,
+            "loops": {
+              "1": {
+                "accuracy": 0.16666666666666666,
+                "correct": 50,
+                "cross_entropy": 1.9327064752578735
+              },
+              "12": {
+                "accuracy": 0.16666666666666666,
+                "correct": 50,
+                "cross_entropy": 2.0678062438964844
+              },
+              "16": {
+                "accuracy": 0.17333333333333334,
+                "correct": 52,
+                "cross_entropy": 2.0660200119018555
+              },
+              "2": {
+                "accuracy": 0.18333333333333332,
+                "correct": 55,
+                "cross_entropy": 1.990769863128662
+              },
+              "4": {
+                "accuracy": 0.19,
+                "correct": 57,
+                "cross_entropy": 2.0468733310699463
+              },
+              "6": {
+                "accuracy": 0.18666666666666668,
+                "correct": 56,
+                "cross_entropy": 2.0639705657958984
+              },
+              "8": {
+                "accuracy": 0.18,
+                "correct": 54,
+                "cross_entropy": 2.0683987140655518
+              }
+            }
+          },
+          "constant_accuracy": 0.17,
+          "examples": 400,
+          "loops": {
+            "1": {
+              "accuracy": 0.175,
+              "correct": 70,
+              "cross_entropy": 1.9401075839996338
+            },
+            "12": {
+              "accuracy": 0.1825,
+              "correct": 73,
+              "cross_entropy": 2.0545570850372314
+            },
+            "16": {
+              "accuracy": 0.185,
+              "correct": 74,
+              "cross_entropy": 2.0523386001586914
+            },
+            "2": {
+              "accuracy": 0.185,
+              "correct": 74,
+              "cross_entropy": 1.988008737564087
+            },
+            "4": {
+              "accuracy": 0.195,
+              "correct": 78,
+              "cross_entropy": 2.0367400646209717
+            },
+            "6": {
+              "accuracy": 0.1925,
+              "correct": 77,
+              "cross_entropy": 2.051924705505371
+            },
+            "8": {
+              "accuracy": 0.1875,
+              "correct": 75,
+              "cross_entropy": 2.05570912361145
+            }
+          },
+          "split": "ID1\u20134",
+          "trace_executed_block_evaluations": 6400,
+          "trace_executed_loops": 16,
+          "trace_sha256": "bc4b47bbd4c5d3b74c0f233e74745d648893336c278812f647a1d1462e9a1735"
+        }
+      },
+      "selected_ce": 2.05570912361145,
+      "selected_step": 250,
+      "steps": 2000,
+      "training_seconds": 65.32133691600757,
+      "unique_parameters": 286215
+    }
+  },
+  "evaluation_order": "both selected/final checkpoints frozen before per-depth cap16 and pseudo-OOD evaluation",
+  "experiment": "structured_composition_pilot_v1",
+  "fresh_confirmation_required": true,
+  "gate_passed": true,
+  "halting_head_trained": false,
+  "phase": "pilot",
+  "preparation_run": "20261120-114700-e2eb96c5",
+  "selection_rule": "earliest minimum ID1\u20134 mean CE at cap8",
+  "split": "training/ID/pseudo-OOD",
+  "stage": "pilot"
+}

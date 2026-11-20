@@ -1,0 +1,57 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: structured_composition
+seed: 566
+conditions:
+- parallel
+- sequential
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  validation_depths:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  train_examples: 1200
+  validation_examples: 600
+model:
+  width: 128
+  attention_heads: 4
+  ffn_width: 512
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: mps
+  dtype: float32
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  max_steps: 8
+  steps: 0
+  check_every: 250
+  cpu_threads: 1
+evaluation:
+  caps:
+  - 8
+  - 16
+  select_on: id_validation_only
+composition:
+  phase: prepare
+  audit_policy: retain_visible_depth1_cue_report_separately
+  presentation: fixed
+  preflight_run: 20261120-114051-3f929e40
+  smoke_run: 20261120-114052-2c49da7e

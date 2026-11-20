@@ -1,0 +1,7 @@
+task: structured_pilot
+config: configs/structured_pilot.yaml
+owner: Sohail Haresh Gidwani
+purpose: One structured retrieval pilot:2000updates/check250, train/selection only;
+  stop for candidate decision
+expected_wall_time: About 3 minutes estimated; cap8training estimate97.953seconds,
+  sampled pilot plus evaluation wall unmeasured

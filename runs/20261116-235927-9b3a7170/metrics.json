@@ -1,0 +1,125 @@
+{
+  "arms": {},
+  "bank_sha256": "b2060945d6993b6acf2c7f54424bf8b5c23c9ea87e044906fd7df51654e32562",
+  "case_identity": "6b460bd245b9faeb358206036a88a6dddbf6aec4038ffe34837c1e7949dc5c43",
+  "experiment": "query_endpoints_v1",
+  "gate_passed": true,
+  "manifest_sha256": "31ba751c2f398f6d9b4a3a5e01fcadd3fd77d59eefe20446b0843804bca75e8d",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "pools": {
+    "selection": {
+      "eligible": 400,
+      "excluded": 0,
+      "target_transitions": [
+        [
+          0,
+          16,
+          13,
+          18,
+          10,
+          12
+        ],
+        [
+          15,
+          0,
+          9,
+          13,
+          12,
+          13
+        ],
+        [
+          18,
+          15,
+          0,
+          11,
+          16,
+          12
+        ],
+        [
+          10,
+          13,
+          9,
+          0,
+          12,
+          13
+        ],
+        [
+          24,
+          15,
+          15,
+          18,
+          0,
+          9
+        ],
+        [
+          15,
+          13,
+          9,
+          11,
+          11,
+          0
+        ]
+      ],
+      "total": 400
+    },
+    "train": {
+      "eligible": 1200,
+      "excluded": 0,
+      "target_transitions": [
+        [
+          0,
+          44,
+          39,
+          39,
+          37,
+          45
+        ],
+        [
+          37,
+          0,
+          40,
+          46,
+          35,
+          49
+        ],
+        [
+          42,
+          35,
+          0,
+          40,
+          30,
+          28
+        ],
+        [
+          26,
+          46,
+          37,
+          0,
+          51,
+          45
+        ],
+        [
+          50,
+          38,
+          39,
+          40,
+          0,
+          41
+        ],
+        [
+          45,
+          33,
+          36,
+          42,
+          45,
+          0
+        ]
+      ],
+      "total": 1200
+    }
+  },
+  "split": "ID",
+  "stage": "pilot"
+}

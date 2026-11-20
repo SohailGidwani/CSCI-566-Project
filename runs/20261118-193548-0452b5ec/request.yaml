@@ -1,0 +1,7 @@
+task: structured
+config: configs/structured_prepare.yaml
+owner: Sohail Haresh Gidwani
+purpose: Single structured-edge recovery:64-question overfit then fresh500-step calibration;
+  stop before pilot budget
+expected_wall_time: About 2 minutes estimated; max1500overfit updates then20warmups+500measured
+  calibration; actual MPS timing unknown

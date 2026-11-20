@@ -1,0 +1,6 @@
+config: configs/query_swap.yaml
+task: query_swap
+owner: Sohail Haresh Gidwani
+purpose: Zero-update query-endpoint swap on025selected arms; training/selection only,
+  original replay and unchanged-weight checks
+expected_wall_time: Unmeasured;204cap8forward batches atbatch32; no training

@@ -44,3 +44,62 @@
 - Manaswi's 2026-11-04 CPU data checks `20261104-100304-fcaf94c7` (binding variants) and `20261104-100350-22921a33` (cross-environment replay; per-environment raw outputs in git-ignored traces/) are local only; location pending.
 
 - Sohail CPU input-only checker smoke20261104-125013-5b0e68b5awaits manual upload under artifacts/<run_id>/. Normal-Terminal integration restores its ignored source snapshot to main; the plain prototype had no Git metadata, so unavailable commit provenance remains explicit. Historical records/bundles unchanged.
+
+- 20261116-230743-7607d256 serialization CPU smoke: ignored checkpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-230743-7607d256/; upload/location verification pending.
+- 20261116-230744-1ea1e7a4 serialization input freeze: ignored bank.pt,manifest.jsonl,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-230744-1ea1e7a4/; upload/location verification pending. Preserve exact bytes.
+
+- 20261116-232525-283c2789 serialization MPS overfit: ignored checkpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-232525-283c2789/; manual upload/location verification pending.
+
+- 20261116-233722-e3805877 serialization MPS calibration: ignored source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-233722-e3805877/; upload/location verification pending. Small metrics include both500-element timing arrays; no retained trained checkpoint.
+
+- 20261116-234225-0c2c9075 serialization pilot: ignored checkpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-234225-0c2c9075/; manual upload/path verification pending.
+- 20261116-234829-2acfad67 cached analysis: ignored source/ includes verify_and_analyze_025.py plus snapshot → suggested CSCI-566-Structure-Compute/artifacts/20261116-234829-2acfad67/; upload/path verification pending. Original025artifacts untouched.
+
+- 20261116-235926-e36dbd20 query-swap evidence: ignoredcheckpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-235926-e36dbd20/; upload/path verification pending.
+
+- 20261116-235927-9b3a7170 query-swap evidence: ignoredbank.pt,manifest.jsonl,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261116-235927-9b3a7170/; upload/path verification pending.
+
+- 20261117-000350-f55e8602 real query-endpoint probe: ignored traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-000350-f55e8602/; manual upload/path verification pending. Selected025checkpoints are referenced, not overwritten.
+
+- 20261117-002313-32d5f418 multi-query input preflight: ignored bank.pt,manifest.jsonl,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-002313-32d5f418/; manual upload/path verification pending.
+- 20261117-002451-d0311ea4 multi-query CPU smoke: ignored checkpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-002451-d0311ea4/; manual upload/path verification pending.
+
+- 20261117-004527-d5ac1266 paired-query MPS overfit: ignored checkpoints/,traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-004527-d5ac1266/; manual upload/path verification pending.
+
+- 20261117-102014-40f260b9 multi-query MPS calibration: ignored traces/ (two training histories) and source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-102014-40f260b9/; manual upload/path verification pending. No model checkpoints retained.
+
+- 20261117-110723-60d6b0a7 multi-query MPS pilot: ignored checkpoints/ (four),traces/ (20rollout files plus two histories),source/ → suggested CSCI-566-Structure-Compute/artifacts/20261117-110723-60d6b0a7/; manual upload/path verification pending.
+
+- 20261118-095214-7b78dcfe readout preflight: ignored inputs.pt,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-095214-7b78dcfe/; manual upload/path verification pending.
+- 20261118-095244-45cdf4a5 readout CPU smoke: ignored smoke/{constant,query}/checkpoints/, smoke/{constant,query}/traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-095244-45cdf4a5/; manual upload/path verification pending. Preserve each arm’s resolved config.yaml beside those artifacts.
+
+- 20261118-100540-6b1dbc7f readout MPS preparation: ignored overfit/{constant,query}/checkpoints/, overfit/{constant,query}/traces/, calibrate/{constant,query}/traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-100540-6b1dbc7f/; upload/path verification pending. Preserve resolved per-phase/arm config.yaml. Calibration retains histories, not checkpoints.
+
+- 20261118-104512-3c19de3c readout MPS pilot: ignored pilot/{constant,query}/checkpoints/ (four), pilot/{constant,query}/traces/ (16rollout files plus two histories),source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-104512-3c19de3c/; manual upload/path verification pending. Preserve per-arm resolved config.yaml.
+
+- 20261118-192946-5e36dece structured input preflight: ignored inputs.pt,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-192946-5e36dece/; manual upload/path verification pending.
+- 20261118-193014-c293ef5e structured CPU smoke: ignored smoke/checkpoints/,smoke/traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-193014-c293ef5e/; manual upload/path verification pending. Keep resolved smoke/config.yaml beside them.
+
+- 20261118-193548-0452b5ec structured MPS preparation: ignored overfit/checkpoints/,overfit/traces/,calibrate/traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-193548-0452b5ec/; manual upload/path verification pending. Preserve overfit/config.yaml and calibrate/config.yaml. Calibration keeps history, no checkpoint.
+
+- 20261118-202452-1d780e85 structured pilot-entry CPU smoke: ignored smoke/checkpoints/,smoke/traces/,source/ → suggested CSCI-566-Structure-Compute/artifacts/20261118-202452-1d780e85/; manual upload/path verification pending. Preserve smoke/config.yaml.
+
+## 2026-11-18 · structured selection and fresh-confirmation preparation
+- `20261118-202943-68fbf2ce`: ignored source snapshots and available checkpoint/trace/input files await manual upload to `CSCI-566-Structure-Compute/artifacts/20261118-202943-68fbf2ce/`. Metrics/config/environment/run note remain small Git evidence. Upload not verified.
+- `20261118-204200-daf824ac`: ignored source snapshots and available checkpoint/trace/input files await manual upload to `CSCI-566-Structure-Compute/artifacts/20261118-204200-daf824ac/`. Metrics/config/environment/run note remain small Git evidence. Upload not verified.
+- `20261118-204241-aaa0aafc`: ignored source snapshots and available checkpoint/trace/input files await manual upload to `CSCI-566-Structure-Compute/artifacts/20261118-204241-aaa0aafc/`. Metrics/config/environment/run note remain small Git evidence. Upload not verified.
+
+## 2026-11-19 · confirmed retrieval and audit smoke
+- `20261118-210158-b3642ee4`: ignored source snapshots and available raw traces/manifests await manual upload to `CSCI-566-Structure-Compute/artifacts/20261118-210158-b3642ee4/`. Upload not verified; keep small run metrics/config/environment and run notes in Git.
+- `20261119-121655-b1fef2f0`: ignored source snapshots and available raw traces/manifests await manual upload to `CSCI-566-Structure-Compute/artifacts/20261119-121655-b1fef2f0/`. Upload not verified; keep small run metrics/config/environment and run notes in Git.
+- `20261119-121842-6ff8f7dd`: ignored audit manifest and source snapshot await manual upload to `CSCI-566-Structure-Compute/artifacts/20261119-121842-6ff8f7dd/`. Small metrics/config/environment/run note stay in Git; upload not verified.
+
+- 20261120-114051-3f929e40: ignored bank.pt,manifest.jsonl,source/ and (smoke) checkpoints/,traces/; destination `CSCI-566-Structure-Compute/artifacts/20261120-114051-3f929e40/`; pending manual upload, not verified. Small metrics/configs/run notes retained locally.
+
+- 20261120-114052-2c49da7e: ignored bank.pt,manifest.jsonl,source/ and (smoke) checkpoints/,traces/; destination `CSCI-566-Structure-Compute/artifacts/20261120-114052-2c49da7e/`; pending manual upload, not verified. Small metrics/configs/run notes retained locally.
+
+- 20261120-114700-e2eb96c5: ignored bank/checkpoints/traces/source snapshot; destination `CSCI-566-Structure-Compute/artifacts/20261120-114700-e2eb96c5/`; pending manual upload. Small configs/metrics/run note retained; no upload claim.
+
+- 20261120-115929-a814cb92: ignored bank/checkpoints/traces/source snapshot; destination `CSCI-566-Structure-Compute/artifacts/20261120-115929-a814cb92/`; pending manual upload. Small configs/metrics/run note retained; no upload claim.
+
+- 20261120-121102-80d334cb: ignored bank.pt,checkpoints/,traces/,source/; destination `CSCI-566-Structure-Compute/artifacts/20261120-121102-80d334cb/`; pending manual upload, not verified. Keep all selected/final checkpoints and twelve raw traces, including failed-learning evidence.

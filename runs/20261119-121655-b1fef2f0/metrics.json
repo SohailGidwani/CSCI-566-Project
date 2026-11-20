@@ -1,0 +1,247 @@
+{
+  "depth_counts": {
+    "heldout": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10
+    },
+    "train": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10
+    }
+  },
+  "direct_edge_control": {
+    "accuracy": 1.0,
+    "correct": 120,
+    "examples": 120,
+    "meaning": "direct queried edge iff depth1 under unique-path contract"
+  },
+  "experiment": "structured_input_audit_v1",
+  "feature_contract": "visible entity-role/query-ID/degree/relation counts and aligned endpoint-flag histograms; no oracle metadata or model weights",
+  "feature_count": 284,
+  "gate": {
+    "all_depths_passed": false,
+    "criterion": "Four tests: Bonferroni p<=0.0125 and lower bootstrap95 bound above domain chance; oracle>=0.95",
+    "depth_cues_detected": {
+      "all_depths": [],
+      "multi_edge": []
+    },
+    "limitations": "Conditional2..6 screen cannot erase full1..6 cues; no absence-of-leakage or loop lower-bound claim.",
+    "multi_edge_passed": false,
+    "status": "inconclusive_smoke",
+    "training_authorized": false
+  },
+  "gate_passed": true,
+  "generator_version": "degree-matched-flow-v3",
+  "manifest_sha256": "d3f6b05e3bd1c32ec26d86be73f09fe8cf8da7bc2fb57ebb050992be9c8d7eda",
+  "model_executions": 0,
+  "namespace": "smoke-structured-audit-v1",
+  "optimizer_steps": 0,
+  "oracle_distractor_count": {
+    "accuracy": 1.0,
+    "accuracy_by_class": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0
+    },
+    "bootstrap_95": [
+      1.0,
+      1.0
+    ],
+    "held_out_examples": 60,
+    "held_out_groups": 60,
+    "permutation_null": [
+      0.3333333333333333
+    ],
+    "permutation_p": 0.5,
+    "shuffled_label_accuracy": 0.3333333333333333,
+    "train_examples": 60
+  },
+  "screens": {
+    "all_depths": {
+      "forest": {
+        "accuracy": 0.35,
+        "accuracy_by_class": {
+          "1": 1.0,
+          "2": 0.2,
+          "3": 0.3,
+          "4": 0.4,
+          "5": 0.1,
+          "6": 0.1
+        },
+        "bootstrap_95": [
+          0.23333333333333334,
+          0.48333333333333334
+        ],
+        "held_out_examples": 60,
+        "held_out_groups": 60,
+        "permutation_null": [
+          0.21666666666666667,
+          0.16666666666666666,
+          0.2,
+          0.13333333333333333,
+          0.13333333333333333,
+          0.2833333333333333,
+          0.18333333333333332,
+          0.13333333333333333,
+          0.21666666666666667,
+          0.1,
+          0.15,
+          0.11666666666666667,
+          0.15,
+          0.2,
+          0.11666666666666667,
+          0.16666666666666666,
+          0.21666666666666667,
+          0.16666666666666666,
+          0.13333333333333333
+        ],
+        "permutation_p": 0.05,
+        "shuffled_label_accuracy": 0.21666666666666667,
+        "train_examples": 60
+      },
+      "logistic": {
+        "accuracy": 0.35,
+        "accuracy_by_class": {
+          "1": 1.0,
+          "2": 0.1,
+          "3": 0.1,
+          "4": 0.5,
+          "5": 0.1,
+          "6": 0.3
+        },
+        "bootstrap_95": [
+          0.23333333333333334,
+          0.48333333333333334
+        ],
+        "held_out_examples": 60,
+        "held_out_groups": 60,
+        "permutation_null": [
+          0.26666666666666666,
+          0.18333333333333332,
+          0.13333333333333333,
+          0.08333333333333333,
+          0.21666666666666667,
+          0.21666666666666667,
+          0.18333333333333332,
+          0.13333333333333333,
+          0.26666666666666666,
+          0.11666666666666667,
+          0.1,
+          0.15,
+          0.13333333333333333,
+          0.18333333333333332,
+          0.21666666666666667,
+          0.13333333333333333,
+          0.15,
+          0.15,
+          0.11666666666666667
+        ],
+        "permutation_p": 0.05,
+        "shuffled_label_accuracy": 0.26666666666666666,
+        "train_examples": 60
+      }
+    },
+    "multi_edge": {
+      "forest": {
+        "accuracy": 0.2,
+        "accuracy_by_class": {
+          "2": 0.2,
+          "3": 0.3,
+          "4": 0.3,
+          "5": 0.0,
+          "6": 0.2
+        },
+        "bootstrap_95": [
+          0.1,
+          0.3005000000000001
+        ],
+        "held_out_examples": 50,
+        "held_out_groups": 50,
+        "permutation_null": [
+          0.22,
+          0.3,
+          0.12,
+          0.2,
+          0.24,
+          0.3,
+          0.22,
+          0.14,
+          0.16,
+          0.14,
+          0.12,
+          0.16,
+          0.22,
+          0.2,
+          0.16,
+          0.22,
+          0.24,
+          0.16,
+          0.22
+        ],
+        "permutation_p": 0.6,
+        "shuffled_label_accuracy": 0.22,
+        "train_examples": 50
+      },
+      "logistic": {
+        "accuracy": 0.28,
+        "accuracy_by_class": {
+          "2": 0.3,
+          "3": 0.1,
+          "4": 0.6,
+          "5": 0.2,
+          "6": 0.2
+        },
+        "bootstrap_95": [
+          0.14,
+          0.40050000000000013
+        ],
+        "held_out_examples": 50,
+        "held_out_groups": 50,
+        "permutation_null": [
+          0.14,
+          0.24,
+          0.2,
+          0.14,
+          0.28,
+          0.26,
+          0.22,
+          0.2,
+          0.16,
+          0.24,
+          0.2,
+          0.16,
+          0.22,
+          0.2,
+          0.12,
+          0.2,
+          0.14,
+          0.16,
+          0.26
+        ],
+        "permutation_p": 0.1,
+        "shuffled_label_accuracy": 0.14,
+        "train_examples": 50
+      }
+    }
+  },
+  "split": "ID",
+  "split_overlap": 0,
+  "stage": "pilot",
+  "tables": {
+    "add": "91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541",
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83",
+    "sub": "2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6"
+  }
+}

@@ -10,6 +10,33 @@ from src.runtime import LEAD, ROOT, Run, load_config
 
 
 def execute_task(task, config, run, member):
+    if task == 'composition_pilot':
+        from src.composition_pilot import run_pilot
+        return run_pilot(config, run, member)
+    if task == 'structured_composition':
+        from src.structured_composition import run_composition
+        return run_composition(config, run, member)
+    if task == 'structured_confirmation':
+        from src.structured_confirmation import run_confirmation
+        return run_confirmation(config, run, member)
+    if task == 'structured_pilot':
+        from src.structured_pilot import run_pilot
+        return run_pilot(config, run, member)
+    if task == 'structured':
+        from src.structured import run_structured
+        return run_structured(config, run, member)
+    if task == 'readout':
+        from src.readout import run_readout
+        return run_readout(config, run, member)
+    if task == 'multi_query':
+        from src.multi_query import run_multi_query
+        return run_multi_query(config, run, member)
+    if task == 'query_swap':
+        from src.query_swap import run_query_swap
+        return run_query_swap(config, run, member)
+    if task == 'serialization':
+        from src.serialization import run_serialization
+        return run_serialization(config, run, member)
     if task == 'latency':
         from scripts.latency import run_latency
         return run_latency(config, run, member)
@@ -67,7 +94,7 @@ def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
                         raise ValueError('All request fields must be nonempty strings')
                     run.record.update(purpose=req['purpose'], owner=req['owner'],
                                       ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
-                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic', 'binding_ablation']:
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic', 'binding_ablation', 'serialization', 'query_swap', 'multi_query', 'readout', 'structured', 'structured_pilot', 'structured_confirmation', 'structured_composition', 'composition_pilot']:
                         raise ValueError('Unknown task; arbitrary commands are forbidden')
                     path = (ROOT/req['config']).resolve()
                     if not path.is_relative_to(ROOT/'configs'):

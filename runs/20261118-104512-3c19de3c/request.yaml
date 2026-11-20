@@ -1,0 +1,7 @@
+task: readout
+config: configs/readout_pilot.yaml
+owner: Sohail Haresh Gidwani
+purpose: 'One matched constant/query readout screen: 2000 updates per arm; training
+  and selection only; stop for candidate decision'
+expected_wall_time: About 5 minutes estimated; cap8 training estimate 278.368 seconds,
+  sampled pilot plus evaluation wall unmeasured

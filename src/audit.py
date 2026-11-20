@@ -70,6 +70,9 @@ def classifier_report(x_train, y_train, x_test, y_test, groups, seed, bootstrap_
 
 
 def run_audit(config, run):
+    if config.get('audit', {}).get('representation') == 'structured':
+        from src.structured_audit import run_audit as structured_audit
+        return structured_audit(config, run)
     run.record.update(device='cpu', dtype='float64 (scikit-learn)')
     if config['stage'] == 'smoke':
         require_smoke_limits(config)

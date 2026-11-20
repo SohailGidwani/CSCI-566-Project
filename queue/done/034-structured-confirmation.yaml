@@ -1,0 +1,6 @@
+config: configs/structured_confirmation_evaluate.yaml
+purpose: One fresh zero-update depth-one paired retrieval confirmation of frozen033
+  selected checkpoint
+owner: Sohail Haresh Gidwani
+expected_wall_time: under one minute; evaluation wall not yet measured
+task: structured_confirmation

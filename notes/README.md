@@ -9,6 +9,11 @@
 - Arithmetic control/decoy comparison: [Z6 add/sub plan](arithmetic-plan.md).
 - Midterm methods text: [hardware/runtime/reproducibility paragraph](midterm-runtime-paragraph.md).
 - Midterm artifact: [PDF](../report/midterm.pdf), [editable sources and rebuild checks](../report/README.md), [illustrated project README](../README.md). Sohail authorized removal of the draft label on November 16; report generation does not clear the solver-learning gate.
+- Current zero-update investigation: [query-endpoint swap](query-swap-plan.md), selected025checkpoints on training/selection inputs only.
+- Current authorized step: [structured-edge recovery](structured-recovery-plan.md), 034[fresh confirmation](structured-confirmation-plan.md) passed; [representation audit](structured-audit-plan.md) complete (full-depth cue retained; conditional2–6screen passed). [Composition protocol](structured-composition-plan.md) pilot037verified and closed after failedlearninggate; queueempty, finalanalysis/report/poster next. Explicit visible query binding, global recurrence; recovery cutoffNovember21. Final [evidence outline](final-evidence-outline.md) started.
+- Previous solver outcome: [bounded readout comparison](readout-plan.md),031verified; both candidate gates failed and that branch is closed.
+- Completed solver follow-up: [matched multi-query training](multi-query-plan.md),029failed the paired retrieval gate; acceptance consumed.
+- Completed presentation follow-up: [serialization diagnostic](serialization-plan.md), fixed versus fresh presentation with a separate frozen ID acceptance bank.
 - Implementation ledgers: [first milestone](milestone-plan.md), [bounded solver pilot](pilot-plan.md), [solver diagnostic](solver-diagnostic-plan.md), [depth-1 retrieval](retrieval-plan.md), [input-binding investigation](binding-plan.md), [midterm finish plan](midterm-plan.md), [approved local binding ablation](binding-ablation-design.md), [implementation plan](binding-ablation-plan.md).
 - End: rewrite status with verified state, problems, exact next steps per owner, open questions, and blockers.
 - Commit code, small metrics/summaries, and notes together. No merge without full CPU tests, notes, and Sohail's review. Never add tool/AI attribution to commit messages or PR descriptions.

@@ -102,7 +102,7 @@ def validate_prerequisites(config, root=ROOT):
 
 def train_steps(model, tokens, targets, steps, batch_size, learning_rate, cap=8, fixed_horizon=None,
                 seed=566, weight_decay=.01, gradient_clip_norm=1.0, check_every=None, callback=None,
-                validation=None):
+                validation=None, batch_transform=None):
     if steps < 1 or cap < 1 or (fixed_horizon is not None and not 1 <= fixed_horizon <= cap):
         raise ValueError('Invalid step count or horizon')
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
@@ -115,7 +115,10 @@ def train_steps(model, tokens, targets, steps, batch_size, learning_rate, cap=8,
         index = torch.randperm(len(tokens), generator=index_rng)[:batch_size].to(tokens.device)
         horizon = fixed_horizon if fixed_horizon is not None else horizon_rng.randint(1, cap)
         optimizer.zero_grad(set_to_none=True)
-        logits, _ = model.rollout(tokens[index], horizon)
+        batch = tokens[index]
+        if batch_transform is not None:
+            batch = batch_transform(batch, step)
+        logits, _ = model.rollout(batch, horizon)
         loss = F.cross_entropy(logits[:, -1], targets[index])
         if not bool(torch.isfinite(loss)):
             raise FloatingPointError('Nonfinite answer loss')

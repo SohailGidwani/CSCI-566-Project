@@ -1,0 +1,7 @@
+config: configs/composition_pilot.yaml
+purpose: One matched S3/Latin pilot; ID-only selection, per-depth curves and pseudo-OOD
+  diagnostics
+owner: Sohail Haresh Gidwani
+expected_wall_time: Planning allowance under10minutes; cap8-equivalent training estimate193.48045s,
+  evaluation wall unmeasured
+task: composition_pilot

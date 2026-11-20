@@ -1,0 +1,246 @@
+{
+  "bank_identity": "41a1c056b7e0af52cc710996f8bdb3d693d680daa5d840af0cf60e286ef546a0",
+  "bank_sha256": "9eda3dff24142b05aaa4f9dc18e02796320e837188655de01d5e3f849ddb315d",
+  "exclusion_hash": "f6d085383faa6522c6d4d91fd0d68c30d96fccd1f6030bcdc60f7e6359489781",
+  "experiment": "multi_query_v1",
+  "gate_passed": true,
+  "manifest_sha256": "3c3303fa25d385f8301bb5a4bf4788475a39ea083fa43286bf270e6234fd34e9",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "pools": {
+    "acceptance": {
+      "anchor_alternate": 200,
+      "anchor_original": 200,
+      "candidates": 400,
+      "families": 400,
+      "multi_label_counts": [
+        133,
+        131,
+        139,
+        127,
+        129,
+        141
+      ],
+      "query_rows": 800,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        136,
+        116,
+        136,
+        128,
+        144,
+        140
+      ],
+      "transitions": [
+        [
+          0,
+          13,
+          11,
+          12,
+          14,
+          18
+        ],
+        [
+          15,
+          0,
+          11,
+          15,
+          9,
+          7
+        ],
+        [
+          11,
+          22,
+          0,
+          7,
+          19,
+          18
+        ],
+        [
+          9,
+          17,
+          14,
+          0,
+          10,
+          15
+        ],
+        [
+          17,
+          10,
+          11,
+          12,
+          0,
+          15
+        ],
+        [
+          13,
+          12,
+          15,
+          16,
+          12,
+          0
+        ]
+      ]
+    },
+    "selection": {
+      "anchor_alternate": 200,
+      "anchor_original": 200,
+      "candidates": 400,
+      "families": 400,
+      "multi_label_counts": [
+        116,
+        126,
+        123,
+        158,
+        141,
+        136
+      ],
+      "query_rows": 800,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        108,
+        116,
+        142,
+        152,
+        140,
+        142
+      ],
+      "transitions": [
+        [
+          0,
+          7,
+          13,
+          18,
+          13,
+          8
+        ],
+        [
+          13,
+          0,
+          9,
+          11,
+          16,
+          14
+        ],
+        [
+          10,
+          9,
+          0,
+          16,
+          14,
+          10
+        ],
+        [
+          13,
+          15,
+          15,
+          0,
+          14,
+          21
+        ],
+        [
+          10,
+          17,
+          15,
+          16,
+          0,
+          15
+        ],
+        [
+          11,
+          15,
+          12,
+          19,
+          11,
+          0
+        ]
+      ]
+    },
+    "train": {
+      "anchor_alternate": 600,
+      "anchor_original": 600,
+      "candidates": 1200,
+      "families": 1200,
+      "multi_label_counts": [
+        419,
+        389,
+        420,
+        380,
+        389,
+        403
+      ],
+      "query_rows": 2400,
+      "rejected": {
+        "duplicate_or_excluded_group": 0,
+        "no_alternate": 0
+      },
+      "single_label_counts": [
+        406,
+        364,
+        408,
+        382,
+        422,
+        418
+      ],
+      "transitions": [
+        [
+          0,
+          53,
+          36,
+          40,
+          47,
+          41
+        ],
+        [
+          40,
+          0,
+          48,
+          41,
+          41,
+          35
+        ],
+        [
+          40,
+          37,
+          0,
+          39,
+          51,
+          47
+        ],
+        [
+          40,
+          33,
+          46,
+          0,
+          38,
+          32
+        ],
+        [
+          33,
+          27,
+          37,
+          30,
+          0,
+          34
+        ],
+        [
+          49,
+          34,
+          39,
+          41,
+          51,
+          0
+        ]
+      ]
+    }
+  },
+  "split": "ID",
+  "stage": "pilot"
+}

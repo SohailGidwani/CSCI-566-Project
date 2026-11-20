@@ -1,0 +1,146 @@
+{
+  "bank_identity": "9376166cb05170b73227beccc471bd42dd97628e3c2f4ec63c9d99dba12d941d",
+  "checkpoint_id": "b74203a80f39b429b072320c821e4b6e6cb0650e0067279b0e29d58d7ee84243",
+  "confirmation_consumed": false,
+  "confirmation_gate_passed": false,
+  "exclusion_manifests": {},
+  "experiment": "structured_confirmation_v1",
+  "families": 48,
+  "fixture_untrained": true,
+  "gate_passed": true,
+  "generator_version": "degree-matched-flow-v3",
+  "optimizer_steps": 0,
+  "parameter_hash_after": "702dc22f4d43290e8b7527a2a84b711b6fe503f798be52dcc3adb84069b882f0",
+  "parameter_hash_before": "702dc22f4d43290e8b7527a2a84b711b6fe503f798be52dcc3adb84069b882f0",
+  "phase": "smoke",
+  "split": "ID",
+  "stage": "pilot",
+  "table_hashes": {
+    "add": "91735a729e706851edee39d87499e9b6cbe3313d3ff9ce274f1f5e4531cd0541",
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83",
+    "sub": "2a245aa35b59b0b2abd0a380401dee31a68114c35999f8e6153a4a1b9ee257b6"
+  },
+  "views": {
+    "edge_order": {
+      "accuracy": 0.14583333333333334,
+      "accuracy_by_loop": [
+        0.15625,
+        0.13541666666666666,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334
+      ],
+      "both_correct": 1,
+      "both_correct_rate": 0.020833333333333332,
+      "correct": 14,
+      "correct_by_loop": [
+        15,
+        13,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "cross_entropy_by_loop": [
+        1.9575014114379883,
+        1.9477332830429077,
+        1.940619945526123,
+        1.9363274574279785,
+        1.9339910745620728,
+        1.9328101873397827,
+        1.9322280883789062,
+        1.9319053888320923
+      ],
+      "examples": 96,
+      "families": 48,
+      "trace_sha256": "e3d911c4a069061728ab2f54fae70599eb77fccf591f684fdb44b0e01867c657",
+      "unchanged_predictions": 19
+    },
+    "entity_names": {
+      "accuracy": 0.23958333333333334,
+      "accuracy_by_loop": [
+        0.19791666666666666,
+        0.20833333333333334,
+        0.23958333333333334,
+        0.23958333333333334,
+        0.23958333333333334,
+        0.23958333333333334,
+        0.25,
+        0.23958333333333334
+      ],
+      "both_correct": 4,
+      "both_correct_rate": 0.08333333333333333,
+      "correct": 23,
+      "correct_by_loop": [
+        19,
+        20,
+        23,
+        23,
+        23,
+        23,
+        24,
+        23
+      ],
+      "cross_entropy_by_loop": [
+        1.9044218063354492,
+        1.9033989906311035,
+        1.9028481245040894,
+        1.9031916856765747,
+        1.9041080474853516,
+        1.9052467346191406,
+        1.9063745737075806,
+        1.9073678255081177
+      ],
+      "examples": 96,
+      "families": 48,
+      "trace_sha256": "e77f054131010d659d84e38475a7d8819078f68bb2444fbfaf5396aa93ece866",
+      "unchanged_predictions": 7
+    },
+    "original": {
+      "accuracy": 0.14583333333333334,
+      "accuracy_by_loop": [
+        0.15625,
+        0.13541666666666666,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334,
+        0.14583333333333334
+      ],
+      "both_correct": 1,
+      "both_correct_rate": 0.020833333333333332,
+      "correct": 14,
+      "correct_by_loop": [
+        15,
+        13,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "cross_entropy_by_loop": [
+        1.9575014114379883,
+        1.9477332830429077,
+        1.940619945526123,
+        1.9363274574279785,
+        1.9339910745620728,
+        1.9328101873397827,
+        1.9322279691696167,
+        1.9319053888320923
+      ],
+      "examples": 96,
+      "families": 48,
+      "trace_sha256": "297d5ac35158a0844c701185f9ee1932edbf1f35727082a52b37b52c01f5aa50",
+      "unchanged_predictions": 19
+    }
+  }
+}

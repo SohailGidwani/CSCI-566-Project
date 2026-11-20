@@ -1,0 +1,7 @@
+config: configs/structured_composition_prepare.yaml
+purpose: Both-operator mixed-depth64 fit gates then fresh500step timing; no held-out
+  inference
+owner: Sohail Haresh Gidwani
+expected_wall_time: Planning allowance under10minutes; timing measured by this preparation,
+  no pilot budget
+task: structured_composition

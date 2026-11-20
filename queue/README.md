@@ -1,5 +1,7 @@
 # One machine run queue
 
+**Current November20 state: queue empty;037 completed and failed the learning gate.** Execution succeeded, but bothoperators generalize poorly despite highfinaltrainingfit. Preserve done/failedrequests and rawartifacts; do not rerun consumedlaunchers. No continuation, confirmation, halting or OOD7–12job. Finalanalysis/report/poster next; see notes/status.md and compositionplan. Full-depthauditfailure/depth1cue and limitedfixtureexposure remain disclosed.
+
 Place active requests directly here as `*.yaml`. `done/` and `failed/` hold completed requests. `running/` holds claimed requests; inspect and log a killed run before manually retrying an interrupted request. `deferred/` holds proposals the default runner must not claim; promote one only after explicit approval.
 
 ```yaml
@@ -10,7 +12,7 @@ expected_wall_time: 2 minutes
 task: smoke
 ```
 
-Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `latency`, `pilot`, `diagnose_solver`, `retrieval`, `binding`, `arithmetic`, `binding_ablation`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
+Run `python3 -m scripts.run_queue --member 'Sohail Haresh Gidwani'` on Sohail's M4 Pro. Tasks are `smoke`, `audit`, `overfit`, `calibrate`, `latency`, `pilot`, `diagnose_solver`, `retrieval`, `binding`, `arithmetic`, `binding_ablation`, `serialization`, `query_swap`, `multi_query`, `readout`, `structured`, `structured_pilot`; requests cannot contain shell commands. Use `--limit 1` to execute one request. Real runs require verified hardware; smoke works on any CPU. Each run records “ran by Sohail for <owner>”.
 
 For requests 007/008, use Sohail's Mac Terminal with the Conda environment that reports MPS available:
 
@@ -48,4 +50,28 @@ Request 020 completed as20261103-172328-e082426c: both new arms64/64 at100update
 
 Request021 completed as20261103-174204-aa5f191a: both arms20warmups/500measured cap8MPSsteps; measured seconds/step pointwise0.05908662722632289,edge0.059369924223981796. Only022pilot is now active: fresh seed566 models,2000updates each/check250,sampled horizons1–8,exact1200train/400ID cases. Select by IDcap8CE/earliest tie; preserve selected/final checkpoints, full ID traces through16/raw heads and five017interventions on first64cases/split. Calibration weights are discarded; no warm-start. The roughly237s cap8-equivalent training calculation excludes evaluation/other overhead and is not measured pilot wall time;10minutes is an allowance. Use `--limit 1`; no dependent request follows. Completion does not certify learned generalization. Inspect actual outcomes before further decisions; no halting/arithmetic/CLRS/OOD job.
 
-Request022 completed as20261103-175655-7c556da4; cached verification20261103-185900-b892bff9passed with zero model executions. Both selected cap8ID accuracies remain below the training-selected constant baseline, while final training fit rises. Execution passed; scientific learning gate remains unmet. No pending request and no automatic follow-up. Preserve outcomes and prepare the midterm; do not rerun022or extend its budget.
+Request022 completed as20261103-175655-7c556da4; cached verification20261103-185900-b892bff9passed with zero model executions. Both selected cap8ID accuracies remain below the training-selected constant baseline, while final training fit rises. Execution passed; scientific learning gate remains unmet. No automatic follow-up from022. Preserve that outcome; do not rerun022or extend its budget. The separately authorized serialization diagnostic is described below.
+
+## Serialization diagnostic
+
+Task `serialization` dispatches `src.serialization.run_serialization`. CPU smoke works with configs/smoke.yaml; real phases use configs/serialization_*.yaml and require source-bound gates. CPU preflight froze400fresh acceptance families without model execution. The completed023-serialization-overfit.yaml used:64fixed presentations per arm, capped1500updates/check50/horizon4. Fresh augmentation is the later pilot's intervention, not the mechanical overfit criterion. Calibration/pilot are not queued; calibration needs023and pilot budget stays unset until500measured steps. Never run018/019from deferred/ or expose7–12to advance this experiment.
+
+023 completed20261116-232525-283c2789, both64/64. Request024 ran20warmups/500measured cap8steps per arm with fresh initialization and the actual presentation pipeline. Pilot is inactive until measured budgeting; do not rerun023.
+
+024 completed20261116-233722-e3805877; current sole pending request025 runs the matched2000updates/arm serialization pilot, check250. Its config references verified smoke/overfit/calibration and the frozen input preflight. Stops after selected/final ID and fresh acceptance evaluation; no automatic continuation or OOD.
+
+025completed20261116-234225-0c2c9075; execution passed but retrieval gate failed. No pending root YAML and no automatic continuation. Preserve selected/final roles and consumed acceptance bank; do not rerun025or reactivate deferred018/019.
+
+## Query-endpoint diagnostic
+
+Only026-query-endpoint-swap.yaml is pending. Task query_swap loads selected025checkpoints and frozen1200training/400selection pairs; zero optimizer steps, cap8/batch32, original replay and unchanged-weight guards. No acceptance/OOD input evaluation. CPU smoke works with configs/smoke.yaml; input preflight is20261116-235927-9b3a7170and smoke20261116-235926-e36dbd20. Run the guarded normal-Terminal query-endpoint helper and inspect output before any next decision.
+
+026completed20261117-000350-f55e8602; exact replay and zero-update execution passed. Weak changed-query response recorded. No pending request or automatic training continuation; all old launchers are stale.
+
+Current November17 request: **027-multi-query-overfit.yaml only**. It uses the new paired-query adapter, original model,32families/64presented rows per arm at horizon4 (single32distinct queries duplicated; multi64distinct queries). This mechanical check requires64/64answers each and stops before calibration or any held-out prediction. Run the reviewed `/private/tmp/csci566-start-multi-query-overfit.sh` helper in Sohail's normal Terminal; it checks current frozen inputs/evidence/hardware and runs two targeted MPS tests first. Generic CPU path: `python3 -m scripts.multi_query --config configs/smoke.yaml --member 'Sohail Haresh Gidwani'`. Calibration/pilot configs remain dormant and unqueued; pilot budget unset. See [plan](../notes/multi-query-plan.md).
+
+027completed as 20261117-004527-d5ac1266; do not rerun its helper. **Only028-multi-query-calibration.yaml is pending now.** Use `/bin/bash /private/tmp/csci566-start-multi-query-calibration.sh` in Sohail's normal Terminal. This starts each arm fresh,20warmups+500measured cap8steps,batch32,paired augmentation; records synchronized timing including sampling/augmentation/transfers/update. No held-out prediction or checkpoint continuation. Stop and inspect its timing before selecting a pilot budget; pilot stays unqueued with steps0.
+
+028completed as 20261117-102014-40f260b9; its helper is consumed. **Only029-multi-query-pilot.yaml is pending now.** Use `/bin/bash /private/tmp/csci566-start-multi-query-pilot.sh` in Sohail's normal Terminal. Frozen2000updates/check250 per arm, fresh matched initialization, sampled horizons1–8, same family schedules/augmentation. Select by paired selection cap8CE, then evaluate selected/final checkpoints with raw traces; selected multi must meet360/400both-correct in each of three acceptance views. Estimated cap8-equivalent training236.689s excludes evaluation and is not measured pilot wall. Stop after029; no automatic continuation/halting/OOD.
+
+029completed as 20261117-110723-60d6b0a7; execution passed but paired retrieval failed. **Queue now empty.** Do not rerun its helper, extend its budget or tune on consumed acceptance. Inspect verified selected/final and paired training/held-out findings before designing another experiment. Halting/OOD remain blocked.

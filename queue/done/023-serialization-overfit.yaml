@@ -1,0 +1,7 @@
+config: configs/serialization_overfit.yaml
+purpose: Mechanical 64-example fixed-presentation overfit for both serialization arms;
+  stop before calibration
+owner: Sohail Haresh Gidwani
+expected_wall_time: Unmeasured; bounded at1500updates per arm, typically minutes;
+  no pilot budget inferred
+task: serialization

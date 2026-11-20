@@ -1,0 +1,7 @@
+config: configs/structured_audit.yaml
+purpose: "CPU input-only structured representation audit before mixed-depth composition;\
+  \ full1\u20136 and conditional2\u20136 screens"
+owner: Sohail Haresh Gidwani
+expected_wall_time: "approximately 2\u20135 minutes; CPU audit only, no recurrent\
+  \ model"
+task: audit

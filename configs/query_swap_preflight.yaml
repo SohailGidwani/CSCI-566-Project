@@ -1,0 +1,48 @@
+project: csci566_structure_adaptive_compute
+spec_version: '3.0'
+stage: query_swap
+seed: 566
+conditions:
+- parallel
+data:
+  nodes: 24
+  edges: 32
+  classes: 6
+  sequence_length: 100
+  train_depths:
+  - 1
+  validation_depths:
+  - 1
+  train_examples: 1200
+  validation_examples: 400
+model:
+  width: 128
+  attention_heads: 4
+  ffn_width: 512
+  shared_layers_per_loop: 1
+  input_injection: true
+  recurrence_index_embedding: false
+  dropout: 0.0
+training:
+  device: mps
+  dtype: float32
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  max_steps: 8
+  steps: 0
+  check_every: 250
+  cpu_threads: 1
+evaluation:
+  caps:
+  - 8
+  - 16
+  select_on: id_validation_only
+query_swap:
+  phase: preflight
+  source_run: 20261116-234225-0c2c9075
+  cap: 8
+  preflight_run: null
+  smoke_run: null

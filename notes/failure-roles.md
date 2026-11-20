@@ -28,3 +28,9 @@ Numbers below are produced by `src.evaluate.summarize_learning_failure` from com
 - Run-logged smoke: [20261027-005125-e263e8ff](runs/20261027-005125-e263e8ff.md). Depth-1 only; 64 train / 24 held-out; direct-edge gate passed on 352 targets.
 - Historical pre-logger artifact (no Run timings): [notes/probes/retrieval_smoke/binding_probe.json](probes/retrieval_smoke/binding_probe.json). Retained without inventing missing wall/memory fields.
 - Surface logistic/forest held-out accuracy 0.2083 / 0.2917; shuffled-label 0.2083 / 0.2500; positive-control deterministic_argmax and logistic both 1.0. Chance 1/6. Descriptive plumbing/surface check only.
+
+## Structured mixed-depth composition · [037](runs/20261120-121102-80d334cb.md)
+- Pilot, fresh matched models and fixed presentations; train1–4, IDselection1–4; pseudo-OOD5–6 onlydiagnostic. Both selected step250by minimumIDcap8CE; finalstep2000reported separately.
+- parallel: selected train8=0.3925, ID8=0.18, ID16=0.185; final train8=0.99, ID8=0.21, ID16=0.2025; training-selected constant class3 gives IDaccuracy0.1725.
+- sequential: selected train8=0.4041666666666667, ID8=0.1875, ID16=0.185; final train8=0.9783333333333334, ID8=0.1825, ID16=0.1925; training-selected constant class0 gives IDaccuracy0.17.
+- Failed per-depth learning gate. More training fit and extended rollouts did not establish held-out composition. Standalone depth1confirmation034 remains valid in its own setting; these models were freshly initialized, so do not call the mixed-depth failure catastrophic forgetting.

@@ -1,0 +1,7 @@
+task: readout
+config: configs/readout_prepare.yaml
+owner: Sohail Haresh Gidwani
+purpose: Readout arms:both64-question overfit gates, then fresh20warmup/500measured-step
+  calibration; stop before pilot budget
+expected_wall_time: About 3 minutes estimated; bounded1500overfit updates per arm
+  plus fresh20+500calibration each

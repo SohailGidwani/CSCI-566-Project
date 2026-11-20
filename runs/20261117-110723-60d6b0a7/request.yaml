@@ -1,0 +1,7 @@
+task: multi_query
+config: configs/multi_query_pilot.yaml
+owner: Sohail Haresh Gidwani
+purpose: Matched single versus multi-query pilot:2000updates/check250 per arm; frozen
+  selected-model paired acceptance gate
+expected_wall_time: About 5 minutes estimated; cap8-equivalent training236.689s; actual
+  sampled training and evaluation wall unmeasured
