@@ -1,0 +1,36 @@
+{
+  "bank_identity": "4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd",
+  "bank_sha256": "2f5cfa6d994d860f248630b82f65d16b3e1b1968f8ebaec65a64dc8c14de62b0",
+  "experiment": "sequence-pad-mask-v1",
+  "gate_passed": true,
+  "graph_learning_gate_cleared": false,
+  "heldout_predictions": 0,
+  "historical_evidence": {
+    "20261121-195049-c184a026": {
+      "metrics_sha256": "302d13990f7da1ef259d01117aaf623b9a52b6a49727490b47bf6ff859d1b80d",
+      "record_sha256": "6671974108c7e67475503cd49aecd7f4ee8c2554c18036747488078332f5f0da"
+    },
+    "20261121-195422-885e9313": {
+      "metrics_sha256": "15391256e565c99cf32130aae5124443500424af3330fa34d10cf4d495ee446d",
+      "record_sha256": "319e7e8c59acdae575b20f5bd4dcc64d238e862db7194393c80b680b5c0d896d"
+    }
+  },
+  "manifest_sha256": "8e0158fcf446957e797f123a25de26650c80e16c8a26e437416089530ea833b4",
+  "mask": "PAD7keys at every loop",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "preparation_gate_passed": false,
+  "split": "training_only",
+  "stage": "auxiliary_pilot",
+  "tables": {
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83"
+  },
+  "unique_counts": {
+    "confirmation": 252,
+    "pseudo_ood": 200,
+    "selection": 252,
+    "train": 1050
+  }
+}

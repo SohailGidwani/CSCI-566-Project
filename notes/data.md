@@ -196,3 +196,19 @@
 ## 2026-11-20 · 037 real pilot verification
 - [037](runs/20261120-121102-80d334cb.md): saved bank tokens/targets/depths/groups/manifest/table hashes exactly match036and input preflight; paired conditions share inputs. Source archives/config/request identities and independent gold checks verified without model execution. No generator/table/data revision.
 - Four checkpoints,12finite cap16answer/raw-head traces and both2000-update histories match reported metrics; selected/finalrole, training-onlybaseline, exact sampledhorizons/familyschedule, perdepthcounts and IDonlyselection verified. ID1–4and pseudo-OOD5–6 are consumed pilotdata. Preserve prior six-case unitfixture disclosure; OOD7–12 remains sealed.
+
+## 2026-11-21 · auxiliary sequence bank
+- Preflight [20261121-195049-c184a026](runs/20261121-195049-c184a026.md), namespace sequence-fold-v1/seed566. Bank identity `4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd`; unique train1050/selection252/confirmation252/pseudo-OOD200. All exact splits and independent golds verified; no graph generator changes.
+- parallel table SHA256 `9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df` (existing table unchanged).
+- sequential table SHA256 `ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83` (existing table unchanged).
+- EOS makes length visible deliberately; this is not graph leakage clearance. Length1/2lookup-only, disjoint unseen strings at3/4;5/6pseudo-OOD reserved. Smoke predicts training strings only. No held-out predictions or7–12 generation. Full035graph audit failure remains.
+
+- November21 verification of failed038([20261121-195422-885e9313](runs/20261121-195422-885e9313.md)): exact frozen bank, pairedgold labels,64distinct traininginputs, token encoding and saved trace targets verified against the independent solver/preflight; hashes/archive/config/history verified. No mismatched-input/target evidence found. No held-out inference. Cached analysis [20261121-195703-a69d6748](runs/20261121-195703-a69d6748.md) records94–97PADpositions/example; all positions participate in attention by design. This is a possible input-design confound, not an established root cause.
+
+## 2026-11-24 · padding-mask preparation inputs
+- [20261124-120424-d908daf9](runs/20261124-120424-d908daf9.md) verified pinned038 and preflight records, archived sources, unchanged exact bank, independent golds, groups, request and historical checkpoint/trace hashes. Bank identity `4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd`; train1050unique/selection252/confirmation252/proxy200, unchanged from038.
+- [20261124-120442-30005b7e](runs/20261124-120442-30005b7e.md) is bounded CPU smoke on training strings only. No selection, confirmation, proxy or7–12 predictions. Sequence length intentionally visible; no graph/generator/operator/table changes or graph audit clearance. PAD7keys are masked at every loop; READ99 and positional embeddings unchanged.
+
+- November24pilot smoke [20261124-122524-01c64940](runs/20261124-122524-01c64940.md): all192fit/trainstrings and4selection-shaped/6proxy-shapedfixturestrings come from frozenTRAIN pool, never realheldout3/4,proxy5/6orconfirmation. No newgenerator/encoding/tablechange; samebankidentity. Real040willuse1050uniquetrainingstrings,252selectionstrings3/4and200proxy5/6; confirmation252remainsreserved.
+
+- November24real040[20261124-122911-08e5cf20](runs/20261124-122911-08e5cf20.md): unchangedbankidentity4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd, training1050unique/3456balancedpresentations, IDselection36length3/216length4, proxy100each5/6. AllfourCPs/twelve rawtraces/two8000updatehistories/sourcearchives/checkpoint-selection/baselines/golds verified against exactfrozenstrings by [20261124-124217-b202d41c](runs/20261124-124217-b202d41c.md). No confirmationstrings or7–12inrawtraces. Confirmation remains unconsumed; no use torescuefailedlearning.

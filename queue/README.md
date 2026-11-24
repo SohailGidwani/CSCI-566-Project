@@ -75,3 +75,13 @@ Current November17 request: **027-multi-query-overfit.yaml only**. It uses the n
 028completed as 20261117-102014-40f260b9; its helper is consumed. **Only029-multi-query-pilot.yaml is pending now.** Use `/bin/bash /private/tmp/csci566-start-multi-query-pilot.sh` in Sohail's normal Terminal. Frozen2000updates/check250 per arm, fresh matched initialization, sampled horizons1–8, same family schedules/augmentation. Select by paired selection cap8CE, then evaluate selected/final checkpoints with raw traces; selected multi must meet360/400both-correct in each of three acceptance views. Estimated cap8-equivalent training236.689s excludes evaluation and is not measured pilot wall. Stop after029; no automatic continuation/halting/OOD.
 
 029completed as 20261117-110723-60d6b0a7; execution passed but paired retrieval failed. **Queue now empty.** Do not rerun its helper, extend its budget or tune on consumed acceptance. Inspect verified selected/final and paired training/held-out findings before designing another experiment. Halting/OOD remain blocked.
+
+- 038-sequence-preparation.yaml: separate ordered-relation auxiliary; both64-unique-example overfit gates then fresh20+500MPS calibration each. Only Sohail M4 Pro; no held-out predictions or automatic pilot. See notes/sequence-diagnostic-plan.md.
+
+- 038 outcome: moved tofailed/ after S3overfit gate failed. Latin/calibration/pilot never started. Queue empty; do not rerun consumed launcher or reactivate request without a new explicit protocol decision.
+
+- 039-sequence-mask-preparation.yaml: approved PAD-key-mask-only auxiliary. Same64unique inputs/initialization/optimizer as038; S3 thenLatin, eitherfitfailureblocksallcalibration. Onlyifbothfit, fresh20+500cap8MPS calibration/operator. No held-out predictions, pilot, halting or OOD. See notes/adaptive-sequence-design.md.
+
+- 039completedboth64/64fitgates andfresh500calibration. 040-sequence-mask-pilot.yaml is the only nextrequest:8000updates/operator/check250fromfrozencalibrationrule, earliestminimum3/4macroCEselection, last4stability/trainingfit andper-exampleopportunityscreen. No reservedconfirmation or learnedhalting; no autoextension.
+
+- 040completedexecution but bothlearning/opportunitygatesFAILED. Requeststaysdone/ becauseexecution succeeded; scientificfailure remainsmetrics/notes. Queueempty; no headtraining, confirmation, replication orbudgetextensioneligible undercurrentplan. Preserveoldlaunchersbutdonotrerunconsumedrequests.

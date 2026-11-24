@@ -1,0 +1,234 @@
+{
+  "bank_identity": "4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd",
+  "bank_sha256": "2f5cfa6d994d860f248630b82f65d16b3e1b1968f8ebaec65a64dc8c14de62b0",
+  "conditions": {
+    "parallel": {
+      "calibrate": {
+        "batch_policy": "fixed sequences; CPU sampling/transfer/forward/backward/update timed; no augmentation",
+        "batch_size": 32,
+        "cap": 8,
+        "checkpoint_id": "e341cc6ac23bbf2c41f1619c8e6ca511b1e4cf1070649513ad22cd88325aa367",
+        "index_rng_state_sha256": "6a2edd394d1eddefde727a099d0f3d99ddc8986b4322acd25137350f9fcc20d3",
+        "initial_parameter_hash": "410b7f352ee69f607d70bfdcc91f9c7c1642c685866e81dcba8749e93e8f50c9",
+        "measured_steps": 24,
+        "measured_wall_seconds": 2.075696378131397,
+        "presented_examples": 192,
+        "resolved_config_hash": "c0f467b0b2ffd175f9d3a2ea51784fc3a02659c0f0a9cd69babfcfbf5dee5ad7",
+        "seconds_per_step": 0.08648734908880822,
+        "step_seconds": [
+          0.08572075003758073,
+          0.08221591694746166,
+          0.07825245801359415,
+          0.08541016699746251,
+          0.07920083403587341,
+          0.08025774999987334,
+          0.09212383395060897,
+          0.08998866600450128,
+          0.08899670792743564,
+          0.08602541696745902,
+          0.08830154198221862,
+          0.0923346250783652,
+          0.09172600007150322,
+          0.08740541699808091,
+          0.08819758298341185,
+          0.08488354203291237,
+          0.08530458388850093,
+          0.085400375071913,
+          0.08719833299983293,
+          0.08165533398278058,
+          0.09150554204825312,
+          0.09362629102542996,
+          0.08405104209668934,
+          0.0859136669896543
+        ],
+        "timing_excludes": "generation, validation and logging",
+        "unique_examples": 192,
+        "unique_parameters": 20391,
+        "updates": 25,
+        "warmup_steps": 1
+      },
+      "overfit": {
+        "checkpoint_id": "7817fa1d65c42c9c4d06e115e6970d4975bacc76758e135a6978c1306f4eebdd",
+        "examples": 64,
+        "history_sha256": "66f534d5999e4c2d39b95e91e8e65d358af193d85c51bd7461bebb0569cf3fb5",
+        "horizon": 4,
+        "initial_parameter_hash": "410b7f352ee69f607d70bfdcc91f9c7c1642c685866e81dcba8749e93e8f50c9",
+        "length_counts": {
+          "1": 6,
+          "2": 18,
+          "3": 20,
+          "4": 20
+        },
+        "measurement": {
+          "accuracy_by_loop": [
+            0.40625,
+            0.46875,
+            0.4375,
+            0.40625
+          ],
+          "correct_by_loop": [
+            26,
+            30,
+            28,
+            26
+          ],
+          "cross_entropy_by_loop": [
+            1.5299967527389526,
+            1.4437689781188965,
+            1.419588565826416,
+            1.4171011447906494
+          ],
+          "examples": 64,
+          "trace_sha256": "cabf652137f9d1a0892b0c37b650c09787bcf7ccb92aa919967a577e7fde35b0"
+        },
+        "progress": [
+          {
+            "loss": 1.6821717023849487,
+            "step": 8,
+            "train_accuracy": 0.28125
+          },
+          {
+            "loss": 1.5782172679901123,
+            "step": 16,
+            "train_accuracy": 0.375
+          },
+          {
+            "loss": 1.3262594938278198,
+            "step": 24,
+            "train_accuracy": 0.40625
+          }
+        ],
+        "resolved_config_hash": "6db990849052c073d5d6e686eeeaa51e372df084e76187e5f3fa8f78875d81b1",
+        "steps": 24,
+        "train_accuracy": 0.40625,
+        "unique_examples": 64,
+        "unique_parameters": 20391
+      }
+    },
+    "sequential": {
+      "calibrate": {
+        "batch_policy": "fixed sequences; CPU sampling/transfer/forward/backward/update timed; no augmentation",
+        "batch_size": 32,
+        "cap": 8,
+        "checkpoint_id": "83c2ffd015b6d9dcadd603bb6d7f75b0e0f1101398201a1fc0f3240acfe2ca12",
+        "index_rng_state_sha256": "6a2edd394d1eddefde727a099d0f3d99ddc8986b4322acd25137350f9fcc20d3",
+        "initial_parameter_hash": "410b7f352ee69f607d70bfdcc91f9c7c1642c685866e81dcba8749e93e8f50c9",
+        "measured_steps": 24,
+        "measured_wall_seconds": 2.043159044231288,
+        "presented_examples": 192,
+        "resolved_config_hash": "c0f467b0b2ffd175f9d3a2ea51784fc3a02659c0f0a9cd69babfcfbf5dee5ad7",
+        "seconds_per_step": 0.08513162684297033,
+        "step_seconds": [
+          0.08576250006444752,
+          0.08298000006470829,
+          0.08628754189703614,
+          0.08683400007430464,
+          0.08137899998109788,
+          0.08399820898193866,
+          0.09429883304983377,
+          0.08209929207805544,
+          0.09155650006141514,
+          0.08741691696923226,
+          0.0862486669793725,
+          0.08986645902041346,
+          0.08487904199864715,
+          0.08682954194955528,
+          0.0828159999800846,
+          0.08795883308630437,
+          0.07751020905561745,
+          0.08405254199169576,
+          0.08541783294640481,
+          0.08585350005887449,
+          0.08768845803570002,
+          0.08085066603962332,
+          0.08363712497521192,
+          0.07693737489171326
+        ],
+        "timing_excludes": "generation, validation and logging",
+        "unique_examples": 192,
+        "unique_parameters": 20391,
+        "updates": 25,
+        "warmup_steps": 1
+      },
+      "overfit": {
+        "checkpoint_id": "23d4e4d316e4d477fa6ba5ac7947266dbb60bcbe06e3c58ab6e7a60797893959",
+        "examples": 64,
+        "history_sha256": "374a9d077e50bf17954e6eae79c97b9a13f50847b8837b86417aaf43bbc9b265",
+        "horizon": 4,
+        "initial_parameter_hash": "410b7f352ee69f607d70bfdcc91f9c7c1642c685866e81dcba8749e93e8f50c9",
+        "length_counts": {
+          "1": 6,
+          "2": 18,
+          "3": 20,
+          "4": 20
+        },
+        "measurement": {
+          "accuracy_by_loop": [
+            0.421875,
+            0.46875,
+            0.5,
+            0.53125
+          ],
+          "correct_by_loop": [
+            27,
+            30,
+            32,
+            34
+          ],
+          "cross_entropy_by_loop": [
+            1.5533838272094727,
+            1.4428062438964844,
+            1.3885937929153442,
+            1.3618632555007935
+          ],
+          "examples": 64,
+          "trace_sha256": "c540924342de59509dbe2a10887d8a08ce5f9945847e0d41493383ba1702736d"
+        },
+        "progress": [
+          {
+            "loss": 1.6716289520263672,
+            "step": 8,
+            "train_accuracy": 0.25
+          },
+          {
+            "loss": 1.5763905048370361,
+            "step": 16,
+            "train_accuracy": 0.40625
+          },
+          {
+            "loss": 1.3553861379623413,
+            "step": 24,
+            "train_accuracy": 0.53125
+          }
+        ],
+        "resolved_config_hash": "6db990849052c073d5d6e686eeeaa51e372df084e76187e5f3fa8f78875d81b1",
+        "steps": 24,
+        "train_accuracy": 0.53125,
+        "unique_examples": 64,
+        "unique_parameters": 20391
+      }
+    }
+  },
+  "experiment": "sequence-pad-mask-v1",
+  "gate_passed": true,
+  "graph_learning_gate_cleared": false,
+  "heldout_predictions": 0,
+  "manifest_sha256": "8e0158fcf446957e797f123a25de26650c80e16c8a26e437416089530ea833b4",
+  "mask": "PAD7keys at every loop",
+  "model_executions": 4,
+  "optimizer_steps": 98,
+  "phase": "smoke",
+  "preparation_gate_passed": false,
+  "split": "training_only",
+  "stage": "auxiliary_pilot",
+  "tables": {
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83"
+  },
+  "unique_counts": {
+    "confirmation": 252,
+    "pseudo_ood": 200,
+    "selection": 252,
+    "train": 1050
+  }
+}

@@ -1,0 +1,6 @@
+config: configs/sequence_prepare.yaml
+purpose: Auxiliary ordered-sequence 64-example overfit gates followed by fresh500-step
+  MPS calibration; no held-out predictions
+owner: Sohail Haresh Gidwani
+expected_wall_time: up to 10 minutes (planning allowance; not a measured pilot budget)
+task: sequence_diagnostic

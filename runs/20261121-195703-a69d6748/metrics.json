@@ -1,0 +1,69 @@
+{
+  "accuracy": 0.21875,
+  "by_length": {
+    "1": {
+      "correct": 1,
+      "examples": 6
+    },
+    "2": {
+      "correct": 6,
+      "examples": 18
+    },
+    "3": {
+      "correct": 2,
+      "examples": 20
+    },
+    "4": {
+      "correct": 5,
+      "examples": 20
+    }
+  },
+  "calibration_ran": false,
+  "constant_training_baseline": {
+    "accuracy": 0.21875,
+    "correct": 14,
+    "label": 0,
+    "selection": "most frequent label in these64trainingexamples; smallest class on tie"
+  },
+  "correct": 14,
+  "heldout_predictions": 0,
+  "horizon": 4,
+  "latin_training_ran": false,
+  "model_executions": 0,
+  "new_predictions": 0,
+  "optimizer_steps": 0,
+  "padding_tokens_per_example": {
+    "maximum": 97,
+    "minimum": 94
+  },
+  "pilot_ran": false,
+  "prediction_counts": [
+    7,
+    0,
+    0,
+    0,
+    0,
+    57
+  ],
+  "probability_max_range_across_training_examples": 0.3003253638744354,
+  "source_checkpoint_sha256": "d5583f08744dbbbb4a52ece9a7e64f639b9583651b357fc7bbfe871498d5f00e",
+  "source_metrics_sha256": "15391256e565c99cf32130aae5124443500424af3330fa34d10cf4d495ee446d",
+  "source_optimizer_steps": 1500,
+  "source_record_sha256": "319e7e8c59acdae575b20f5bd4dcc64d238e862db7194393c80b680b5c0d896d",
+  "source_run": "20261121-195422-885e9313",
+  "source_status": "failed",
+  "source_trace_sha256": "cd24ed0181dfe0e2f9d555e48c1feb03ff229b7d8ae8d9c6a8af2846f0e66f7c",
+  "split": "training_only",
+  "stage": "auxiliary_pilot",
+  "target_counts": [
+    14,
+    13,
+    7,
+    10,
+    9,
+    11
+  ],
+  "training_examples": 64,
+  "unique_training_examples": 64,
+  "verified_artifacts": true
+}

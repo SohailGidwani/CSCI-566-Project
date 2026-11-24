@@ -34,3 +34,13 @@ Numbers below are produced by `src.evaluate.summarize_learning_failure` from com
 - parallel: selected train8=0.3925, ID8=0.18, ID16=0.185; final train8=0.99, ID8=0.21, ID16=0.2025; training-selected constant class3 gives IDaccuracy0.1725.
 - sequential: selected train8=0.4041666666666667, ID8=0.1875, ID16=0.185; final train8=0.9783333333333334, ID8=0.1825, ID16=0.1925; training-selected constant class0 gives IDaccuracy0.17.
 - Failed per-depth learning gate. More training fit and extended rollouts did not establish held-out composition. Standalone depth1confirmation034 remains valid in its own setting; these models were freshly initialized, so do not call the mixed-depth failure catastrophic forgetting.
+
+## 038 · auxiliary sequence overfit failure (training only)
+- [20261121-195422-885e9313](runs/20261121-195422-885e9313.md): one final S3trainingcheckpoint after1500updates,64uniqueexamples,horizon4,14/64correct. No ID-selected role or held-out evaluation exists; do not invent selected/final/IDcomparison. Latin and calibrations blocked.
+- Training-only baseline from [20261121-195703-a69d6748](runs/20261121-195703-a69d6748.md): most frequent label in the64trainingexamples is0,14/64correct. Model predicts57class5/7class0, so matching baseline accuracy does not mean identical predictions. Length1lookup1/6correct. No operator comparison, convergence, generalization or computational-depth claim.
+
+## 040 · masked auxiliary sequence pilot
+- Source [20261124-122911-08e5cf20](runs/20261124-122911-08e5cf20.md), full cached verification [20261124-124217-b202d41c](runs/20261124-124217-b202d41c.md). Each condition has distinct IDmacroCE-selected and final roles, plus a constant chosen only from unique training-label counts. No retuning using finalaccuracy.
+- parallel: selectedstep500train8=0.4114285714285714, IDselection8=0.3134920634920635; finalstep8000train8=0.8685714285714285, IDselection8=0.46825396825396826; training-selectedconstant_IDselection=0.12301587301587301.
+- sequential: selectedstep250train8=0.2019047619047619, IDselection8=0.1626984126984127; finalstep8000train8=0.6247619047619047, IDselection8=0.0873015873015873; training-selectedconstant_IDselection=0.1746031746031746.
+- Both reliable-learning and opportunity gates failed. S3finalaccuracy increase does not override lower selectedCE; Latinfinal heldout performance degraded. No operator-dependent compute claim. Oracle mean includes16sentinels for never-correct examples and is not a required or learned computation count.

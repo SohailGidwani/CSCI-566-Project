@@ -1,0 +1,7 @@
+task: sequence_pilot
+config: configs/sequence_mask_pilot.yaml
+owner: Sohail Haresh Gidwani
+purpose: One frozen paired masked-sequence solver pilot:8000updates/operator, macroIDselection
+  and opportunity screen; confirmation sealed
+expected_wall_time: up to35minutes planning allowance; measured cap8-equivalent training17.6minutes
+  excludes validation/evaluation

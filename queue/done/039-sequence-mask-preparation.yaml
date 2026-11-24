@@ -1,0 +1,7 @@
+task: sequence_recovery
+config: configs/sequence_mask_prepare.yaml
+owner: Sohail Haresh Gidwani
+purpose: 'Padding-only auxiliary comparison: both64-unique-example overfit gates then
+  fresh20+500MPS calibration; no held-out predictions'
+expected_wall_time: up to10minutes planning allowance; actual measured calibration
+  required before any pilot

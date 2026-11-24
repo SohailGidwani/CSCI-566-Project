@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 111, in run_pending
+    (execute or execute_task)(req['task'], config, run, member)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/run_queue.py", line 15, in execute_task
+    return run_sequence(config, run, member)
+  File "/Users/sohail/Documents/CSCI-566-Project/src/sequence_diagnostic.py", line 267, in run_sequence
+    raise RuntimeError(f'{condition} sequence overfit failed; all calibration blocked')
+RuntimeError: parallel sequence overfit failed; all calibration blocked

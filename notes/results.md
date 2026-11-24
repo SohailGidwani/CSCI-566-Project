@@ -280,3 +280,32 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
   - final ID1–4 per-depth cap8: k1=22/100 (accuracy=0.22), k2=16/100 (accuracy=0.16), k3=20/100 (accuracy=0.2), k4=15/100 (accuracy=0.15).
   - final pseudo-OOD5–6 per-depth cap8: k5=12/100 (accuracy=0.12), k6=10/100 (accuracy=0.1).
 - Interpretation: near-perfect final training fit with low held-out accuracy; selected and final checkpoints fail reliable composition. Even depth1fails in this fresh mixed-depth setting. One seed/budget, supplied binding, known visible depth1cue, reused tuning data and six prior unit-fixture exposures limit claims. No operator-compute advantage, mathematical lower bound, trained-halting or OOD7–12 result.
+
+- Auxiliary pilot preparation / training-only [20261121-195049-c184a026](runs/20261121-195049-c184a026.md): phase=preflight, CPU, heldout_predictions=0, wall_seconds=0.2569649580400437, peak_process_rss_mb=225.171875. Mechanical evidence only; no ID/pseudo-OOD/OOD model accuracy measured.
+
+- Auxiliary pilot preparation / training-only [20261121-195105-d104f834](runs/20261121-195105-d104f834.md): phase=smoke, CPU, heldout_predictions=0, wall_seconds=7.1999618749832734, peak_process_rss_mb=762.671875. Mechanical evidence only; no ID/pseudo-OOD/OOD model accuracy measured.
+
+- Auxiliary pilot preparation / training-only [20261121-195422-885e9313](runs/20261121-195422-885e9313.md), MPS/FP32/seed566: FAILED64-example overfit gate. S3steps=1500, horizon=4, unique_examples=64, train_accuracy=0.21875, correct_by_loop=[11, 14, 11, 14], wall_seconds=54.26594804204069, peak_process_rss_mb=467.3125. Latin not started; neither calibration nor pilot ran. No ID/pseudo-OOD/OOD accuracy.
+- Cached training analysis [20261121-195703-a69d6748](runs/20261121-195703-a69d6748.md), source038: correct=14/64, prediction_counts=[7, 0, 0, 0, 0, 57], training-majority baseline accuracy=0.21875. By length examples/correct={'1': {'correct': 1, 'examples': 6}, '2': {'correct': 6, 'examples': 18}, '3': {'correct': 2, 'examples': 20}, '4': {'correct': 5, 'examples': 20}}. Zero model executions/new predictions; confirms concentration in two predicted classes, not a causal explanation.
+
+- Auxiliary pilot preparation / training-only [20261124-120424-d908daf9](runs/20261124-120424-d908daf9.md): masked phase=preflight, device=cpu, heldout_predictions=0, wall_seconds=0.3909059170400724, peak_process_rss_mb=227.171875. CPU mechanical evidence only; no ID/pseudo-OOD/OOD learning measured.
+
+- Auxiliary pilot preparation / training-only [20261124-120442-30005b7e](runs/20261124-120442-30005b7e.md): masked phase=smoke, device=cpu, heldout_predictions=0, wall_seconds=7.249371625017375, peak_process_rss_mb=758.359375. CPU mechanical evidence only; no ID/pseudo-OOD/OOD learning measured.
+
+- Auxiliary pilot preparation / training-only [20261124-121455-5cfff76c](runs/20261124-121455-5cfff76c.md), MPS/FP32/seed566: both maskedoperators64/64after100updates,horizon4,265863parameters/operator. Fresh calibration20warmups+500measured each: S3seconds_per_step=0.06605679533467627, Latinseconds_per_step=0.0655916212494485. Totalwall_seconds=77.31729116593488, peak_process_rss_mb=577.9375. No held-out predictions; no learning/generalization/halting claim from preparation.
+
+- Auxiliary pilot integration / TRAINING-only fixture [20261124-122524-01c64940](runs/20261124-122524-01c64940.md): CPU,24updates/operator,width32; no confirmation predictions. Wall_seconds=4.686809457954951, peak_process_rss_mb=576.734375. Selection/proxy-shaped fixture rows are training strings, not held-out results. This is plumbing evidence only.
+
+## 040 · masked sequence solver pilot (failed continuation gate)
+- Source [20261124-122911-08e5cf20](runs/20261124-122911-08e5cf20.md), verified by cached-array analysis [20261124-124217-b202d41c](runs/20261124-124217-b202d41c.md). MPS/FP32/seed566,265863parameters/operator,8000updates/check250, fresh matched initialization/sampled horizons. Training1050unique/3456presentations; IDselection252(36length3/216length4). Confirmation untouched.
+- parallel: selected_step=500, selected_macro_CE=1.4843388795852661, learning_gate=False, opportunity_gate=False.
+  - selected: train8=0.4114285714285714, IDselection8=0.3134920634920635(79/252), IDselection16=0.27380952380952384, training-selectedconstant_IDselection=0.12301587301587301. By-length IDselection8correct={'3': 14, '4': 65}; train8={'1': 1.0, '2': 1.0, '3': 0.6597222222222222, '4': 0.3414351851851852}.
+  - selected pilot-only pseudo-OOD5/6accuracy8(tuningdata)={'5': 0.25, '6': 0.2}.
+  - final: train8=0.8685714285714285, IDselection8=0.46825396825396826(118/252), IDselection16=0.4126984126984127, training-selectedconstant_IDselection=0.12301587301587301. By-length IDselection8correct={'3': 24, '4': 94}; train8={'1': 1.0, '2': 1.0, '3': 1.0, '4': 0.8402777777777778}.
+  - final pilot-only pseudo-OOD5/6accuracy8(tuningdata)={'5': 0.25, '6': 0.23}.
+- sequential: selected_step=250, selected_macro_CE=1.9097012281417847, learning_gate=False, opportunity_gate=False.
+  - selected: train8=0.2019047619047619, IDselection8=0.1626984126984127(41/252), IDselection16=0.15873015873015872, training-selectedconstant_IDselection=0.1746031746031746. By-length IDselection8correct={'3': 4, '4': 37}; train8={'1': 1.0, '2': 0.5, '3': 0.2361111111111111, '4': 0.17824074074074073}.
+  - selected pilot-only pseudo-OOD5/6accuracy8(tuningdata)={'5': 0.22, '6': 0.17}.
+  - final: train8=0.6247619047619047, IDselection8=0.0873015873015873(22/252), IDselection16=0.09126984126984126, training-selectedconstant_IDselection=0.1746031746031746. By-length IDselection8correct={'3': 3, '4': 19}; train8={'1': 1.0, '2': 0.9722222222222222, '3': 0.9861111111111112, '4': 0.5474537037037037}.
+  - final pilot-only pseudo-OOD5/6accuracy8(tuningdata)={'5': 0.19, '6': 0.17}.
+- Actual total wall_seconds=706.6096747500123, peak_process_rss_mb=620.4375. Candidate gate=False; no trained stopping or executed early-exit compute. Cached verification had zero model executions/new predictions.

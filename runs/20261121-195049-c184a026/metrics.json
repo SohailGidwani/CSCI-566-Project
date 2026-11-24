@@ -1,0 +1,55 @@
+{
+  "bank_identity": "4c76f5b876870413859b96029933067ef04bf82a86acda50177f4901e3af8cbd",
+  "bank_sha256": "2f5cfa6d994d860f248630b82f65d16b3e1b1968f8ebaec65a64dc8c14de62b0",
+  "experiment": "sequence-fold-v1",
+  "gate_passed": true,
+  "graph_learning_gate_cleared": false,
+  "heldout_predictions": 0,
+  "length_counts": {
+    "confirmation": {
+      "3": 36,
+      "4": 216
+    },
+    "pseudo_ood": {
+      "5": 100,
+      "6": 100
+    },
+    "selection": {
+      "3": 36,
+      "4": 216
+    },
+    "train": {
+      "1": 6,
+      "2": 36,
+      "3": 144,
+      "4": 864
+    }
+  },
+  "length_visible": true,
+  "lookup_lengths": [
+    1,
+    2
+  ],
+  "manifest_sha256": "8e0158fcf446957e797f123a25de26650c80e16c8a26e437416089530ea833b4",
+  "model_executions": 0,
+  "optimizer_steps": 0,
+  "phase": "preflight",
+  "preparation_gate_passed": false,
+  "selection_lengths": [
+    3,
+    4
+  ],
+  "split": "training_only",
+  "stage": "auxiliary_pilot",
+  "tables": {
+    "parallel": "9320a6d547203efde64f00463214d8607ceb06c73c84642a85d22913702e89df",
+    "sequential": "ecfe4a4f1bf3db30694252c1d21a8eed31981f4686c55e64dae0f137f23aad83"
+  },
+  "task": "ordered relation sequence; no graph",
+  "unique_counts": {
+    "confirmation": 252,
+    "pseudo_ood": 200,
+    "selection": 252,
+    "train": 1050
+  }
+}

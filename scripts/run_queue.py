@@ -10,6 +10,15 @@ from src.runtime import LEAD, ROOT, Run, load_config
 
 
 def execute_task(task, config, run, member):
+    if task == 'sequence_pilot':
+        from src.sequence_pilot import run_pilot
+        return run_pilot(config, run, member)
+    if task == 'sequence_recovery':
+        from src.sequence_recovery import run_recovery
+        return run_recovery(config, run, member)
+    if task == 'sequence_diagnostic':
+        from src.sequence_diagnostic import run_sequence
+        return run_sequence(config, run, member)
     if task == 'composition_pilot':
         from src.composition_pilot import run_pilot
         return run_pilot(config, run, member)
@@ -94,7 +103,7 @@ def run_pending(root=ROOT, member=LEAD, limit=None, execute=None):
                         raise ValueError('All request fields must be nonempty strings')
                     run.record.update(purpose=req['purpose'], owner=req['owner'],
                                       ran_by=f'ran by Sohail for {req["owner"]}' if member == LEAD else f'ran by {member} for {req["owner"]}')
-                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic', 'binding_ablation', 'serialization', 'query_swap', 'multi_query', 'readout', 'structured', 'structured_pilot', 'structured_confirmation', 'structured_composition', 'composition_pilot']:
+                    if req['task'] not in ['smoke', 'audit', 'overfit', 'calibrate', 'latency', 'pilot', 'diagnose_solver', 'retrieval', 'binding', 'arithmetic', 'binding_ablation', 'serialization', 'query_swap', 'multi_query', 'readout', 'structured', 'structured_pilot', 'structured_confirmation', 'structured_composition', 'composition_pilot', 'sequence_diagnostic', 'sequence_recovery', 'sequence_pilot']:
                         raise ValueError('Unknown task; arbitrary commands are forbidden')
                     path = (ROOT/req['config']).resolve()
                     if not path.is_relative_to(ROOT/'configs'):

@@ -103,3 +103,23 @@
 - 20261120-115929-a814cb92: ignored bank/checkpoints/traces/source snapshot; destination `CSCI-566-Structure-Compute/artifacts/20261120-115929-a814cb92/`; pending manual upload. Small configs/metrics/run note retained; no upload claim.
 
 - 20261120-121102-80d334cb: ignored bank.pt,checkpoints/,traces/,source/; destination `CSCI-566-Structure-Compute/artifacts/20261120-121102-80d334cb/`; pending manual upload, not verified. Keep all selected/final checkpoints and twelve raw traces, including failed-learning evidence.
+
+- 20261121-195049-c184a026: sequence bank.pt, manifest.jsonl, source snapshot and (smoke) checkpoints/traces await manual upload to `CSCI-566-Structure-Compute/artifacts/20261121-195049-c184a026/`. Upload not verified; small summaries/configs/run note stay in Git.
+
+- 20261121-195105-d104f834: sequence bank.pt, manifest.jsonl, source snapshot and (smoke) checkpoints/traces await manual upload to `CSCI-566-Structure-Compute/artifacts/20261121-195105-d104f834/`. Upload not verified; small summaries/configs/run note stay in Git.
+
+- 20261121-195422-885e9313: preserve failed038checkpoint/history/rawtrace/bank and source snapshot where present. Manual Drive destination `CSCI-566-Structure-Compute/artifacts/20261121-195422-885e9313/`; upload unverified. Small metrics/config/environment/notes and cached-analysis script stay in Git.
+
+- 20261121-195703-a69d6748: preserve failed038checkpoint/history/rawtrace/bank and source snapshot where present. Manual Drive destination `CSCI-566-Structure-Compute/artifacts/20261121-195703-a69d6748/`; upload unverified. Small metrics/config/environment/notes and cached-analysis script stay in Git.
+
+- 20261124-120424-d908daf9: ignored bank.pt, manifest.jsonl, source/ and (smoke) checkpoints/traces await manual upload to `CSCI-566-Structure-Compute/artifacts/20261124-120424-d908daf9/`. Upload unverified. Preserve all files; small configs/environment/metrics/run notes stay in Git.
+
+- 20261124-120442-30005b7e: ignored bank.pt, manifest.jsonl, source/ and (smoke) checkpoints/traces await manual upload to `CSCI-566-Structure-Compute/artifacts/20261124-120442-30005b7e/`. Upload unverified. Preserve all files; small configs/environment/metrics/run notes stay in Git.
+
+- 20261124-121455-5cfff76c: preserve bank/manifest, fourcheckpoints, tinyfitrawtraces/histories and sourcearchive. ManualDrive destination `CSCI-566-Structure-Compute/artifacts/20261124-121455-5cfff76c/`; upload unverified. Keep smallmetrics/config/environment/request/phaseconfigs/run note inGit.
+
+- 20261124-122524-01c64940: masked-pilot CPU fixturebank, fourselected/finalCPs, twelve16looptraces, twohistories and sourcearchive await manualupload to `CSCI-566-Structure-Compute/artifacts/20261124-122524-01c64940/`. Upload unverified; smallsummary/config/environment/run note retained inGit.
+
+- 20261124-122911-08e5cf20: preserve original bank, allselected/finalCPs/rawtraces/histories/sourcearchive wherepresent; cachedverification includesanalysis.py. ManualDrive destination `CSCI-566-Structure-Compute/artifacts/20261124-122911-08e5cf20/`; upload unverified. Smallmetrics/config/environment/request/runnotes remainGiteligible.
+
+- 20261124-124217-b202d41c: preserve original bank, allselected/finalCPs/rawtraces/histories/sourcearchive wherepresent; cachedverification includesanalysis.py. ManualDrive destination `CSCI-566-Structure-Compute/artifacts/20261124-124217-b202d41c/`; upload unverified. Smallmetrics/config/environment/request/runnotes remainGiteligible.
