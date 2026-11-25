@@ -31,16 +31,16 @@ LEFT 5.5 in wide (x 0.35–5.85)       │ RIGHT 9.4 in wide (x 6.25–15.65)
 Question text (≤ 25 words, 22pt)     │ Headline line (≤ 6 words, 24pt bold)
   y 1.45–3.2                         │ overview_graph_result 9.4 × 4.6 in   y 1.95–6.55
 operator_example 5.5 × 4.2 in        │ Caption (2 lines, 20pt)              y 6.6–7.35
-  y 3.25–7.45                        │
+  y 3.15–7.35                        │
 ──────────────────────────────────────────────────────────────────────────────────
-model_sketch 8.0 × 2.4 in            │ Callout + takeaway + limits (≤ 35 words, 22pt)
-  x 0.35–8.35, y 7.5–9.9             │   x 8.75–15.65, y 7.55–9.85
+model_sketch 8.0 × 2.6 in            │ Callout + takeaway + limits (≤ 35 words, 22pt)
+  x 0.35–8.35, y 7.4–10.0            │   x 8.75–15.65, y 7.5–9.8
 ```
 
 - A scratch fit-check placed the three overview assets and the wording below at these sizes. Everything fit inside the 16 × 10 page. That check is not the poster; it only confirms the numbers add up.
 - **Word budget: about 95 words of body text**, not the earlier 150–200. At 22 pt, a 5.5-inch column holds about 6 words per line. If you add anything, remove something.
 - White background, dark type, thin separators. Blue = S3, orange = Latin, matching the charts. No cards, gradients or report paragraphs.
-- Insert overview assets at **100%** (PDF or SVG); never shrink them. Chart text is ≥ 20 pt and diagram text ≥ 18 pt in canvas points.
+- Insert overview assets at **100%** (PDF or SVG); never shrink them. Chart text is ≥ 20 pt and diagram text ≥ 18 pt in canvas points. Each asset keeps ≥ 0.12 in of white space around its text, so assets can sit edge to edge.
 
 ## Overview assets (poster/overview/)
 
@@ -50,7 +50,7 @@ Built by `python3 -m scripts.poster_assets`, verified by `--check`. They live ou
 |---|---|---|
 | `overview_graph_result` | 9.4 × 4.6 in | Run 037 values with the same 28 source pointers as gallery Figure 01. No built-in title or footnote: the poster caption carries them. Whole-percent labels (exact values in `evidence.csv`). Includes the constant-class baseline. |
 | `operator_example` | 5.5 × 4.2 in | Hand-specified schematic, computed from the frozen v3 tables. Gold = left fold (1·2)·4: S3 = 3, Latin = 4. Regrouped 1·(2·4): S3 still 3, Latin becomes 5. Shows associativity concretely. Labeled illustrative; the gold path is never a model input. |
-| `model_sketch` | 8.0 × 2.4 in | The **structured** model behind runs 033/034/037: 32 edge records + 1 query record with supplied endpoint-match flags → one shared Transformer layer, looped with input re-injection → query state → 6 classes. "Learned stopping: not trained." |
+| `model_sketch` | 8.0 × 2.6 in | The **structured** model behind runs 033/034/037: 32 edge records + 1 query record with supplied endpoint-match flags → one shared Transformer layer, looped with input re-injection → query state → 6 classes. "Learned stopping: not trained." |
 
 Use the midterm's `report/figures/architecture.svg` only on a supporting page, labeled as the **original atomic 100-token model**. It is not the Figure 01 model.
 

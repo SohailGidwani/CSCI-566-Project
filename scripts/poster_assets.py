@@ -21,20 +21,22 @@ from src.runtime import ROOT,LEAD,Run,write_json
 
 CHART_MIN_PT=20
 DIAGRAM_MIN_PT=18
+# Text must stay this far from the page edge: Linux CI (matplotlib 3.11) renders text slightly larger than macOS.
+EDGE_MARGIN_IN=.12
 CHART_NAME='overview_graph_result'
 STYLE={'font.family':'DejaVu Sans','font.size':20,'pdf.fonttype':42,'svg.fonttype':'none',
     'axes.labelcolor':INK,'text.color':INK,'axes.edgecolor':GRAY}
 
 
 def require_min_font(fig,name,minimum):
-    """Reject any visible text below the overview minimum, and any text outside the page."""
-    fig.canvas.draw();renderer=fig.canvas.get_renderer();bounds=fig.bbox
+    """Reject visible text below the overview minimum, or closer than EDGE_MARGIN_IN to the page edge."""
+    fig.canvas.draw();renderer=fig.canvas.get_renderer();bounds=fig.bbox;margin=EDGE_MARGIN_IN*fig.dpi
     for text in fig.findobj(match=matplotlib.text.Text):
         if not (text.get_visible() and text.get_text()):continue
         if text.get_fontsize()<minimum:raise ValueError(f'Text in {name} is smaller than {minimum} pt: {text.get_text()!r}')
         box=text.get_window_extent(renderer)
-        if box.x0< -1 or box.y0< -1 or box.x1>bounds.width+1 or box.y1>bounds.height+1:
-            raise ValueError(f'Clipped text in {name}: {text.get_text()!r}')
+        if box.x0<margin or box.y0<margin or box.x1>bounds.width-margin or box.y1>bounds.height-margin:
+            raise ValueError(f'Text in {name} is within {EDGE_MARGIN_IN} in from the page edge: {text.get_text()!r}')
 
 
 def export(fig,name,out,minimum):
@@ -55,8 +57,8 @@ def overview_chart(e,out):
             train.append(e.accuracy(CHART_NAME,f'{condition} {role} train','graph',a+('loops','8','accuracy'),a+('loops','8','correct'),a+('examples',)))
             valid.append(e.accuracy(CHART_NAME,f'{condition} {role} validation','graph',b+('loops','8','accuracy'),b+('loops','8','correct'),b+('examples',)))
             base.append(e.number(CHART_NAME,f'{condition} {role} training-majority accuracy','graph',b+('constant_accuracy',)))
-    fig,ax=plt.subplots(figsize=(9.4,4.6))
-    fig.subplots_adjust(left=.13,right=.99,bottom=.18,top=.79)
+    fig,ax=plt.subplots(figsize=(9.4,4.6),layout='constrained')
+    fig.get_layout_engine().set(w_pad=.18,h_pad=.18)
     ax.spines[['top','right']].set_visible(False);ax.spines[['left','bottom']].set_color(GRAY)
     ax.grid(axis='y',color='#DDDFE1',linewidth=.8);ax.set_axisbelow(True)
     x=np.arange(4);width=.36
@@ -71,8 +73,8 @@ def overview_chart(e,out):
     ax.tick_params(labelsize=22,color=GRAY,length=0,pad=8)
     ax.set_ylim(0,112);ax.set_yticks([0,25,50,75,100]);ax.set_ylabel('Accuracy (%)',fontsize=22)
     handles,labels=ax.get_legend_handles_labels();order=[labels.index(x) for x in ('Training','Held-out ID validation','Constant-class baseline')]
-    ax.legend([handles[i] for i in order],[labels[i] for i in order],loc='lower left',bbox_to_anchor=(-.02,1.0),ncol=2,frameon=False,fontsize=CHART_MIN_PT,
-        handlelength=1.6,columnspacing=1.2,borderaxespad=.2)
+    fig.legend([handles[i] for i in order],[labels[i] for i in order],loc='outside upper left',ncol=2,frameon=False,fontsize=CHART_MIN_PT,
+        handlelength=1.6,columnspacing=1.2)
     return export(fig,CHART_NAME,out,CHART_MIN_PT)
 
 
@@ -91,7 +93,7 @@ def operator_example(out):
     v=operator_example_values()
     fig,ax=plt.subplots(figsize=(5.5,4.2));fig.subplots_adjust(0,0,1,1)
     ax.set(xlim=(0,5.5),ylim=(0,4.2));ax.axis('off')
-    pos={'s':(.42,3.3),'a':(1.97,3.3),'b':(3.52,3.3),'t':(5.07,3.3),'u':(1.97,2.45),'v':(3.52,2.45)}
+    pos={'s':(.45,3.25),'a':(1.98,3.25),'b':(3.51,3.25),'t':(5.04,3.25),'u':(1.98,2.42),'v':(3.51,2.42)}
     for start,end,label,main in (('s','a',1,True),('a','b',2,True),('b','t',4,True),('s','u',5,False),('u','v',0,False)):
         p,q=pos[start],pos[end]
         ax.add_patch(FancyArrowPatch(p,q,arrowstyle='-|>',mutation_scale=20,shrinkA=20,shrinkB=20,
@@ -102,35 +104,35 @@ def operator_example(out):
     for node,(x,y) in pos.items():
         ax.add_patch(Circle((x,y),.27,facecolor='white',edgecolor=INK,linewidth=1.6))
         ax.text(x,y,node,ha='center',va='center',fontsize=22)
-    ax.text(2.75,4.0,'Query: relation from s to t?',ha='center',va='center',fontsize=DIAGRAM_MIN_PT)
+    ax.text(2.75,3.93,'Query: relation from s to t?',ha='center',va='center',fontsize=DIAGRAM_MIN_PT)
     rows=(('S3',BLUE,v['parallel'],'same'),('Latin',ORANGE,v['sequential'],'differs'))
-    for x,label in ((.08,'Rule'),(1.0,'(1·2)·4 gold'),(2.85,'1·(2·4)')):ax.text(x,1.78,label,fontsize=DIAGRAM_MIN_PT,color=GRAY,va='center')
-    for y,(name,color,r,verdict) in zip((1.35,.95),rows):
-        ax.text(.08,y,name,fontsize=20,fontweight='bold',color=color,va='center')
+    for x,label in ((.16,'Rule'),(1.0,'(1·2)·4 gold'),(2.85,'1·(2·4)')):ax.text(x,1.82,label,fontsize=DIAGRAM_MIN_PT,color=GRAY,va='center')
+    for y,(name,color,r,verdict) in zip((1.42,1.04),rows):
+        ax.text(.16,y,name,fontsize=20,fontweight='bold',color=color,va='center')
         ax.text(1.0,y,f'= {r["left"]}',fontsize=20,va='center')
         ax.text(2.85,y,f'= {r["right"]}',fontsize=20,va='center')
         ax.text(4.1,y,verdict,fontsize=20,color=color,va='center',fontweight='bold')
-    ax.text(.08,.02,'Illustrative only. Gold path highlighted\nfor explanation; never a model input.',fontsize=DIAGRAM_MIN_PT,color=GRAY,va='bottom',linespacing=1.15)
+    ax.text(.16,.16,'Illustrative only. Gold path highlighted\nfor explanation; never a model input.',fontsize=DIAGRAM_MIN_PT,color=GRAY,va='bottom',linespacing=1.15)
     result=export(fig,'operator_example',out,DIAGRAM_MIN_PT);result['values']=v
     result['table_sha256']={name:table_hash(TABLES[name]) for name in ('parallel','sequential')};return result
 
 
 def model_sketch(out):
-    fig,ax=plt.subplots(figsize=(8.0,2.4));fig.subplots_adjust(0,0,1,1)
-    ax.set(xlim=(0,8.0),ylim=(0,2.4));ax.axis('off')
+    fig,ax=plt.subplots(figsize=(8.0,2.6));fig.subplots_adjust(0,0,1,1)
+    ax.set(xlim=(0,8.0),ylim=(0,2.6));ax.axis('off')
     def box(x,y,w,h,lines):
         ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.08',linewidth=1.8,edgecolor=INK,facecolor='white'))
         ax.text(x+w/2,y+h/2,lines,ha='center',va='center',fontsize=20,color=INK,linespacing=1.2)
     def arrow(p,q,**kw):ax.add_patch(FancyArrowPatch(p,q,arrowstyle='-|>',mutation_scale=20,linewidth=2.2,color=INK,**kw))
-    def note(x,lines,**kw):ax.text(x,.48,lines,ha='center',va='center',fontsize=DIAGRAM_MIN_PT,color=GRAY,linespacing=1.15,**kw)
-    box(.04,1.35,2.7,1.0,'32 edge records\n+ 1 query record')
-    box(3.1,1.35,2.7,1.0,'Shared\nTransformer layer')
-    box(6.16,1.35,1.8,1.0,'Query state\n→ 6 classes')
-    arrow((2.76,1.85),(3.08,1.85));arrow((5.82,1.85),(6.14,1.85))
-    arrow((3.85,1.33),(5.05,1.33),connectionstyle='arc3,rad=.6')
-    note(1.39,'endpoint-match\nflags supplied\n(binding given)')
-    note(4.45,'same weights;\ninput re-injected\nevery loop')
-    note(7.06,'learned\nstopping:\nnot trained',style='italic')
+    def note(x,lines,**kw):ax.text(x,.64,lines,ha='center',va='center',fontsize=DIAGRAM_MIN_PT,color=GRAY,linespacing=1.15,**kw)
+    box(.14,1.48,2.6,1.0,'32 edge records\n+ 1 query record')
+    box(3.08,1.48,2.6,1.0,'Shared\nTransformer layer')
+    box(6.02,1.48,1.8,1.0,'Query state\n→ 6 classes')
+    arrow((2.76,1.98),(3.06,1.98));arrow((5.70,1.98),(6.0,1.98))
+    arrow((3.78,1.46),(4.98,1.46),connectionstyle='arc3,rad=.6')
+    note(1.44,'endpoint-match\nflags supplied\n(binding given)')
+    note(4.38,'same weights;\ninput re-injected\nevery loop')
+    note(6.92,'learned\nstopping:\nnot trained',style='italic')
     return export(fig,'model_sketch',out,DIAGRAM_MIN_PT)
 
 
@@ -193,7 +195,7 @@ Hand-specified schematic, not a generated puzzle or a measured result. Values co
 3 under either grouping (associative); the Latin rule gives 4 versus 5. This shows non-associativity; it is not a loop
 lower bound.
 
-## model_sketch (8.0 x 2.4 in)
+## model_sketch (8.0 x 2.6 in)
 The structured model behind run 037 (and 033/034): 32 edge records plus one query record, with four supplied
 endpoint-match flags per edge, one shared Transformer layer repeated with the encoded input re-injected and no
 loop-index embedding, and a six-class readout from the query state. Learned stopping was never trained. The original

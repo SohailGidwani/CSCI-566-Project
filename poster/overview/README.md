@@ -19,7 +19,7 @@ Hand-specified schematic, not a generated puzzle or a measured result. Values co
 3 under either grouping (associative); the Latin rule gives 4 versus 5. This shows non-associativity; it is not a loop
 lower bound.
 
-## model_sketch (8.0 x 2.4 in)
+## model_sketch (8.0 x 2.6 in)
 The structured model behind run 037 (and 033/034): 32 edge records plus one query record, with four supplied
 endpoint-match flags per edge, one shared Transformer layer repeated with the encoded input re-injected and no
 loop-index embedding, and a six-class readout from the query state. Learned stopping was never trained. The original

@@ -27,6 +27,17 @@ class PosterAssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'smaller than'):require_min_font(fig,'fixture',18)
         plt.close(fig)
 
+    def test_text_near_page_edge_is_rejected(self):
+        # CI renders text slightly larger than macOS; text must keep a safety margin, not merely fit.
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        from scripts.poster_assets import EDGE_MARGIN_IN,require_min_font
+        fig=plt.figure(figsize=(4,3))
+        fig.text(.5,(EDGE_MARGIN_IN/2)/3,'near the bottom edge',fontsize=20,ha='center',va='bottom')
+        with self.assertRaisesRegex(ValueError,'from the page edge'):require_min_font(fig,'fixture',18)
+        plt.close(fig)
+
     def test_overview_chart_binds_same_values_as_figure_01_and_check_detects_tampering(self):
         from scripts.poster_assets import build_assets,check
         with tempfile.TemporaryDirectory() as tmp:
