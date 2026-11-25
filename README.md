@@ -26,7 +26,7 @@ The main graph result above is [structured pilot 037](notes/runs/20261120-121102
 
 [Auxiliary masked-sequence pilot 040](notes/runs/20261124-122911-08e5cf20.md) selected S3/Latin checkpoints at updates 500/250 by minimum equal-length macro cross-entropy. Cap-8 ID selection accuracy was **31.35% / 16.27%** on 252 unseen strings at lengths 3–4. Both learning and stopping-opportunity gates failed. These are ordered-relation inputs, not graph results; selected and final roles remain separate. No confirmation or halting phase was activated.
 
-The [offline figure gallery](poster/figures/index.html) contains ten separate charts, with [captions and vector exports](poster/figures/README.md), [numeric source pointers](poster/figures/evidence.csv) and [source hashes](poster/figures/source_manifest.json). It also covers query sensitivity, the matched padding-mask tiny-fit intervention, per-length/per-loop accuracy and the structured-input depth audit. No model is executed to build these figures:
+Poster-sized versions of the main chart, the worked example and the structured-model sketch are in [poster/overview](poster/overview/README.md). The [offline figure gallery](poster/figures/index.html) contains ten separate charts, with [captions and vector exports](poster/figures/README.md), [numeric source pointers](poster/figures/evidence.csv) and [source hashes](poster/figures/source_manifest.json). It also covers query sensitivity, the matched padding-mask tiny-fit intervention, per-length/per-loop accuracy and the structured-input depth audit. No model is executed to build these figures:
 
 ```sh
 python3 -m scripts.final_figures

@@ -2,7 +2,7 @@
 
 Working outline, not submission-ready. Sohail Haresh Gidwani via Codex, updated November 24. Accountable team review of sources, wording and contributions remains pending. The submitted midterm and appeal artifacts remain unchanged.
 
-Presentation assets: [ten separate measured figures](../poster/figures/README.md), [offline gallery](../poster/figures/index.html), [source pointers](../poster/figures/evidence.csv), [poster assembly plan](poster-plan.md). Sohail will assemble the poster himself. Slot confirmed: November 30, 6–7 PM Pacific. The November 23 clinic passed without team feedback; TA scope guidance is still pending. These delivered figures replace the “to prepare” status below, not the scientific limits.
+Presentation assets: [ten separate measured figures](../poster/figures/README.md), [offline gallery](../poster/figures/index.html), [source pointers](../poster/figures/evidence.csv), [poster assembly plan](poster-plan.md). Sohail will assemble the poster himself. Slot confirmed: November 30, 6–7 PM Pacific. The November 23 clinic passed without team feedback; TA scope guidance is still pending. These delivered figures replace the “to prepare” status below, not the scientific limits. November 25: [poster-sized overview assets](../poster/overview/README.md) added. Poster wording now states that the 034 retrieval model (from 033) trained on depth one only, separate from 037.
 
 ## Scientific question and present answer
 - Question: does learned recurrent computation respond differently to parallel-friendly and sequential-favoring composition on matched graphs?

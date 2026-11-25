@@ -1,0 +1,13 @@
+{
+  "asset_count": 3,
+  "evidence_values": 28,
+  "model_executions": 0,
+  "new_model_predictions": 0,
+  "output_manifest": "poster/overview/source_manifest.json",
+  "output_manifest_sha256": "b1c7484cb023391e3378a72fa3228f6b28a54b4094944c427e2c7931cc645a71",
+  "source_files": {
+    "notes/runs/20261120-121102-80d334cb.md": "5fa5a788e3fb2db1c208d49a7f0387a6f8e00c8024d8f55031c17f004b35a109",
+    "runs/20261120-121102-80d334cb/metrics.json": "1954f80906e641a33787203ea5733b76d25ae5053bc7c32a642a804514326d7e",
+    "runs/20261120-121102-80d334cb/run.json": "6f3b1b487d69a4ed4d2cf2ac7864957edb3697bb52286ffaebe503a58db552c7"
+  }
+}

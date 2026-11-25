@@ -12,7 +12,7 @@ Source: Professor Yue Zhao’s Piazza announcement pasted by Sohail on November2
 - Previously approved DEN arrangements remain valid; exceptional difficulties go privately to course staff.
 
 ## Team direction and remaining choices
-- Sohail prefers digital. No poster artifact generated yet. Sohail expects to use his MacBook unless staff provide a projector/display. Design for the MacBook as the baseline; no projector/display is promised in the announcement. Final canvas/typography will follow actual display, with a group-distance readability check.
+- Sohail prefers digital. No poster artifact generated yet. Sohail expects to use his MacBook unless staff provide a projector/display. Design for the MacBook as the baseline; no projector/display is promised in the announcement. **Display confirmed November 25: 14-inch MacBook Pro (M4 Pro), 3024 × 1964, about 11.9 in wide.** Canvas and type sizes are in [poster-plan.md](poster-plan.md); the group-distance readability check is still pending.
 - Recommended deliverables: one concise landscape poster as a scalable offline PDF, plus separate enlarged source-bound figures and an optional short recorded/cached demonstration for discussion. A supporting demo is our proposal; the pasted announcement does not specify a mandatory demo submission.
 - Content priority: project question; one concrete graph/operator example; recurrent architecture; few strongest verified findings; limitations/conclusion. Keep supplied-binding retrieval success separate from mixed-depth composition failure. Original operator-dependent compute question remains unresolved.
 - Avoid a dense report shrunk to a screen. Main poster must itself remain readable; zoomable backups supplement rather than replace that requirement.
