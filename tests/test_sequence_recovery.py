@@ -91,9 +91,13 @@ class RecoveryTests(unittest.TestCase):
 
     def test_first_or_second_failed_overfit_blocks_every_calibration(self):
         from src.sequence_recovery import run_recovery
+        from src.models.masked_sequence import MaskedSequenceTransformer
         c=load_config(ROOT/'configs/sequence_mask_prepare.yaml');bank=build_bank()
+        # The gate fixture must not require the Mac-specific production initialization.
+        def fixture_model(config,device):
+            return MaskedSequenceTransformer(32,4,128,0.).to(device)
         for results in ([{'train_accuracy':.5}],[{'train_accuracy':1.},{'train_accuracy':.5}]):
-            with self.subTest(results=results),tempfile.TemporaryDirectory() as tmp,patch('src.sequence_recovery.require_training_machine'),patch('src.sequence_recovery.preparation_inputs',return_value=bank),patch('src.sequence_recovery.select_device',return_value=torch.device('cpu')),patch('src.sequence_recovery.fit_tiny',side_effect=results) as fit,patch('src.sequence_recovery.calibrate_arm') as cal:
+            with self.subTest(results=results),tempfile.TemporaryDirectory() as tmp,patch('src.sequence_recovery.require_training_machine'),patch('src.sequence_recovery.preparation_inputs',return_value=bank),patch('src.sequence_recovery.model_for',side_effect=fixture_model),patch('src.sequence_recovery.select_device',return_value=torch.device('cpu')),patch('src.sequence_recovery.fit_tiny',side_effect=results) as fit,patch('src.sequence_recovery.calibrate_arm') as cal:
                 with self.assertRaisesRegex(RuntimeError,'overfit'):
                     with Run(c,'failure',LEAD,'unittest',root=tmp) as run:run_recovery(c,run,LEAD)
                 cal.assert_not_called();self.assertEqual(fit.call_count,len(results))
@@ -114,3 +118,8 @@ class RecoveryTests(unittest.TestCase):
         c=load_config(ROOT/'configs/sequence_mask_prepare.yaml')
         with patch('src.sequence_recovery.require_training_machine'),patch('src.sequence_recovery.datetime',LateDate):
             with self.assertRaisesRegex(RuntimeError,'cutoff'):validate_config(c,LEAD)
+
+    def test_failure_gates_do_not_depend_on_historical_machine_initialization(self):
+        # CI can have a different native initialization hash; these fixtures test control flow only.
+        with patch('src.sequence_recovery.HISTORICAL_INITIAL','different-platform-initialization'):
+            self.test_first_or_second_failed_overfit_blocks_every_calibration()

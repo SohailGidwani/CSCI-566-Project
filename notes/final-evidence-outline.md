@@ -1,6 +1,8 @@
 # Final report and poster evidence outline
 
-Working outline, not submission-ready. Sohail Haresh Gidwani via Codex, updated November20. Accountable team review of sources, wording and contributions remains pending. The submitted midterm and appeal artifacts remain unchanged.
+Working outline, not submission-ready. Sohail Haresh Gidwani via Codex, updated November 24. Accountable team review of sources, wording and contributions remains pending. The submitted midterm and appeal artifacts remain unchanged.
+
+Presentation assets: [ten separate measured figures](../poster/figures/README.md), [offline gallery](../poster/figures/index.html), [source pointers](../poster/figures/evidence.csv), [poster assembly plan](poster-plan.md). Sohail will assemble the poster himself. Slot confirmed: November 30, 6–7 PM Pacific. The November 23 clinic passed without team feedback; TA scope guidance is still pending. These delivered figures replace the “to prepare” status below, not the scientific limits.
 
 ## Scientific question and present answer
 - Question: does learned recurrent computation respond differently to parallel-friendly and sequential-favoring composition on matched graphs?

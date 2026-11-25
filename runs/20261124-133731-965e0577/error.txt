@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/final_figures.py", line 293, in main
+    e=Evidence();figures=build_all(e,out);write_outputs(e,figures,out,run)
+                         ~~~~~~~~~^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/final_figures.py", line 182, in build_all
+    save(fig,name,'Checkpoint-selection loss','040selectionloss is the arithmetic mean of the mean cross-entropy at lengths3and4. Every250-updatecheck retained. SelectedS3step500/Latin250 shown as open circles; finalstep8000 has higherCE forbothoperators. This single-seed tuning curve has no test-set or cross-seed significance interpretation.',
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'S3macrovalidationCEhasitsminimumnearstep500andLatinnear250; latertrainingraisesloss,especiallyforLatin.',e,out,figures)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/final_figures.py", line 84, in save
+    raise ValueError(f'Clipped text in {name}: {text.get_text()}')
+ValueError: Clipped text in 06_sequence_validation_loss: 9000

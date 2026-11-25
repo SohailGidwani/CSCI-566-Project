@@ -6,11 +6,34 @@ Sohail Haresh Gidwani (lead), Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler D
 
 We study whether useful recurrent computation responds differently to parallel-friendly and sequential-favoring composition on matched graph inputs. The graph, query, relation labels and visible input length are paired across conditions; the answer-generating operator changes.
 
-**Current stage — November 5, 2026:** the controlled testbed, correctness checks, leakage audit, non-halting pilots and binding diagnostics are implemented. Pilots reveal strong training fit with poor held-out generalization. Learned halting and external validation remain gated future work. **Depths 7–12 stay sealed.**
+**Current stage — November 24, 2026:** the bounded graph and auxiliary sequence studies are closed after failed solver-learning gates. Explicit endpoint binding succeeded on fresh depth-one retrieval, but reliable composition learning remains unresolved. **No learned stopping policy was trained; the headline question is unanswered by our experiments. Depths 7–12 stay sealed.**
 
-[Midterm report (PDF)](report/midterm.pdf) · [Report sources and rebuild instructions](report/README.md) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Remaining plan](notes/midterm-plan.md)
+[Midterm report (PDF)](report/midterm.pdf) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Final evidence outline](notes/final-evidence-outline.md) · [Poster assembly plan](notes/poster-plan.md)
 
-Midterm deadline: **November 9, 2026, 11:59 pm Pacific**. The report covers progress, literature review, initial results and the updated plan, with explicit responses to the TA feedback on halting stability and benchmark extensions. The submission artifact is `report/midterm.pdf`.
+The submitted midterm is a historical snapshot; its figures and report sources remain unchanged. See [report reproduction](report/README.md). The current delivery work is the November 30 poster and final report.
+
+## Current findings and poster figures
+
+![In the supplied-binding graph pilot, final training accuracy is 99.00% for S3 and 97.83% for Latin, while ID validation remains 21.00% and 18.25%. Selected and final checkpoints are shown separately.](poster/figures/01_graph_generalization.png)
+
+The main graph result above is [structured pilot 037](notes/runs/20261120-121102-80d334cb.md): one seed, 1,200 training graphs and 400 ID validation graphs at depths 1–4, cap 8. It supplies endpoint-binding features, a declared change from the original atomic encoder. The full-depth input audit failed with a known depth-one cue. Selected-checkpoint learning gates failed for both operators; final checkpoints are descriptive.
+
+![Both depth-one queries were correct in all 400 fresh families in each of three views: original, renamed and reordered.](poster/figures/03_retrieval_confirmation.png)
+
+[Fresh confirmation 034](notes/runs/20261118-210158-b3642ee4.md) used the same 400 families across the three views (800 queries per view). It establishes depth-one retrieval with supplied binding, already perfect after one loop. It does not establish learned entity matching, composition or adaptive stopping.
+
+![The auxiliary ordered-sequence pilot shows selected and final training versus ID selection accuracy, with neither operator meeting the reliable-learning gate.](poster/figures/05_sequence_generalization.png)
+
+[Auxiliary masked-sequence pilot 040](notes/runs/20261124-122911-08e5cf20.md) selected S3/Latin checkpoints at updates 500/250 by minimum equal-length macro cross-entropy. Cap-8 ID selection accuracy was **31.35% / 16.27%** on 252 unseen strings at lengths 3–4. Both learning and stopping-opportunity gates failed. These are ordered-relation inputs, not graph results; selected and final roles remain separate. No confirmation or halting phase was activated.
+
+The [offline figure gallery](poster/figures/index.html) contains ten separate charts, with [captions and vector exports](poster/figures/README.md), [numeric source pointers](poster/figures/evidence.csv) and [source hashes](poster/figures/source_manifest.json). It also covers query sensitivity, the matched padding-mask tiny-fit intervention, per-length/per-loop accuracy and the structured-input depth audit. No model is executed to build these figures:
+
+```sh
+python3 -m scripts.final_figures
+python3 -m scripts.final_figures --check
+```
+
+The team is booked for **November 30, 6–7 PM Pacific, SGM 124**. Sohail will assemble the digital poster using the [MacBook layout and wording plan](notes/poster-plan.md); the figure gallery is supporting material, not a finished poster. Group-distance readability and team scientific review remain pending.
 
 ## A worked puzzle
 
@@ -18,7 +41,7 @@ Midterm deadline: **November 9, 2026, 11:59 pm Pacific**. The report covers prog
 
 This hand-specified schematic is **not a generated benchmark sample or a measured result**. Solid edges highlight the answer path for the reader; gold paths never enter model inputs. The real dataset always has 24 nodes, 32 edges and 100 atomic tokens. [Symbolically checked example](report/illustrative_example.json).
 
-## Dataflow and model
+## Original atomic model and midterm dataflow
 
 ![Paired graph data flows through grouped splits and a 100-token encoder to one shared recurrent Transformer layer. Original input is injected every loop; audit metadata is excluded and stopping remains future work.](report/figures/architecture.svg)
 
@@ -26,7 +49,9 @@ Every recurrence reuses the same pre-norm Transformer layer with original-input 
 
 The local-binding diagnostic adds the same-size MLP in two arms: pointwise context versus visible edge/query grouping. It keeps 100 atomic tokens and global attention. It is a depth-one encoder experiment, distinct from the core operator comparison and a neighbor-only message-passing model.
 
-## What the evidence says
+## Midterm findings · November 5 snapshot
+
+The figures and numbers below describe the earlier atomic/local-MLP studies. They are retained for context and are distinct from the newer structured representation and sequence diagnostics above. In particular, the earlier atomic-feature audit passed its tested screen; the later structured-input full-depth audit failed. Audit outcomes depend on the representation and tested features.
 
 | Experiment / condition | Selected ID @8 | Final train @8 | Final ID @8 |
 |---|---:|---:|---:|
@@ -88,7 +113,7 @@ python -m scripts.smoke --config configs/smoke.yaml --member 'Manaswi Kalyan'
 
 Replace the example member name with your own. Smoke is bounded to width 32, 192 training examples and 24 optimizer steps per core condition, with automatic device selection and CPU fallback. The separate tiny memorization gate uses four fixed loops. Tests require no GPU; optional MPS-specific checks may skip on CPU-only machines.
 
-Latest normal-Terminal verification supplied by Sohail (November 4): **87 tests passed in 40.402 seconds, with no skips**, including the MPS forward/backward smoke. Most suite fixtures use CPU; this verifies implementation behavior, not model generalization. [Recorded test summary](report/test_verification.json).
+Historical normal-Terminal verification supplied by Sohail (November 4): **87 tests passed in 40.402 seconds, with no skips**, including the MPS forward/backward smoke. [Archived test summary](report/test_verification.json). Current verification and CI limitations are recorded in [status](notes/status.md). Tests verify implementation behavior, not model generalization.
 
 [GitHub Actions](https://github.com/SohailGidwani/CSCI-566-Project/actions) runs the full CPU test suite on every push and pull request. A local pass does not assert that a remote Actions job passed. Report rendering is an optional artifact workflow with its own checks; it adds no GPU or PDF-renderer requirement to CI.
 
@@ -114,7 +139,7 @@ Each `runs/<id>/` retains resolved config, source/config hashes, environment, st
 
 Checkpoints, datasets, large traces, manifests, source snapshots and Drive-upload staging folders are Git-ignored. The shared **CSCI-566-Structure-Compute/artifacts/** Drive folder holds those larger artifacts for teammates; Git holds code, small metrics, summaries, notes and report figures. Uploads are manual, with actual locations/status recorded in [notes/artifacts.md](notes/artifacts.md). Preserve historical runs and frozen upload bundles.
 
-The report also provides [standalone vector panels and placement details](report/README.md#figure-placement). Its [next solver diagnostic](report/solver_followup_proposal.json) is a proposal, not an active run.
+The midterm also provides [standalone vector panels and placement details](report/README.md#figure-placement). Its [solver follow-up](report/solver_followup_proposal.json) is a historical proposal, not an active run. Current poster-support exports are in [poster/figures](poster/figures/README.md).
 
 For report regeneration, use the existing Python environment and follow [report/README.md](report/README.md):
 
@@ -125,4 +150,4 @@ python3 -m report.check
 
 The builder performs **zero model executions**. It exports matching PDF/SVG/PNG figures, source-bound CSV/JSON, the HTML/PDF report and ignored page previews, with an additive build run note. Review the rendered pages and scientific claims before submission. Optional renderer dependencies stay separate from the training environment.
 
-Next scientific gates: reliable held-out non-halting learning, full forced benchmarks, then warm-start halting with validation/proxy-selected settings and collapse monitoring. Same-checkpoint policy comparisons precede claims about stopping benefits. Addition/subtraction and any CLRS-derived extension follow core evidence gates; their preparation is not a benchmark result. See the [remaining plan](notes/midterm-plan.md).
+The latest approved study stopped when solver-learning and stopping-opportunity gates failed. There is no pending training request. Reliable held-out learning would be a prerequisite for a newly approved halting study; unused compute is not permission to bypass the stop rule. Arithmetic training and CLRS-derived extensions remain deferred, not benchmark results. Remaining work is source-bound analysis, TA scope feedback, the poster and final report; see [status](notes/status.md) and [final evidence outline](notes/final-evidence-outline.md).

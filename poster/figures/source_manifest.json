@@ -1,0 +1,292 @@
+{
+  "build_run": "20261124-201027-dd94db0c",
+  "builder_sha256": "eb8f21db78b5497468c58486489c9d9ce589a22608a24bc5795523b2941109a1",
+  "code_commit": "47198030ea0e1a5f3c4e3c330aff89198174b06b",
+  "figure_inches": [
+    8.8,
+    5.5
+  ],
+  "figures": [
+    {
+      "alt": "Grouped bars show training and held-out accuracy for S3 and Latin, selected and final. Training exceeds validation; neither task clears the learning gate.",
+      "caption": "Graph fitting did not yield reliable generalization. Graph pilot 037 uses the supplied-binding structured representation, a declared change from the original atomic encoder. Both selected checkpoints are at step 250; final checkpoints are at step 2,000. The full-depth input audit failed, with a visible depth-one cue. Dotted lines show constant-class validation accuracy for a class chosen from training labels. One training seed; no cross-seed uncertainty bars. No learned-halting comparison was run.",
+      "files": {
+        "pdf": {
+          "path": "01_graph_generalization.pdf",
+          "sha256": "9ebd421c4b244198c3214b98ac765134c17611ec894a0202c6900def315428a6"
+        },
+        "png": {
+          "path": "01_graph_generalization.png",
+          "sha256": "99e69d8cf99ba75c3c4f759d2d086207aadb0e53d2bc1ce8f08eb8435145776f"
+        },
+        "svg": {
+          "path": "01_graph_generalization.svg",
+          "sha256": "f650356c6e98e63318330c06ee8f4edfc6d7756c09c920d2944145e6184a6cff"
+        }
+      },
+      "name": "01_graph_generalization",
+      "title": "Graph fitting did not yield reliable generalization"
+    },
+    {
+      "alt": "Bars show 97.75% and 98.75% unchanged predictions after query endpoints and gold answers changed. High values indicate poor query dependence.",
+      "caption": "Endpoint-swap probe 026 uses selected atomic-model checkpoints from 025, with zero optimizer steps. On ID selection families, 391/400 fixed-presentation and 395/400 augmented-presentation predictions stayed unchanged despite different gold labels. These are graph-family intervention results, not an independent test of final performance.",
+      "files": {
+        "pdf": {
+          "path": "02_query_endpoint.pdf",
+          "sha256": "e458111e490f3edb4303a36130bcc93e18c01fb31eea5a2e1b7c4fbbaadd8343"
+        },
+        "png": {
+          "path": "02_query_endpoint.png",
+          "sha256": "758634aa11c4ec8ffb1c5988c0bfd9fd4766e202b274f8461711d06c0c14ecd6"
+        },
+        "svg": {
+          "path": "02_query_endpoint.svg",
+          "sha256": "d70ad2f595256b041345f92a8b23b5e36a742c3dae057d25615fcd2adf7050e9"
+        }
+      },
+      "name": "02_query_endpoint",
+      "title": "Weak query dependence"
+    },
+    {
+      "alt": "Three bars reach 100% for original, renamed and reordered views. Each uses the same 400 fresh families with both queries correct.",
+      "caption": "Run 034: 400 fresh families, 800 queries per view, all correct. The same families are reused across views. The model has explicit endpoint-binding features; this demonstrates depth-one relation retrieval, not learned entity matching, multi-edge composition or adaptive stopping. Perfect accuracy was already observed after one loop.",
+      "files": {
+        "pdf": {
+          "path": "03_retrieval_confirmation.pdf",
+          "sha256": "612c622986371e74d6cae6ab611820b8d0d4d89a6c170a5ef3f0e1872bf4e47d"
+        },
+        "png": {
+          "path": "03_retrieval_confirmation.png",
+          "sha256": "cb0d0ab55ede8dee8bf6f06d6a14186bfc9bbbc4c69fb6a6e61c6f0a4c0b27cb"
+        },
+        "svg": {
+          "path": "03_retrieval_confirmation.svg",
+          "sha256": "b71092f722b542c2864f3722efb575ae47a19be00459b6d9958bde3b6114e5c4"
+        }
+      },
+      "name": "03_retrieval_confirmation",
+      "title": "Fresh retrieval confirmation"
+    },
+    {
+      "alt": "The masked curve rises from 84.4% at 50 updates to 100% at 100; the unmasked curve remains near 20% through 1,500 updates.",
+      "caption": "S3 in unmasked run 038 remained at 14/64 after 1,500 updates; masked run 039 reached 64/64 after 100 updates. Curves include every saved 50-update check, with no smoothing or post-stop extension. Both use the same 64 sequences, seed 566, parameters, learning rate 0.003 and horizon 4. Latin has no unmasked overfit reference and is not plotted. This is a one-seed training-only intervention; it does not establish held-out generalization.",
+      "files": {
+        "pdf": {
+          "path": "04_padding_s3.pdf",
+          "sha256": "9c8bfffebd6a97676cd2098f63dbb6cd2a58beb9469a79c7e43fde1c9c700c2f"
+        },
+        "png": {
+          "path": "04_padding_s3.png",
+          "sha256": "a6f86c0bcb2fd8610e71971dcd352862945ea7e71916cca963d5d7092a892bed"
+        },
+        "svg": {
+          "path": "04_padding_s3.svg",
+          "sha256": "913ceb04c90f28dcfa4d1cc2fda2f7d1225b8a158c7f7cc8aef5443c38fc5121"
+        }
+      },
+      "name": "04_padding_s3",
+      "title": "Padding-mask tiny-fit comparison"
+    },
+    {
+      "alt": "Grouped bars show training and held-out accuracy for S3 and Latin, selected and final. Training exceeds validation; neither task clears the learning gate.",
+      "caption": "Tiny fitting success did not carry over to new strings. Auxiliary pilot 040 supplies ordered relations rather than graph inputs. S3 was selected at step 500 and Latin at step 250 by minimum cross-entropy, weighting lengths 3 and 4 equally; final checkpoints are at step 8,000. Length 3 has 36 selection strings and length 4 has 216; aggregate bars use the natural pooled population. Dotted lines show constant-class validation accuracy for a class chosen from training labels. One training seed; no cross-seed uncertainty bars. No learned-halting comparison was run.",
+      "files": {
+        "pdf": {
+          "path": "05_sequence_generalization.pdf",
+          "sha256": "3fc71332e013379b5cb1ed01d207ece85145b77f84fb358be8cad2401a5fcaf1"
+        },
+        "png": {
+          "path": "05_sequence_generalization.png",
+          "sha256": "1eb8f4a3cb4a7ad4c355e0b21a080c64075411bbaeecd34ace7dcc7a151029b6"
+        },
+        "svg": {
+          "path": "05_sequence_generalization.svg",
+          "sha256": "0593c60cceec20e313eb22d9e92082260a1ef66a9767e1582f4afbbac3f62ce9"
+        }
+      },
+      "name": "05_sequence_generalization",
+      "title": "Tiny fitting success did not carry over to new strings"
+    },
+    {
+      "alt": "S3 macro validation loss has its minimum at step 500 and Latin at step 250; later training raises loss, especially for Latin.",
+      "caption": "Run 040 selection loss is the arithmetic mean of the mean cross-entropy at lengths 3 and 4. Every 250-update check is retained. Selected S3 step 500 and Latin step 250 are shown as open circles; final step 8,000 has higher cross-entropy for both operators. This single-seed tuning curve has no test-set or cross-seed significance interpretation.",
+      "files": {
+        "pdf": {
+          "path": "06_sequence_validation_loss.pdf",
+          "sha256": "bd7549ac511abffceff47468fc9c54c10cd045f5f7b3912e9536a643cd022103"
+        },
+        "png": {
+          "path": "06_sequence_validation_loss.png",
+          "sha256": "1df266536b2d46af045b5a57a18bf6d07af364fb38ed60e65eaa357ad9e336ec"
+        },
+        "svg": {
+          "path": "06_sequence_validation_loss.svg",
+          "sha256": "66293fbcf2fd8adb44fc5fb2288725e917abf08d6222f6f7cd55e7d9c0452514"
+        }
+      },
+      "name": "06_sequence_validation_loss",
+      "title": "Checkpoint-selection loss"
+    },
+    {
+      "alt": "All four curves stay below the 90% target. Final S3 reaches 66.7% at length 3 and 43.5% at length 4; Latin remains weak.",
+      "caption": "Run 040 selected/final cap-8 accuracy at length 3 (n=36) and length 4 (n=216). Solid filled markers denote selected checkpoints; dashed open markers denote final checkpoints; circles denote S3 and squares Latin. Neither condition reaches 90% at each length. The full gate also requires training fit and stability over the last four checks. Lengths 1 and 2 are complete-domain training lookup checks and are excluded from unseen-string generalization.",
+      "files": {
+        "pdf": {
+          "path": "07_sequence_by_length.pdf",
+          "sha256": "ce80e1e4b3c02e1c00779f34df179219124acf10370f8d29138b210c1de3f265"
+        },
+        "png": {
+          "path": "07_sequence_by_length.png",
+          "sha256": "97a98ab15c7992e7386d33ff5de4c204c4b96c4d540154812a3f7509fcb2b771"
+        },
+        "svg": {
+          "path": "07_sequence_by_length.svg",
+          "sha256": "5b7d17a86c5eaa78a8d6df6a9ec8c1820b53a44436edb225d3e4d2b45534fc04"
+        }
+      },
+      "name": "07_sequence_by_length",
+      "title": "Per-length composition accuracy"
+    },
+    {
+      "alt": "S3 selected/final accuracy remains low across 16 loops; increasing the forced rollout does not establish reliable composition.",
+      "caption": "Run 040 S3, ID selection on 252 strings, with selected/final checkpoints kept distinct. All 16 measured loop outputs are shown without smoothing. Training horizons were 1\u20138; loops 9\u201316 extend the cap on the same ID strings and are not depth-OOD 7\u201312. Each full trace executed 16 loops per example; the raw halting head is untrained. These curves cannot establish necessary computation or speedup.",
+      "files": {
+        "pdf": {
+          "path": "08_sequence_loops_s3.pdf",
+          "sha256": "64f06355c3aca7f1f9d3c01285f91684fa309740fb194549cac405d928029dec"
+        },
+        "png": {
+          "path": "08_sequence_loops_s3.png",
+          "sha256": "7602d1b1d7d7cdbc126f35028c062d6336cba59a27ff7f865f6f752b177c3f54"
+        },
+        "svg": {
+          "path": "08_sequence_loops_s3.svg",
+          "sha256": "c40ba1d2fb239c4a44f05fb756a01ae3447483d2bfc303c33ae64614206f1476"
+        }
+      },
+      "name": "08_sequence_loops_s3",
+      "title": "S3 forced-loop accuracy"
+    },
+    {
+      "alt": "Latin selected/final accuracy remains low across 16 loops; increasing the forced rollout does not establish reliable composition.",
+      "caption": "Run 040 Latin, ID selection on 252 strings, with selected/final checkpoints kept distinct. All 16 measured loop outputs are shown without smoothing. Training horizons were 1\u20138; loops 9\u201316 extend the cap on the same ID strings and are not depth-OOD 7\u201312. Each full trace executed 16 loops per example; the raw halting head is untrained. These curves cannot establish necessary computation or speedup.",
+      "files": {
+        "pdf": {
+          "path": "09_sequence_loops_latin.pdf",
+          "sha256": "f273655377b76b791171465ed7c405c29d2d44bfdb64604de3af27ab348c551f"
+        },
+        "png": {
+          "path": "09_sequence_loops_latin.png",
+          "sha256": "c4ae57bffebbec87e36d514a9a8f8c5bd5114e7d8a90d2a7668b31e0148efd38"
+        },
+        "svg": {
+          "path": "09_sequence_loops_latin.svg",
+          "sha256": "e086062ef94f73e130e327490897abd17fa43b72062c35f0d2221a757af25831"
+        }
+      },
+      "name": "09_sequence_loops_latin",
+      "title": "Latin forced-loop accuracy"
+    },
+    {
+      "alt": "Four horizontal confidence intervals: full-depth classifiers around 33%, above 16.7% chance; conditional classifiers around 19\u201320%, near 20% chance. This does not prove the absence of other cues.",
+      "caption": "Run 035 full-depth (1\u20136) screen detected input signal: logistic accuracy 33.67%, forest 32.5%, both permutation p=0.01. The conditional screen (2\u20136) did not detect signal with the tested features and sample: logistic 20.4%, forest 18.6%. Points and 95% graph-family bootstrap intervals come from the logged audit; short dotted marks indicate analytical uniform chance of 1/6 or 1/5. These intervals do not represent neural-training-seed variability. True distractor count is an excluded oracle positive control. Full-depth screen failure and the semantic direct-edge cue remain limitations.",
+      "files": {
+        "pdf": {
+          "path": "10_depth_audit.pdf",
+          "sha256": "0d7da96c4c6ee0dabcef9ec4f260759fca41be26c2c0450362295cd1f6ce0778"
+        },
+        "png": {
+          "path": "10_depth_audit.png",
+          "sha256": "bd206d081af8af30bea9f9d9631d7ce1c6544bac9673d5bf4306a01f7270d971"
+        },
+        "svg": {
+          "path": "10_depth_audit.svg",
+          "sha256": "0ec076377fa146f86b90b4078431c8e180091d80dd259a433bba96627f4ac255"
+        }
+      },
+      "name": "10_depth_audit",
+      "title": "Visible depth-cue audit"
+    }
+  ],
+  "formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "limitations": [
+    "validation is tuning data",
+    "no halting evaluation",
+    "no OOD 7\u201312",
+    "human review pending"
+  ],
+  "matplotlib": "3.10.7",
+  "model_executions": 0,
+  "outputs": {
+    "01_graph_generalization.pdf": "9ebd421c4b244198c3214b98ac765134c17611ec894a0202c6900def315428a6",
+    "01_graph_generalization.png": "99e69d8cf99ba75c3c4f759d2d086207aadb0e53d2bc1ce8f08eb8435145776f",
+    "01_graph_generalization.svg": "f650356c6e98e63318330c06ee8f4edfc6d7756c09c920d2944145e6184a6cff",
+    "02_query_endpoint.pdf": "e458111e490f3edb4303a36130bcc93e18c01fb31eea5a2e1b7c4fbbaadd8343",
+    "02_query_endpoint.png": "758634aa11c4ec8ffb1c5988c0bfd9fd4766e202b274f8461711d06c0c14ecd6",
+    "02_query_endpoint.svg": "d70ad2f595256b041345f92a8b23b5e36a742c3dae057d25615fcd2adf7050e9",
+    "03_retrieval_confirmation.pdf": "612c622986371e74d6cae6ab611820b8d0d4d89a6c170a5ef3f0e1872bf4e47d",
+    "03_retrieval_confirmation.png": "cb0d0ab55ede8dee8bf6f06d6a14186bfc9bbbc4c69fb6a6e61c6f0a4c0b27cb",
+    "03_retrieval_confirmation.svg": "b71092f722b542c2864f3722efb575ae47a19be00459b6d9958bde3b6114e5c4",
+    "04_padding_s3.pdf": "9c8bfffebd6a97676cd2098f63dbb6cd2a58beb9469a79c7e43fde1c9c700c2f",
+    "04_padding_s3.png": "a6f86c0bcb2fd8610e71971dcd352862945ea7e71916cca963d5d7092a892bed",
+    "04_padding_s3.svg": "913ceb04c90f28dcfa4d1cc2fda2f7d1225b8a158c7f7cc8aef5443c38fc5121",
+    "05_sequence_generalization.pdf": "3fc71332e013379b5cb1ed01d207ece85145b77f84fb358be8cad2401a5fcaf1",
+    "05_sequence_generalization.png": "1eb8f4a3cb4a7ad4c355e0b21a080c64075411bbaeecd34ace7dcc7a151029b6",
+    "05_sequence_generalization.svg": "0593c60cceec20e313eb22d9e92082260a1ef66a9767e1582f4afbbac3f62ce9",
+    "06_sequence_validation_loss.pdf": "bd7549ac511abffceff47468fc9c54c10cd045f5f7b3912e9536a643cd022103",
+    "06_sequence_validation_loss.png": "1df266536b2d46af045b5a57a18bf6d07af364fb38ed60e65eaa357ad9e336ec",
+    "06_sequence_validation_loss.svg": "66293fbcf2fd8adb44fc5fb2288725e917abf08d6222f6f7cd55e7d9c0452514",
+    "07_sequence_by_length.pdf": "ce80e1e4b3c02e1c00779f34df179219124acf10370f8d29138b210c1de3f265",
+    "07_sequence_by_length.png": "97a98ab15c7992e7386d33ff5de4c204c4b96c4d540154812a3f7509fcb2b771",
+    "07_sequence_by_length.svg": "5b7d17a86c5eaa78a8d6df6a9ec8c1820b53a44436edb225d3e4d2b45534fc04",
+    "08_sequence_loops_s3.pdf": "64f06355c3aca7f1f9d3c01285f91684fa309740fb194549cac405d928029dec",
+    "08_sequence_loops_s3.png": "7602d1b1d7d7cdbc126f35028c062d6336cba59a27ff7f865f6f752b177c3f54",
+    "08_sequence_loops_s3.svg": "c40ba1d2fb239c4a44f05fb756a01ae3447483d2bfc303c33ae64614206f1476",
+    "09_sequence_loops_latin.pdf": "f273655377b76b791171465ed7c405c29d2d44bfdb64604de3af27ab348c551f",
+    "09_sequence_loops_latin.png": "c4ae57bffebbec87e36d514a9a8f8c5bd5114e7d8a90d2a7668b31e0148efd38",
+    "09_sequence_loops_latin.svg": "e086062ef94f73e130e327490897abd17fa43b72062c35f0d2221a757af25831",
+    "10_depth_audit.pdf": "0d7da96c4c6ee0dabcef9ec4f260759fca41be26c2c0450362295cd1f6ce0778",
+    "10_depth_audit.png": "bd206d081af8af30bea9f9d9631d7ce1c6544bac9673d5bf4306a01f7270d971",
+    "10_depth_audit.svg": "0ec076377fa146f86b90b4078431c8e180091d80dd259a433bba96627f4ac255",
+    "README.md": "22e82732d584367c364d5d6b626e34ff91927e0722fe12103a3a20992e1a8d1d",
+    "evidence.csv": "5229292bd4a3a9a9dfe2b36109c6cfb87b9dcb266cf3175044bebae6ab217f9e",
+    "index.html": "762d954b9cbf299af66b7240844c59463632987b3c648a716cce6ef563f42819",
+    "review_sheet.png": "ebede0b5617cdc425155cf0bc5123cbd9b521c234d599a82adb2b77b38d08045"
+  },
+  "png_dpi": 250,
+  "record_count": 503,
+  "source_files": {
+    "notes/runs/20261117-000350-f55e8602.md": "1c1484d52ce6c5b1dced847cea9b6974d06f26b921553cb71acd25f3c0c0fd80",
+    "notes/runs/20261118-210158-b3642ee4.md": "0c829da884254a4e3c7803a41a5552be010172cb0f5ead2a295b90d90b4c5182",
+    "notes/runs/20261119-121842-6ff8f7dd.md": "e5b3998784eafdcd07c3bec971366ef1bb206b0655cafdec844645fd80392c28",
+    "notes/runs/20261120-121102-80d334cb.md": "5fa5a788e3fb2db1c208d49a7f0387a6f8e00c8024d8f55031c17f004b35a109",
+    "notes/runs/20261121-195422-885e9313.md": "7f67240f4bda05674fd1e07482f14654e96ba6e7cc9420063ed7424aa92dcf64",
+    "notes/runs/20261124-121455-5cfff76c.md": "81dc8888e8978dc96218a1d47b4161c3c473c1f55f3e11eb5289ebac6f8920d5",
+    "notes/runs/20261124-122911-08e5cf20.md": "e075e7b89a655e22559ee9a55a97da16dfbdc3a89e42a2236a4d82a622e4866b",
+    "runs/20261117-000350-f55e8602/metrics.json": "c45a40391e355b63653d109e569dec7d88c9e1bcc638f6f16a8aeec09857c9fc",
+    "runs/20261117-000350-f55e8602/run.json": "4b94829087b34675169f24d93b38be44520d5385e3a7e9459c20f1f659440199",
+    "runs/20261118-210158-b3642ee4/metrics.json": "946e793ef84a14909cd3c6e440f5291dde691556914426c9fe088f2ce1545360",
+    "runs/20261118-210158-b3642ee4/run.json": "2e8799ba7aa210239bc66e6bec414967ed2fa606b5d723b08aa9ba4de25d721d",
+    "runs/20261119-121842-6ff8f7dd/metrics.json": "75943b09096f1fdc3119f3e49b2311d82e4ed9a5ec072c2851000497ac9d9a18",
+    "runs/20261119-121842-6ff8f7dd/run.json": "3a66cacbf99f84f98140a20d1ba775fce21551f58d11e2165374119463927226",
+    "runs/20261120-121102-80d334cb/metrics.json": "1954f80906e641a33787203ea5733b76d25ae5053bc7c32a642a804514326d7e",
+    "runs/20261120-121102-80d334cb/run.json": "6f3b1b487d69a4ed4d2cf2ac7864957edb3697bb52286ffaebe503a58db552c7",
+    "runs/20261121-195422-885e9313/metrics.json": "15391256e565c99cf32130aae5124443500424af3330fa34d10cf4d495ee446d",
+    "runs/20261121-195422-885e9313/run.json": "319e7e8c59acdae575b20f5bd4dcc64d238e862db7194393c80b680b5c0d896d",
+    "runs/20261124-121455-5cfff76c/metrics.json": "61dcdca50da72074e102d643ce9dd108bd8a49783064a11df3575066044ea783",
+    "runs/20261124-121455-5cfff76c/run.json": "c51fd9d64f84b98f2e7ee09dcfab01a12c9b87d8e24aa791511e61e5190b5506",
+    "runs/20261124-122911-08e5cf20/metrics.json": "b4606921d95b0fd74d04ea7095d6d7e3756b265addaf7bfa9edb6f44af99b667",
+    "runs/20261124-122911-08e5cf20/run.json": "c7f14033722bc4d088017c16d0ac7583dac38cc7629cf6480293c10acf5b12ad"
+  },
+  "transformations": [
+    "copied metrics",
+    "accuracy proportions multiplied by 100",
+    "unweighted length-3/4 macro CE copied from 040",
+    "audit uniform chance = 1 / number of depth classes"
+  ],
+  "uncertainty": "one neural seed; no neural error bars; logged 95% graph-family bootstrap only for audit 035"
+}
