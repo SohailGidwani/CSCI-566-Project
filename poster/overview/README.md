@@ -7,7 +7,7 @@ Sized for the single-page overview, separate from the full-screen gallery in `..
 (Keynote). Do not shrink them: the chart's smallest text is 20 pt and the diagrams' is 18 pt in canvas points. On the
 14-inch MacBook Pro the canvas displays about 11.9 inches wide, so 20 canvas pt appear as roughly 15 pt.
 
-## overview_graph_result (9.4 x 4.6 in)
+## overview_graph_result (9.4 x 4.3 in)
 Run 037 data, identical source pointers to gallery Figure 01, without its built-in title and footnote. The poster text
 must carry: run 037, one seed, cap 8, train n=1,200 and ID validation n=400 at depths 1-4, supplied endpoint binding,
 selected (step 250) versus final (step 2,000) roles, and the failed full-depth input audit. Bar labels are rounded to

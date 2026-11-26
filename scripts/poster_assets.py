@@ -57,12 +57,12 @@ def overview_chart(e,out):
             train.append(e.accuracy(CHART_NAME,f'{condition} {role} train','graph',a+('loops','8','accuracy'),a+('loops','8','correct'),a+('examples',)))
             valid.append(e.accuracy(CHART_NAME,f'{condition} {role} validation','graph',b+('loops','8','accuracy'),b+('loops','8','correct'),b+('examples',)))
             base.append(e.number(CHART_NAME,f'{condition} {role} training-majority accuracy','graph',b+('constant_accuracy',)))
-    fig,ax=plt.subplots(figsize=(9.4,4.6),layout='constrained')
+    fig,ax=plt.subplots(figsize=(9.4,4.3),layout='constrained')
     fig.get_layout_engine().set(w_pad=.18,h_pad=.18)
     ax.spines[['top','right']].set_visible(False);ax.spines[['left','bottom']].set_color(GRAY)
     ax.grid(axis='y',color='#DDDFE1',linewidth=.8);ax.set_axisbelow(True)
     x=np.arange(4);width=.36
-    for xs,values,color,hatch,label in ((x-width/2,train,'#C9CDD1','//','Training'),(x+width/2,valid,BLUE,'','Held-out ID validation')):
+    for xs,values,color,hatch,label in ((x-width/2,train,'#C9CDD1','//','Training'),(x+width/2,valid,BLUE,'','Held-out validation')):
         bars=ax.bar(xs,np.array(values)*100,width,color=color,edgecolor=INK,linewidth=1,hatch=hatch,label=label)
         for bar,v in zip(bars,values):
             ax.text(bar.get_x()+bar.get_width()/2,v*100+2.5,f'{v*100:.0f}',ha='center',fontsize=CHART_MIN_PT,
@@ -72,7 +72,7 @@ def overview_chart(e,out):
     ax.set_xticks(x,['S3\nselected','S3\nfinal','Latin\nselected','Latin\nfinal'])
     ax.tick_params(labelsize=22,color=GRAY,length=0,pad=8)
     ax.set_ylim(0,112);ax.set_yticks([0,25,50,75,100]);ax.set_ylabel('Accuracy (%)',fontsize=22)
-    handles,labels=ax.get_legend_handles_labels();order=[labels.index(x) for x in ('Training','Held-out ID validation','Constant-class baseline')]
+    handles,labels=ax.get_legend_handles_labels();order=[labels.index(x) for x in ('Training','Held-out validation','Constant-class baseline')]
     fig.legend([handles[i] for i in order],[labels[i] for i in order],loc='outside upper left',ncol=2,frameon=False,fontsize=CHART_MIN_PT,
         handlelength=1.6,columnspacing=1.2)
     return export(fig,CHART_NAME,out,CHART_MIN_PT)
@@ -183,7 +183,7 @@ Sized for the single-page overview, separate from the full-screen gallery in `..
 (Keynote). Do not shrink them: the chart's smallest text is 20 pt and the diagrams' is 18 pt in canvas points. On the
 14-inch MacBook Pro the canvas displays about 11.9 inches wide, so 20 canvas pt appear as roughly 15 pt.
 
-## overview_graph_result (9.4 x 4.6 in)
+## overview_graph_result (9.4 x 4.3 in)
 Run 037 data, identical source pointers to gallery Figure 01, without its built-in title and footnote. The poster text
 must carry: run 037, one seed, cap 8, train n=1,200 and ID validation n=400 at depths 1-4, supplied endpoint binding,
 selected (step 250) versus final (step 2,000) roles, and the failed full-depth input audit. Bar labels are rounded to

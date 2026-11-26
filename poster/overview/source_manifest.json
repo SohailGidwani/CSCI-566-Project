@@ -3,7 +3,7 @@
     {
       "inches": [
         9.4,
-        4.6
+        4.3
       ],
       "min_font_pt": 20,
       "name": "overview_graph_result"
@@ -43,7 +43,7 @@
       "name": "model_sketch"
     }
   ],
-  "builder_sha256": "ab42e3f38e920b9fe1b076d90509c2665651f85e70b0036f909e682ad0b2d1d7",
+  "builder_sha256": "172942dfa770ac39645d10247d294a62753193b7c51b36959f3bce6984984217",
   "figure_source_ids": {
     "graph": "20261120-121102-80d334cb"
   },
@@ -56,17 +56,17 @@
   ],
   "model_executions": 0,
   "outputs": {
-    "README.md": "a81450b43cc34d1a11fed6dd44ec8f7aa36590cb653df8acfda95777a65ab62a",
+    "README.md": "7543025470568d48dab05a44d8a293b1366ad5a469402a85d5eabfef9ea20f77",
     "evidence.csv": "d90b2337309cceb3720146b1039e25b5121e0e51ed18c4d692d2836661e6f96d",
-    "model_sketch.pdf": "6e9ea0b4e2132e7ce3c7953b71492c9f081a30d125f643f347440c905f84a8be",
+    "model_sketch.pdf": "9e672f7610704a80397acb2f7670526d0c11780eba27f8343d9c2e4980c50b63",
     "model_sketch.png": "981c2d63815fa68c6596aa3f9f97afa7bd1fa30d102be2d50e16e771d43ad3a6",
-    "model_sketch.svg": "67190c0afa96f6ade869da94c8b56dc56c1672e777f54f4647ea60bb1e7cd0b6",
-    "operator_example.pdf": "8d03f6ae3cf37a47fe0a25fcbf7a9227a7662e00d6b6c212ecf525f5a8f61869",
+    "model_sketch.svg": "9d7e48dfc43f24563a927ef083d47c3ff349d520304469c05fe980c2cdcd3029",
+    "operator_example.pdf": "a865662ff19f4e4c34aa42e53d1f68236a58ac6ea55db7353c4346d08ff66719",
     "operator_example.png": "2dd563955d9d0756f580b3436a386e654e80ef100046fd25c870c63f06017fab",
-    "operator_example.svg": "ad89dd4562ccf5cd3ee86fa8a8647851360fb09208985808f53502a64651b042",
-    "overview_graph_result.pdf": "b9c2e0d3b807d9f4ffeba8a6fe27e26380fc8c1f7ad87fc06d0115aae483c77d",
-    "overview_graph_result.png": "684db887c9938ddc270d138f4913d366c667659a3326a670ba1865bb74c6a2b0",
-    "overview_graph_result.svg": "3160f479ef5928c5cd5f1bba21cf93586573d26d49d3acd2e07d76981c2b29e5"
+    "operator_example.svg": "be795ca41f80e44e1269f48543502d7424411543604031ea5204d9fb5c09dae0",
+    "overview_graph_result.pdf": "9d90a5fa90f1cb4c78aa249d7e4461bebf3459b81d2549ab0c81e7eb87c28e87",
+    "overview_graph_result.png": "c83f4a286621f2367c17e2c02af7466ff57317d0efab3aaee8f1ebfaef59ffc9",
+    "overview_graph_result.svg": "9c47660c8251c28e59e791f531899872122b635541a8fb9c03c8d858ebd1911d"
   },
   "placement": "100% scale on a 16 x 10 inch / 1152 x 720 pt canvas",
   "record_count": 28,

@@ -1,4 +1,4 @@
-# Current state · November 25, 2026 · poster plan revised; overview assets built
+# Current state · November 25, 2026 · poster built; TA update ready
 
 ## Immediate handoff
 
@@ -9,6 +9,9 @@
   - Word budget measured at about 95 words: a scratch fit-check on the 16 × 10 canvas showed 150–200 words cannot fit at 22 pt.
 - **Display confirmed:** 14-inch MacBook Pro (M4 Pro), 3024 × 1964, about 11.9 inches wide, so a 16 × 10 inch canvas shows at ~0.74×. Canvas: 16 × 10 in (PowerPoint) or 1152 × 720 pt (Keynote). Whether full-screen fills the area below the notch without cropping is expected but **untested**.
 - **New overview assets** in [poster/overview/](../poster/overview/README.md): `overview_graph_result` (037, same 28 source pointers as Figure 01, no built-in title/footnote, constant-class baseline drawn), `operator_example` (frozen-table worked example showing S3 regrouping gives the same answer while Latin's changes 4 → 5) and `model_sketch` (structured model, not the atomic one). Text ≥ 20 pt (chart) / ≥ 18 pt (diagrams) when placed at 100%, at least 0.12 in from each asset's edge. Built by `scripts/poster_assets.py`; zero model executions; it never touches `poster/figures/`.
+- **Poster v2 built (Sohail's pick):** [poster/poster_v2.pdf](../poster/poster_v2.pdf), dark and question-first. Page 1 is the poster; backups are on pages 2–3. Build 20261125-210802-25b19eec: 8 text values + 28 chart values from run metrics, 7 gate claims, text ≥ 20 pt, contrast ≥ 4.5:1, no rendered-text collisions, assets visible on their cards. Wording `poster/poster_v2_text.yaml`, rebuild `python3 -m scripts.build_poster_v2`. Sohail reports (November 25) that the PDF looks right and properly aligned on the MacBook's built-in display. Full-screen slideshow fit and the 1 m group-readability check are still open.
+- **White poster (kept for comparison):** [poster/poster.pdf](../poster/poster.pdf), one 16 × 10 in page (build 20261125-163035-99adfca4), 81 body words, text ≥ 20 pt, assets at 100% with ink aligned to column edges, 6 numbers filled from run metrics and 6 claims checked against recorded gates. Keynote/PowerPoint are not installed: present from Preview (View → Slideshow). Wording source `poster/poster_text.yaml`; rebuild `python3 -m scripts.build_poster`. Slideshow fit and group readability on the MacBook are untested.
+- The progress update was committed as `6054c8b` and its CI passed (run 45727934632).
 - Teammates confirmed available for review (Sohail, November 25). **TA Jiate Li replied November 25** asking for the current report; feedback promised by November 26. Prepared [2-page progress update](../report/progress_update/progress_update.pdf) (build 20261125-161844-d17d214c; every number filled from run metrics) to send with `report/midterm.pdf`. Reply drafted in chat; sending is Sohail's action. **No finished poster generated**; Sohail assembles it after discussion.
 - Both operators failed the approved 040 learning and stopping-opportunity gates. Queue empty. No new training, continuation, seed rescue, learned halting, confirmation or OOD job. Do not rerun consumed launchers.
 
@@ -29,7 +32,7 @@
 
 ## Exact next steps by owner
 
-- **Sohail:** discuss and assemble the overview from [poster-plan.md](poster-plan.md) and `poster/overview/`, test slideshow mode and group readability on the MacBook, arrange a stand and charger. Await the TA reply. Preserve/upload ignored `source/` snapshots with actual Drive status ([artifacts](artifacts.md)).
+- **Sohail:** review the poster wording (edit `poster/poster_text.yaml`), test Preview slideshow and group readability on the MacBook, arrange a stand and charger. Send the TA reply with `report/midterm.pdf` + `report/progress_update/progress_update.pdf`. Await the TA reply. Preserve/upload ignored `source/` snapshots with actual Drive status ([artifacts](artifacts.md)).
 - **Aditya / Sohail:** review every displayed count, checkpoint role and caption, including the new whole-percent overview labels and the "separate depth-one model" callout.
 - **Manaswi / Sohail:** data/operator/split appendix and the worked example (illustrative label, frozen-table values).
 - **Tyler / Sohail:** provenance/runtime wording (CPU vs MPS, expected vs executed compute as definitions only); confirm no deferred job was activated.

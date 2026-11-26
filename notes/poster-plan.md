@@ -1,6 +1,8 @@
 # Digital poster assembly plan · revised November 25, 2026
 
-Owner: Sohail Haresh Gidwani. Sohail will assemble the poster; this document supplies the layout, wording and figure choices. It is not a finished poster. Revised November 25 (Sohail via Claude Code) after a claims check against raw run 037 metrics: display confirmed, retrieval callout clarified, baselines added, word budget measured, poster-sized assets added.
+Owner: Sohail Haresh Gidwani. **Two versions exist.** Poster v2, dark and question-first, chosen by Sohail on November 25: [poster/poster_v2.pdf](../poster/poster_v2.pdf). Page 1 is the poster; pages 2–3 are backups (how the task works; what did work), shown with → in Preview slideshow. Design: [poster-v2-design.md](poster-v2-design.md); wording `poster/poster_v2_text.yaml`; rebuild `python3 -m scripts.build_poster_v2`. The original white version below is kept for comparison.
+
+**The white poster is built: [poster/poster.pdf](../poster/poster.pdf)** (preview [poster/poster_preview.png](../poster/poster_preview.png)), made on November 25 at Sohail's request (Claude Code). Wording lives in [poster/poster_text.yaml](../poster/poster_text.yaml); rebuild with `python3 -m scripts.build_poster`, verify with `--check`. This document records the layout, wording decisions, speaking notes and checklist. Revised November 25 (Sohail via Claude Code) after a claims check against raw run 037 metrics: display confirmed, retrieval callout clarified, baselines added, word budget measured, poster-sized assets added.
 
 **Booked session: Monday, November 30, 6–7 PM Pacific, SGM 124**, confirmed by Sohail. At least one presenter must stay the full hour. Each presenter should be able to answer questions individually. Teammates confirmed available for review (Sohail, November 25). No tables or projector promised: bring the MacBook, charger and a stable stand.
 
@@ -8,9 +10,9 @@ Owner: Sohail Haresh Gidwani. Sohail will assemble the poster; this document sup
 
 - Sohail confirmed the 14-inch MacBook Pro. Panel: 14.2-inch diagonal, 3024 × 1964 pixels, so the image is about **11.9 inches wide**.
 - A 16:10 slide in full-screen should fill the area below the camera notch, which is also about 16:10. This is expected, not tested: confirm in slideshow mode that nothing is cropped.
-- Canvas: **16 × 10 inches in PowerPoint, or 1152 × 720 pt in Keynote** (1 inch = 72 pt). With either setting, canvas point sizes match the sizes below.
+- **No Keynote or PowerPoint is installed** on the MacBook (checked November 25), so the poster is a one-page 16 × 10 in PDF (1152 × 720 pt). Present it from **Preview: open `poster/poster.pdf`, then View → Slideshow (⇧⌘F)**. Editing means changing `poster/poster_text.yaml` and rebuilding; the build refuses text under 20 pt or overflowing its box.
 - The 16-inch canvas displays at about 11.9 inches, so everything appears at **~0.74×**: 22 pt canvas text looks like ~16 pt, and 20 pt looks like ~15 pt. Do not go below 20 pt anywhere on the main page.
-- Type: title 44 pt, heading lines 24 pt, body 22 pt, captions and limitation lines 20 pt minimum.
+- Type as built: title 42 pt, headline 26 pt bold, body 22 pt, subtitle and caption 20 pt (the minimum). Fonts embedded (DejaVu Sans/Serif, matching the figures).
 
 ## The story
 
@@ -25,20 +27,20 @@ Narrative: paired task → test whether the solver learns → training fit does 
 ## Layout on the 16 × 10 canvas (measured fit-check)
 
 ```
-TITLE 44pt · subtitle + team 22pt                                    y 0.25–1.3 in
+TITLE 42pt · subtitle + team + course 20pt                           y 0.24–1.46 in
 ──────────────────────────────────────────────────────────────────────────────────
 LEFT 5.5 in wide (x 0.35–5.85)       │ RIGHT 9.4 in wide (x 6.25–15.65)
-Question text (≤ 25 words, 22pt)     │ Headline line (≤ 6 words, 24pt bold)
-  y 1.45–3.2                         │ overview_graph_result 9.4 × 4.6 in   y 1.95–6.55
-operator_example 5.5 × 4.2 in        │ Caption (2 lines, 20pt)              y 6.6–7.35
+Question (4 lines, 22pt)             │ Headline (26pt bold)                 y 1.5–1.95
+  y 1.5–3.1                          │ overview_graph_result 9.4 × 4.3 in   y 1.98–6.28
+operator_example 5.5 × 4.2 in        │ Caption incl. limits (3 lines, 20pt) y 6.33–7.37
   y 3.15–7.35                        │
-──────────────────────────────────────────────────────────────────────────────────
-model_sketch 8.0 × 2.6 in            │ Callout + takeaway + limits (≤ 35 words, 22pt)
-  x 0.35–8.35, y 7.4–10.0            │   x 8.75–15.65, y 7.5–9.8
+──────────────── thin rule at y 7.42 ─────────────────────────────────────────────
+model_sketch 8.0 × 2.6 in            │ Worked + takeaway (22pt)
+  x 0.35–8.35, y 7.4–10.0            │   x 8.75–15.65, y 7.62–9.77
 ```
 
-- A scratch fit-check placed the three overview assets and the wording below at these sizes. Everything fit inside the 16 × 10 page. That check is not the poster; it only confirms the numbers add up.
-- **Word budget: about 95 words of body text**, not the earlier 150–200. At 22 pt, a 5.5-inch column holds about 6 words per line. If you add anything, remove something.
+- Images are shifted so their **ink**, not their white margin, starts on the column edge: question text, example and model boxes share x = 0.35 in; headline, chart and caption share x = 6.25 in.
+- **As built: 81 body words.** Budget about 95; not the earlier 150–200. At 22 pt, a 5.5-inch column holds about 6 words per line. If you add anything, remove something.
 - White background, dark type, thin separators. Blue = S3, orange = Latin, matching the charts. No cards, gradients or report paragraphs.
 - Insert overview assets at **100%** (PDF or SVG); never shrink them. Chart text is ≥ 20 pt and diagram text ≥ 18 pt in canvas points. Each asset keeps ≥ 0.12 in of white space around its text, so assets can sit edge to edge.
 
@@ -48,24 +50,25 @@ Built by `python3 -m scripts.poster_assets`, verified by `--check`. They live ou
 
 | Asset | Size | What it is |
 |---|---|---|
-| `overview_graph_result` | 9.4 × 4.6 in | Run 037 values with the same 28 source pointers as gallery Figure 01. No built-in title or footnote: the poster caption carries them. Whole-percent labels (exact values in `evidence.csv`). Includes the constant-class baseline. |
+| `overview_graph_result` | 9.4 × 4.3 in | Run 037 values with the same 28 source pointers as gallery Figure 01. No built-in title or footnote: the poster caption carries them. Whole-percent labels (exact values in `evidence.csv`). Includes the constant-class baseline. |
 | `operator_example` | 5.5 × 4.2 in | Hand-specified schematic, computed from the frozen v3 tables. Gold = left fold (1·2)·4: S3 = 3, Latin = 4. Regrouped 1·(2·4): S3 still 3, Latin becomes 5. Shows associativity concretely. Labeled illustrative; the gold path is never a model input. |
 | `model_sketch` | 8.0 × 2.6 in | The **structured** model behind runs 033/034/037: 32 edge records + 1 query record with supplied endpoint-match flags → one shared Transformer layer, looped with input re-injection → query state → 6 classes. "Learned stopping: not trained." |
 
 Use the midterm's `report/figures/architecture.svg` only on a supporting page, labeled as the **original atomic 100-token model**. It is not the Figure 01 model.
 
-## Main-page wording (fits the layout above)
+## Main-page wording (as built; source of truth is poster/poster_text.yaml)
 
-**Question.** On identical graphs, does a looped network need different amounts of computation for an associative rule (S3) and a non-associative one (Latin square)?
+**Question.** Same graphs, two rules: does a looped network need different amounts of computation for **S3** (associative) and **Latin** (not)?
 
 **Headline above the chart.** Training fit did not generalize
 
-**Chart caption.** Run 037 · one seed · 8 loops · 1,200 training / 400 held-out graphs, depths 1–4 · selected step 250, final 2,000 · binding supplied
+**Chart caption.** Run 037 · one seed · 8 loops · 1,200 training / 400 held-out graphs, depths 1–4 · selected step 250, final 2,000 · binding supplied · full-depth shortcut screen failed · depths 7–12 sealed
 
 **Bottom right.**
-- Worked: a separate depth-one model, given binding, solved 400/400 fresh families.
+- **Worked:** a separate depth-one model, given binding, solved 400/400 fresh families.
 - **No reliable composition, so no stopping was trained. Question still open.**
-- One seed · shortcut screen failed · 7–12 sealed
+
+Build-time changes from the drafted wording: the question was shortened to fit 4 lines (5 did not fit above the example; it stays neutral, not "longer for Latin"); the limits line moved into the chart caption, which qualifies the result it applies to; the chart legend now says "Held-out validation". Numbers in the caption and callout are filled from run metrics, and the build checks the 034 pass, the 037 fail, 037's untrained halting head, the failed full-depth screen and both 040 gates.
 
 ### Why the wording changed
 
@@ -112,8 +115,10 @@ Do not call this a failed trained-halting experiment: no stopping head was train
 - [ ] Team checks counts, checkpoint roles, representation labels and wording against the linked runs (teammates confirmed available, November 25).
 - [x] Sohail reports sending the TA scope email on November 24; reply pending. No message was sent by the agent.
 - [x] Poster-sized chart, worked example and structured-model sketch built (`poster/overview/`).
-- [ ] Assemble the overview at 16 × 10 in / 1152 × 720 pt and export an offline PDF; keep the editable source.
-- [ ] Confirm in slideshow mode on the 14-inch MacBook Pro that the slide fills the screen below the notch without cropping.
+- [x] Poster v2 (dark, question-first, 3 pages) built November 25: text ≥ 20 pt, contrast ≥ 4.5:1, no text collisions, every number from run records. Team wording review still open.
+- [x] Poster built as an offline 16 × 10 in PDF with editable wording source (`poster/poster_text.yaml` + `scripts/build_poster.py`), November 25. Team wording review still open.
+- [x] Sohail reports poster v2 looks right and properly aligned on the MacBook's built-in display (November 25).
+- [ ] Open `poster/poster_v2.pdf` in Preview → View → Slideshow on the 14-inch MacBook Pro; confirm it fills the screen without cropping and that → / ← reach the backup pages.
 - [ ] Test group-distance readability with two classmates about 0.75–1 m away.
 - [ ] Keep the gallery and supporting figures available offline.
 - [ ] Arrange stable laptop support and a charger.

@@ -1,0 +1,42 @@
+# Poster v2 wording (dark, question-first). Edit, then rebuild: python3 -m scripts.build_poster_v2
+# {{name}} placeholders are filled from logged run metrics; never type those numbers by hand.
+# Runs: plain text, or {bold: ...} / {muted: ...} / {s3: ...} / {latin: ...} / {accent: ...}.
+# The build fails if text overflows, drops below 20 pt or loses contrast: shorten text instead.
+
+byline: CSCI 566  ·  S. Gidwani, M. Kalyan, A. Vepamaninti, T. Davis
+
+# Page 1: the poster
+question: Can a neural network learn how long to think?
+lede:
+  - - "Same graphs, two rules: "
+    - {s3: S3}
+    - " can be regrouped, "
+    - {latin: Latin}
+    - " can't. Would a looped network learn to think longer for one?"
+did: Did it?
+answer: "Not yet: it fit the training graphs but never learned the task."
+caption:
+  - - "Accuracy %: gray = training, blue = new graphs, dashed = always guessing one class."
+  - - "Run 037, one seed, {{c_train_n}} / {{c_id_n}} graphs at depths 1–4. Shortcut screen failed; depths 7–12 sealed."
+worked:
+  - - {bold: "Worked: "}
+    - "a separate depth-one model, given the query binding, solved {{r_orig}}/{{r_orig_n}} new graphs."
+end: So stopping was never trained. The question is still open.
+
+# Page 2 (backup): how the task works
+task_heading: How the task works
+task_facts:
+  - - "Each puzzle: a graph with 24 nodes and 32 labeled edges, and a query (s, t) with exactly one path."
+  - - "The answer combines the path's labels left to right under the rule: one of six classes."
+  - - "Graph and query are identical across the two rules; only the rule changes. Depth and distractor counts are never model inputs."
+task_note:
+  - - {muted: "The model shown is the structured version used in runs 033–037: the query binding is supplied, not learned."}
+
+# Page 3 (backup): what did work
+win_heading: What did work
+win_number: "{{r_orig}} / {{r_orig_n}}"
+win_body:
+  - - "new graph families with both queries answered correctly, by a separate model trained only on depth one, with the query binding supplied (runs 033 → 034)."
+  - - "Also {{r_names}}/{{r_orig_n}} with entity names changed and {{r_order}}/{{r_orig_n}} with edges reordered. Already correct after one loop."
+win_caveat:
+  - - {muted: "This shows depth-one retrieval when the binding is given. It does not show learned binding, multi-step composition or adaptive stopping. The mixed-depth model on page 1 (run 037) got only {{c_s3_k1}}/{{c_k1_n}} depth-one questions right (S3, final checkpoint)."}

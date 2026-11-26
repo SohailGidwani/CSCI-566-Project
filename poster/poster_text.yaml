@@ -1,0 +1,25 @@
+# Poster wording. Edit text here, then rebuild: python3 -m scripts.build_poster
+# {{name}} placeholders are filled from logged run metrics by scripts/build_poster.py; do not type those numbers by hand.
+# A paragraph is a list of runs: plain text, or {bold: text} / {gray: text} / {s3: text} / {latin: text}.
+# The build fails if any block overflows its box, so shorten text rather than shrinking type (20 pt minimum).
+
+title: Can a Neural Network Learn How Long to Think?
+subtitle: Testing what must work before adaptive stopping  ·  S. Gidwani, M. Kalyan, A. Vepamaninti, T. Davis  ·  CSCI 566
+
+question:
+  - - "Same graphs, two rules: does a looped network need different amounts of computation for "
+    - {s3: S3}
+    - " (associative) and "
+    - {latin: Latin}
+    - " (not)?"
+
+headline:
+  - - {bold: Training fit did not generalize}
+
+caption:
+  - - "Run 037 · one seed · 8 loops · {{c_train_n}} training / {{c_id_n}} held-out graphs, depths 1–4 · selected step {{c_sel_step}}, final {{c_final_step}} · binding supplied · full-depth shortcut screen failed · depths 7–12 sealed"
+
+takeaway:
+  - - {bold: "Worked: "}
+    - "a separate depth-one model, given binding, solved {{r_orig}}/{{r_orig_n}} fresh families."
+  - - {bold: "No reliable composition, so no stopping was trained. Question still open."}

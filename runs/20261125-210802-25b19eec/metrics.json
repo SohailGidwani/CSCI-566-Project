@@ -1,0 +1,15 @@
+{
+  "chart_values": 28,
+  "gate_claims": 7,
+  "min_text_pt": 20.0,
+  "model_executions": 0,
+  "new_model_predictions": 0,
+  "outputs": {
+    "poster_v2.pdf": "a51761008e3d62d6184016bba53cdeb983b53162e5c86f4127b864820f9b0870",
+    "poster_v2_page1.png": "893af430cf56415be14338220dc5314ee7997cd774feaf90d760c470e6dab19b",
+    "poster_v2_page2.png": "f6172d747a4958ff13655ed35818a0879ec04b770181aa6808ada2253899871f",
+    "poster_v2_page3.png": "5d1efa8950646955f3c4ff475457f4b2e4ad537eaca1fcea79ef264592019960"
+  },
+  "page1_words": 98,
+  "values": 8
+}
