@@ -16,6 +16,8 @@ from scripts.final_figures import BLUE,GRAY,INK,ORANGE,Evidence,sha
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
+from matplotlib.textpath import TextToPath
 import numpy as np
 from PIL import Image
 import yaml
@@ -89,6 +91,7 @@ def contrast(fg,bg):
 
 
 MIN_CONTRAST=4.5
+_TEXT_TO_PATH=TextToPath()
 # Wrap at 97% of each box: Linux CI (newer Matplotlib) measures text slightly wider than macOS.
 WRAP_SLACK=.03
 
@@ -116,9 +119,11 @@ class Layout:
         self.fig=fig;self.r=fig.canvas.get_renderer();self.placed=[];self.styles=styles;self.bg=bg
 
     def width(self,text,size,family,style):
+        """Inches, from the font's unhinted advances: identical on every platform and DPI (renderer extents are
+        pixel-snapped by FreeType hinting, which differs between macOS and Linux and broke CI line breaks)."""
         st=self.styles[style]
-        t=self.fig.text(0,0,text,fontsize=size,family=family,fontweight=st.get('weight','normal'),fontstyle=st.get('style','normal'))
-        w=t.get_window_extent(self.r).width/self.fig.dpi;t.remove();return w
+        prop=FontProperties(family=family,size=size,weight=st.get('weight','normal'),style=st.get('style','normal'))
+        return _TEXT_TO_PATH.get_text_width_height_descent(text,prop,ismath=False)[0]/72
 
     def block(self,name,paragraphs,box,size,family='DejaVu Sans',color=None,single=False,gap=.1,leading=1.22):
         if size<MIN_PT:raise ValueError(f'{name}: {size} pt is below the {MIN_PT} pt minimum')

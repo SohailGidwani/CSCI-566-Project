@@ -1,6 +1,6 @@
 {
   "body_words": 80,
-  "builder_sha256": "5b1abd101f1d03e2c93738ddd3b3ca20676273db73813c7147fe1327c7dad502",
+  "builder_sha256": "0a52a795ee6163b747efe81ac47c27c6d950e26868c30457a14e73a90d77f75a",
   "gates": [
     {
       "expected": true,
@@ -68,8 +68,8 @@
   "min_text_pt": 20,
   "model_executions": 0,
   "outputs": {
-    "poster.pdf": "73cb2f2a2722ed337b3343f49db77b0c9f282b80997afce7a103c00b13f8ce80",
-    "poster_preview.png": "3d756d8e10802bd51496d6524f2ca5be130fec9756cec80c16accba189a87571"
+    "poster.pdf": "834a2ab29870415a847fe3be2c17f78307da564acf29d28bedb091b2bcc591a4",
+    "poster_preview.png": "2018ba893dc787a2d505861281edbcb9466cff2fce1be9a203c81a94f6881336"
   },
   "page_inches": [
     16.0,

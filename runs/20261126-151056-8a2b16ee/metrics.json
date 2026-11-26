@@ -1,0 +1,12 @@
+{
+  "body_words": 80,
+  "gate_claims": 6,
+  "min_text_pt": 20,
+  "model_executions": 0,
+  "new_model_predictions": 0,
+  "outputs": {
+    "poster.pdf": "834a2ab29870415a847fe3be2c17f78307da564acf29d28bedb091b2bcc591a4",
+    "poster_preview.png": "2018ba893dc787a2d505861281edbcb9466cff2fce1be9a203c81a94f6881336"
+  },
+  "values": 6
+}

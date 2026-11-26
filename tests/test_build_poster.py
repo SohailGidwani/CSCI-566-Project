@@ -42,6 +42,23 @@ class PosterBuildTests(unittest.TestCase):
         lay.block('roomy',[['exactly this wide']],box=(0,2,w*(1+2*WRAP_SLACK),1),size=22,single=True)
         plt.close(fig)
 
+    def test_text_width_does_not_depend_on_renderer_resolution(self):
+        # Line breaks must come out the same on macOS and Linux CI: measure from the font's unhinted advances,
+        # not from pixel-snapped renderer extents (which differ across FreeType builds and DPIs).
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        from matplotlib.font_manager import FontProperties
+        from matplotlib.textpath import TextToPath
+        from scripts.build_poster import Layout
+        text='the original model kept 391/400 answers'
+        widths=[]
+        for dpi in (72,100,300):
+            fig=plt.figure(figsize=(16,10),dpi=dpi);widths.append(Layout(fig).width(text,22,'DejaVu Sans','plain'));plt.close(fig)
+        self.assertEqual(len(set(widths)),1)
+        exact=TextToPath().get_text_width_height_descent(text,FontProperties(family='DejaVu Sans',size=22),ismath=False)[0]/72
+        self.assertAlmostEqual(widths[0],exact,places=9)
+
     def test_low_contrast_text_is_rejected(self):
         import matplotlib
         matplotlib.use('Agg')
