@@ -8,18 +8,22 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class PosterV2Tests(unittest.TestCase):
-    def test_builds_three_pages_with_bound_values_and_figure_01_chart(self):
+    def test_builds_five_pages_with_bound_values_and_depth_chart(self):
         from scripts.build_poster import pdf_page_sizes
-        from scripts.build_poster_v2 import build_v2
+        from scripts.build_poster_v2 import RUNS,build_v2,dig
         with tempfile.TemporaryDirectory() as tmp:
             m=build_v2(tmp)
-            self.assertEqual(pdf_page_sizes(Path(tmp)/'poster_v2.pdf'),[(1152.0,720.0)]*3)
+            self.assertEqual(pdf_page_sizes(Path(tmp)/'poster_v2.pdf'),[(1152.0,720.0)]*5)
         self.assertEqual(m['values']['r_orig']['text'],'400')
-        self.assertEqual(m['values']['c_s3_k1']['text'],'24')
+        self.assertEqual(m['values']['d1_s3']['text'],'24')
+        self.assertEqual(m['values']['q_fixed']['text'],'391')
         self.assertGreaterEqual(m['min_text_pt'],20)
-        with (ROOT/'poster/figures/evidence.csv').open(newline='') as f:
-            fig01={(r['pointer'],float(r['value'])) for r in csv.DictReader(f) if r['figure']=='01_graph_generalization'}
-        self.assertEqual({(r['pointer'],r['value']) for r in m['chart_values']},fig01)
+        metrics=json.loads((ROOT/f'runs/{RUNS["graph"]}/metrics.json').read_text())
+        page1={r['pointer'] for r in m['chart_values'] if r['chart']=='page1'}
+        want={f'/conditions/{c}/final/{s}/by_depth/{d}/loops/8/accuracy' for c in ('parallel','sequential') for s in ('train','validation_id') for d in '1234'}
+        self.assertTrue(want<=page1)
+        for r in m['chart_values']:
+            self.assertEqual(dig(metrics,r['pointer'].strip('/').split('/')),r['value'])
 
     def test_colliding_text_is_rejected(self):
         import matplotlib

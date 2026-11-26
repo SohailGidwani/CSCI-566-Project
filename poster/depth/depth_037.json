@@ -1,0 +1,302 @@
+{
+  "builder_sha256": "56404a5503d94fc638ac2b446941fd88924629f1163ca66b419c9693a2565eb1",
+  "conditions": {
+    "parallel": "S3",
+    "sequential": "Latin"
+  },
+  "definitions": {
+    "constant_baseline": "always answer the class most frequent in that rule's training labels (S3: class 3, Latin: class 0); its accuracy at a depth is the share of examples at that depth with that gold class",
+    "depth_one_only_model": "different model and different training data (run 033, depth 1 only, binding supplied); not a matched comparison",
+    "held_out": "fresh graphs at the training depths 1-4 (ID validation, n=100 per depth); depths 7-12 never evaluated",
+    "loop": "one application of the shared Transformer layer; accuracies use the prediction after loop 8",
+    "path_depth": "number of edges on the answer path from s to t"
+  },
+  "depth_one_only_model": {
+    "accuracy": 1.0,
+    "both_correct": 400,
+    "correct": 800,
+    "examples": 800,
+    "families": 400,
+    "run": "20261118-210158-b3642ee4",
+    "trained_on": "depth 1 only (run 033), query binding supplied"
+  },
+  "loop": 8,
+  "model_executions": 0,
+  "outputs": {
+    "depth_037.pdf": "491c533013fefdf3f20ce7a1cabb2f5123f769e39400f663e3a6689ea94b0950",
+    "depth_037.png": "0e955c212f153d3863994d0367f5a151ea33d8f9cff55e92a5c6f1b9527e2854",
+    "depth_037.svg": "f0cd6b81d795616a398cec32811112f35abe91efc0be3df88abc1ec2005202fb"
+  },
+  "results": {
+    "parallel": {
+      "constant_class": 3,
+      "final": {
+        "train": {
+          "1": {
+            "accuracy": 0.9866666666666667,
+            "baseline": 0.18333333333333332,
+            "baseline_correct": 55,
+            "correct": 296,
+            "examples": 300
+          },
+          "2": {
+            "accuracy": 0.9966666666666667,
+            "baseline": 0.17333333333333334,
+            "baseline_correct": 52,
+            "correct": 299,
+            "examples": 300
+          },
+          "3": {
+            "accuracy": 0.9866666666666667,
+            "baseline": 0.14333333333333334,
+            "baseline_correct": 43,
+            "correct": 296,
+            "examples": 300
+          },
+          "4": {
+            "accuracy": 0.99,
+            "baseline": 0.19,
+            "baseline_correct": 57,
+            "correct": 297,
+            "examples": 300
+          }
+        },
+        "validation_id": {
+          "1": {
+            "accuracy": 0.24,
+            "baseline": 0.15,
+            "baseline_correct": 15,
+            "correct": 24,
+            "examples": 100
+          },
+          "2": {
+            "accuracy": 0.23,
+            "baseline": 0.17,
+            "baseline_correct": 17,
+            "correct": 23,
+            "examples": 100
+          },
+          "3": {
+            "accuracy": 0.2,
+            "baseline": 0.19,
+            "baseline_correct": 19,
+            "correct": 20,
+            "examples": 100
+          },
+          "4": {
+            "accuracy": 0.17,
+            "baseline": 0.18,
+            "baseline_correct": 18,
+            "correct": 17,
+            "examples": 100
+          }
+        }
+      },
+      "selected": {
+        "train": {
+          "1": {
+            "accuracy": 0.4033333333333333,
+            "baseline": 0.18333333333333332,
+            "baseline_correct": 55,
+            "correct": 121,
+            "examples": 300
+          },
+          "2": {
+            "accuracy": 0.38666666666666666,
+            "baseline": 0.17333333333333334,
+            "baseline_correct": 52,
+            "correct": 116,
+            "examples": 300
+          },
+          "3": {
+            "accuracy": 0.41,
+            "baseline": 0.14333333333333334,
+            "baseline_correct": 43,
+            "correct": 123,
+            "examples": 300
+          },
+          "4": {
+            "accuracy": 0.37,
+            "baseline": 0.19,
+            "baseline_correct": 57,
+            "correct": 111,
+            "examples": 300
+          }
+        },
+        "validation_id": {
+          "1": {
+            "accuracy": 0.17,
+            "baseline": 0.15,
+            "baseline_correct": 15,
+            "correct": 17,
+            "examples": 100
+          },
+          "2": {
+            "accuracy": 0.26,
+            "baseline": 0.17,
+            "baseline_correct": 17,
+            "correct": 26,
+            "examples": 100
+          },
+          "3": {
+            "accuracy": 0.16,
+            "baseline": 0.19,
+            "baseline_correct": 19,
+            "correct": 16,
+            "examples": 100
+          },
+          "4": {
+            "accuracy": 0.13,
+            "baseline": 0.18,
+            "baseline_correct": 18,
+            "correct": 13,
+            "examples": 100
+          }
+        }
+      }
+    },
+    "sequential": {
+      "constant_class": 0,
+      "final": {
+        "train": {
+          "1": {
+            "accuracy": 0.99,
+            "baseline": 0.17,
+            "baseline_correct": 51,
+            "correct": 297,
+            "examples": 300
+          },
+          "2": {
+            "accuracy": 0.99,
+            "baseline": 0.18666666666666668,
+            "baseline_correct": 56,
+            "correct": 297,
+            "examples": 300
+          },
+          "3": {
+            "accuracy": 0.96,
+            "baseline": 0.18,
+            "baseline_correct": 54,
+            "correct": 288,
+            "examples": 300
+          },
+          "4": {
+            "accuracy": 0.9733333333333334,
+            "baseline": 0.18666666666666668,
+            "baseline_correct": 56,
+            "correct": 292,
+            "examples": 300
+          }
+        },
+        "validation_id": {
+          "1": {
+            "accuracy": 0.22,
+            "baseline": 0.23,
+            "baseline_correct": 23,
+            "correct": 22,
+            "examples": 100
+          },
+          "2": {
+            "accuracy": 0.16,
+            "baseline": 0.17,
+            "baseline_correct": 17,
+            "correct": 16,
+            "examples": 100
+          },
+          "3": {
+            "accuracy": 0.2,
+            "baseline": 0.13,
+            "baseline_correct": 13,
+            "correct": 20,
+            "examples": 100
+          },
+          "4": {
+            "accuracy": 0.15,
+            "baseline": 0.15,
+            "baseline_correct": 15,
+            "correct": 15,
+            "examples": 100
+          }
+        }
+      },
+      "selected": {
+        "train": {
+          "1": {
+            "accuracy": 0.38333333333333336,
+            "baseline": 0.17,
+            "baseline_correct": 51,
+            "correct": 115,
+            "examples": 300
+          },
+          "2": {
+            "accuracy": 0.39666666666666667,
+            "baseline": 0.18666666666666668,
+            "baseline_correct": 56,
+            "correct": 119,
+            "examples": 300
+          },
+          "3": {
+            "accuracy": 0.44333333333333336,
+            "baseline": 0.18,
+            "baseline_correct": 54,
+            "correct": 133,
+            "examples": 300
+          },
+          "4": {
+            "accuracy": 0.3933333333333333,
+            "baseline": 0.18666666666666668,
+            "baseline_correct": 56,
+            "correct": 118,
+            "examples": 300
+          }
+        },
+        "validation_id": {
+          "1": {
+            "accuracy": 0.21,
+            "baseline": 0.23,
+            "baseline_correct": 23,
+            "correct": 21,
+            "examples": 100
+          },
+          "2": {
+            "accuracy": 0.17,
+            "baseline": 0.17,
+            "baseline_correct": 17,
+            "correct": 17,
+            "examples": 100
+          },
+          "3": {
+            "accuracy": 0.18,
+            "baseline": 0.13,
+            "baseline_correct": 13,
+            "correct": 18,
+            "examples": 100
+          },
+          "4": {
+            "accuracy": 0.19,
+            "baseline": 0.15,
+            "baseline_correct": 15,
+            "correct": 19,
+            "examples": 100
+          }
+        }
+      }
+    }
+  },
+  "run": "20261120-121102-80d334cb",
+  "sources": {
+    "notes/runs/20261120-121102-80d334cb.md": "5fa5a788e3fb2db1c208d49a7f0387a6f8e00c8024d8f55031c17f004b35a109",
+    "runs/20261118-210158-b3642ee4/metrics.json": "946e793ef84a14909cd3c6e440f5291dde691556914426c9fe088f2ce1545360",
+    "runs/20261120-121102-80d334cb/bank.pt": "585918462c5029fb4b5c393a7a95dc12ec9f1b21a5c305c40093357befbd2634",
+    "runs/20261120-121102-80d334cb/metrics.json": "1954f80906e641a33787203ea5733b76d25ae5053bc7c32a642a804514326d7e",
+    "runs/20261120-121102-80d334cb/run.json": "6f3b1b487d69a4ed4d2cf2ac7864957edb3697bb52286ffaebe503a58db552c7",
+    "runs/20261120-121102-80d334cb/traces/parallel-final-train.pt": "fed4ecb4a96136f183ec45ee8a30e61568afe14ff62fe89506dd20009541131e",
+    "runs/20261120-121102-80d334cb/traces/parallel-final-validation_id.pt": "1bf4a9469fe0863f374254c873a2df667a945962b6554f9d034e9b7777d882b1",
+    "runs/20261120-121102-80d334cb/traces/parallel-selected-train.pt": "e1cba853ec3c8560f64386f21f20954c073c802a517099678f09f5357eff65d8",
+    "runs/20261120-121102-80d334cb/traces/parallel-selected-validation_id.pt": "6042b348ff28b656f13f078efc845b36fc1e7cf2bed60fbfcf8db33f27974f60",
+    "runs/20261120-121102-80d334cb/traces/sequential-final-train.pt": "2d4ac56bc0e5fb1170f7f7a506a33e4818364408d796c070a984858925bc2452",
+    "runs/20261120-121102-80d334cb/traces/sequential-final-validation_id.pt": "d82d79da8c4564c8a393e1327edf3a172f51c48d8183b63ebe751848e4f6fc41",
+    "runs/20261120-121102-80d334cb/traces/sequential-selected-train.pt": "0f1bab7eb0a6923f808dad732da95f5f1cc6db96e529098895e3d285a3b8a025",
+    "runs/20261120-121102-80d334cb/traces/sequential-selected-validation_id.pt": "bc4b47bbd4c5d3b74c0f233e74745d648893336c278812f647a1d1462e9a1735"
+  }
+}

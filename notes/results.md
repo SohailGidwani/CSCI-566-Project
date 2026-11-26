@@ -309,3 +309,16 @@ Numbers below are copied from logged runs, with pilot/final and split labels. Fa
   - final: train8=0.6247619047619047, IDselection8=0.0873015873015873(22/252), IDselection16=0.09126984126984126, training-selectedconstant_IDselection=0.1746031746031746. By-length IDselection8correct={'3': 3, '4': 19}; train8={'1': 1.0, '2': 0.9722222222222222, '3': 0.9861111111111112, '4': 0.5474537037037037}.
   - final pilot-only pseudo-OOD5/6accuracy8(tuningdata)={'5': 0.19, '6': 0.17}.
 - Actual total wall_seconds=706.6096747500123, peak_process_rss_mb=620.4375. Candidate gate=False; no trained stopping or executed early-exit compute. Cached verification had zero model executions/new predictions.
+
+## 2026-11-26 · run 037 by path depth (re-analysis of saved predictions; pilot / ID; TA request)
+- [20261126-150358-78135247](runs/20261126-150358-78135247.md) (supersedes 20261126-150111-80100cb1, identical values), `scripts/depth_analysis.py`: zero model executions. Loop-8 predictions from saved 037 traces matched to bank rows by token sequence; per-depth counts recomputed and required to equal the logged `by_depth` counts (they do). Constant class = most frequent training label per rule (S3 class 3, Latin class 0, as recorded); its accuracy at a depth = share of that depth's examples with that gold class; per-depth sums reproduce the logged `constant_accuracy`.
+  - S3 selected training: k1 121/300 (constant 55), k2 116/300 (constant 52), k3 123/300 (constant 43), k4 111/300 (constant 57)
+  - S3 selected ID held-out: k1 17/100 (constant 15), k2 26/100 (constant 17), k3 16/100 (constant 19), k4 13/100 (constant 18)
+  - S3 final training: k1 296/300 (constant 55), k2 299/300 (constant 52), k3 296/300 (constant 43), k4 297/300 (constant 57)
+  - S3 final ID held-out: k1 24/100 (constant 15), k2 23/100 (constant 17), k3 20/100 (constant 19), k4 17/100 (constant 18)
+  - Latin selected training: k1 115/300 (constant 51), k2 119/300 (constant 56), k3 133/300 (constant 54), k4 118/300 (constant 56)
+  - Latin selected ID held-out: k1 21/100 (constant 23), k2 17/100 (constant 17), k3 18/100 (constant 13), k4 19/100 (constant 15)
+  - Latin final training: k1 297/300 (constant 51), k2 297/300 (constant 56), k3 288/300 (constant 54), k4 292/300 (constant 56)
+  - Latin final ID held-out: k1 22/100 (constant 23), k2 16/100 (constant 17), k3 20/100 (constant 13), k4 15/100 (constant 15)
+- Separate depth-one-only model (033 → 034, binding supplied, trained on depth 1 only): 800/800 questions correct on fresh families. Different model and training data; not a matched comparison.
+- Reading: final checkpoints fit training at every depth (288–299/300) while held-out stays at 15–24/100, near the constant class at every depth including depth one; Latin final at depth one is 22/100 vs constant 23/100. One seed; ID validation was also used for checkpoint selection; depths 7–12 never evaluated.

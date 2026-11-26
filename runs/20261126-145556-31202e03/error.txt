@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/depth_analysis.py", line 150, in main
+    rec=build()
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/depth_analysis.py", line 109, in build
+    results={c:by_depth(bank,traces,metrics,c) for c in CONDITIONS}
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/depth_analysis.py", line 43, in by_depth
+    t=traces[(role,split)];src=bank['train'] if split=='train' else bank['validation']
+      ~~~~~~^^^^^^^^^^^^^^
+KeyError: ('selected', 'train')
