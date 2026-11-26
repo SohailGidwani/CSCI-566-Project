@@ -4,7 +4,7 @@
 # The build fails if any block overflows its box, so shorten text rather than shrinking type (20 pt minimum).
 
 title: Can a Neural Network Learn How Long to Think?
-subtitle: Testing what must work before adaptive stopping  ·  S. Gidwani, M. Kalyan, A. Vepamaninti, T. Davis  ·  CSCI 566
+subtitle: What must work before adaptive stopping  ·  S. Gidwani, M. Kalyan, A. Vepamaninti, T. Davis  ·  CSCI 566
 
 question:
   - - "Same graphs, two rules: does a looped network need different amounts of computation for "
@@ -22,4 +22,4 @@ caption:
 takeaway:
   - - {bold: "Worked: "}
     - "a separate depth-one model, given binding, solved {{r_orig}}/{{r_orig_n}} fresh families."
-  - - {bold: "No reliable composition, so no stopping was trained. Question still open."}
+  - - {bold: "No reliable composition, so stopping was never trained. Still open."}

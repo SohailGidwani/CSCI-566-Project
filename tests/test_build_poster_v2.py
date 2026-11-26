@@ -9,13 +9,11 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class PosterV2Tests(unittest.TestCase):
     def test_builds_three_pages_with_bound_values_and_figure_01_chart(self):
-        from pypdf import PdfReader
+        from scripts.build_poster import pdf_page_sizes
         from scripts.build_poster_v2 import build_v2
         with tempfile.TemporaryDirectory() as tmp:
             m=build_v2(tmp)
-            pages=PdfReader(Path(tmp)/'poster_v2.pdf').pages
-            self.assertEqual(len(pages),3)
-            self.assertTrue(all([round(float(x)) for x in p.mediabox[2:]]==[1152,720] for p in pages))
+            self.assertEqual(pdf_page_sizes(Path(tmp)/'poster_v2.pdf'),[(1152.0,720.0)]*3)
         self.assertEqual(m['values']['r_orig']['text'],'400')
         self.assertEqual(m['values']['c_s3_k1']['text'],'24')
         self.assertGreaterEqual(m['min_text_pt'],20)

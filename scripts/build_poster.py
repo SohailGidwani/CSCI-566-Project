@@ -89,6 +89,14 @@ def contrast(fg,bg):
 
 
 MIN_CONTRAST=4.5
+# Wrap at 97% of each box: Linux CI (newer Matplotlib) measures text slightly wider than macOS.
+WRAP_SLACK=.03
+
+
+def pdf_page_sizes(path):
+    """[(width_pt, height_pt), ...] per page, read from the PDF's MediaBox entries (no extra dependency)."""
+    data=Path(path).read_bytes()
+    return [(float(w),float(h)) for w,h in re.findall(rb'/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]',data)]
 
 
 def words(paragraph,styles=STYLES):
@@ -121,11 +129,11 @@ class Layout:
             lines=[[]];cur=0
             for word in words(paragraph,self.styles):
                 ww=sum(self.width(t,size,family,s) for t,s in word)
-                if lines[-1] and cur+space+ww>bw:
+                if lines[-1] and cur+space+ww>bw*(1-WRAP_SLACK):
                     if single:raise ValueError(f'{name} must fit on one line')
                     lines.append([]);cur=0
                 cur+=(space if lines[-1] else 0)+ww;lines[-1].append(word)
-                if ww>bw:raise ValueError(f'{name}: a word is wider than its box')
+                if ww>bw*(1-WRAP_SLACK):raise ValueError(f'{name}: a word is wider than its box')
             for line in lines:
                 x=x0
                 for k,word in enumerate(line):
@@ -200,9 +208,7 @@ def check(root=ROOT,out_dir=None):
         if sha(out_dir/n)!=v:raise ValueError(f'Output changed: {n}')
     for key,v in m['values'].items():
         if dig(json.loads((root/f'runs/{v["run"]}/metrics.json').read_text()),v['pointer'].strip('/').split('/'))!=v['value']:raise ValueError(f'Value mismatch: {key}')
-    from pypdf import PdfReader
-    page=PdfReader(out_dir/'poster.pdf').pages
-    if len(page)!=1 or [round(float(x)) for x in page[0].mediabox[2:]]!=[1152,720]:raise ValueError('Poster must be one 16 x 10 in page')
+    if pdf_page_sizes(out_dir/'poster.pdf')!=[(1152.0,720.0)]:raise ValueError('Poster must be one 16 x 10 in page')
     print(f'PASS: one 16 x 10 in page, {len(m["values"])} source-bound values, {len(m["gates"])} gate claims, '
           f'{len(m["images"])} assets at 100%, text >= {m["min_text_pt"]} pt, {m["body_words"]} body words. No model execution.')
 

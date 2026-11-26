@@ -11,10 +11,8 @@ class PosterBuildTests(unittest.TestCase):
         from scripts.build_poster import build
         with tempfile.TemporaryDirectory() as tmp:
             m=build(tmp)
-            from pypdf import PdfReader
-            pages=PdfReader(Path(tmp)/'poster.pdf').pages
-            self.assertEqual(len(pages),1)
-            self.assertEqual([round(float(x)) for x in pages[0].mediabox[2:]],[1152,720])
+            from scripts.build_poster import pdf_page_sizes
+            self.assertEqual(pdf_page_sizes(Path(tmp)/'poster.pdf'),[(1152.0,720.0)])
         self.assertEqual(m['values']['r_orig']['text'],'400')
         self.assertEqual(m['values']['c_sel_step']['text'],'250')
         self.assertGreaterEqual(m['min_text_pt'],20)
@@ -30,6 +28,18 @@ class PosterBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'overflows'):lay.block('x',[['word '*80]],box=(0,0,4,.5),size=22)
         with self.assertRaisesRegex(ValueError,'below'):lay.block('y',[['hi']],box=(0,0,4,1),size=14)
         with self.assertRaisesRegex(ValueError,'one line'):lay.block('z',[['word '*40]],box=(0,0,4,1),size=22,single=True)
+        plt.close(fig)
+
+    def test_text_that_only_just_fits_is_rejected(self):
+        # Linux CI measures text slightly wider than macOS: lines must keep WRAP_SLACK headroom, not merely fit.
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        from scripts.build_poster import WRAP_SLACK,Layout
+        fig=plt.figure(figsize=(16,10));lay=Layout(fig)
+        w=lay.width('exactly this wide',22,'DejaVu Sans','plain')
+        with self.assertRaisesRegex(ValueError,'one line'):lay.block('tight',[['exactly this wide']],box=(0,0,w*(1+WRAP_SLACK/2),1),size=22,single=True)
+        lay.block('roomy',[['exactly this wide']],box=(0,2,w*(1+2*WRAP_SLACK),1),size=22,single=True)
         plt.close(fig)
 
     def test_low_contrast_text_is_rejected(self):

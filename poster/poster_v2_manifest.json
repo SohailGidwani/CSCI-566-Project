@@ -1,5 +1,5 @@
 {
-  "builder_sha256": "347c4c1895d69fd02e56445339a42935f5e1e02ef33934dfd46f27731a62fc6f",
+  "builder_sha256": "7060b6c6981ce78457e28d7522a1f0a7b1b12e18e71651dc15a8ad695cd8a7be",
   "chart_values": [
     {
       "pointer": "/conditions/parallel/selected/train/loops/8/accuracy",
@@ -171,17 +171,17 @@
       "y": 1.6
     }
   ],
-  "layout_sha256": "822696b28417029ee427583f1d44fd0005b6db3f6964ac285e5c2d240ca725a3",
+  "layout_sha256": "5b1abd101f1d03e2c93738ddd3b3ca20676273db73813c7147fe1327c7dad502",
   "min_contrast": 4.5,
   "min_text_pt": 20.0,
   "model_executions": 0,
   "outputs": {
-    "poster_v2.pdf": "a51761008e3d62d6184016bba53cdeb983b53162e5c86f4127b864820f9b0870",
-    "poster_v2_page1.png": "893af430cf56415be14338220dc5314ee7997cd774feaf90d760c470e6dab19b",
-    "poster_v2_page2.png": "f6172d747a4958ff13655ed35818a0879ec04b770181aa6808ada2253899871f",
-    "poster_v2_page3.png": "5d1efa8950646955f3c4ff475457f4b2e4ad537eaca1fcea79ef264592019960"
+    "poster_v2.pdf": "5e2e8e745d26d7371e5ca24c7a0178eb84879959725b8da20052491a7913561e",
+    "poster_v2_page1.png": "8c36f6b6d9f78ab168a2c7d1573762231207195dbfeddb4e90fa7c940dd79e71",
+    "poster_v2_page2.png": "02622992d4381d2c7047173ba1d9a377ce4d66de7e2083a437030ac4a13cea62",
+    "poster_v2_page3.png": "ce6c4bf354e0789852d7b36b3732605f00ea56fe2590872f64089e0aed0c8533"
   },
-  "page1_words": 98,
+  "page1_words": 97,
   "page_inches": [
     16.0,
     10.0
@@ -204,7 +204,7 @@
     "runs/20261124-122911-08e5cf20/metrics.json": "b4606921d95b0fd74d04ea7095d6d7e3756b265addaf7bfa9edb6f44af99b667",
     "runs/20261124-122911-08e5cf20/run.json": "c7f14033722bc4d088017c16d0ac7583dac38cc7629cf6480293c10acf5b12ad"
   },
-  "spec_sha256": "3abfd6ad8c48a9a79e05855d371f8178d920e02ff9ba888bc5aa18c31c2493c1",
+  "spec_sha256": "33f1dccb51162f187883aa531d739f52f533015748db22fe810cea1adba48680",
   "text_blocks": {
     "page1": [
       {
@@ -386,10 +386,10 @@
           13.0,
           2.1
         ],
-        "lines": 3,
+        "lines": 4,
         "name": "win_caveat",
         "size": 22,
-        "used_in": 1.118
+        "used_in": 1.491
       }
     ]
   },

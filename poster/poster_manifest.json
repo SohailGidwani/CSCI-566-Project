@@ -1,6 +1,6 @@
 {
-  "body_words": 81,
-  "builder_sha256": "822696b28417029ee427583f1d44fd0005b6db3f6964ac285e5c2d240ca725a3",
+  "body_words": 80,
+  "builder_sha256": "5b1abd101f1d03e2c93738ddd3b3ca20676273db73813c7147fe1327c7dad502",
   "gates": [
     {
       "expected": true,
@@ -68,8 +68,8 @@
   "min_text_pt": 20,
   "model_executions": 0,
   "outputs": {
-    "poster.pdf": "659077c7dac67e9dd562ce7d4a453bacc93505a546d674c2a01e6eda4c965e6a",
-    "poster_preview.png": "31dd011016246d413f9c71cfec9091801daa667511269d80861e35b6fd2d513e"
+    "poster.pdf": "73cb2f2a2722ed337b3343f49db77b0c9f282b80997afce7a103c00b13f8ce80",
+    "poster_preview.png": "3d756d8e10802bd51496d6524f2ca5be130fec9756cec80c16accba189a87571"
   },
   "page_inches": [
     16.0,
@@ -89,7 +89,7 @@
     "runs/20261124-122911-08e5cf20/metrics.json": "b4606921d95b0fd74d04ea7095d6d7e3756b265addaf7bfa9edb6f44af99b667",
     "runs/20261124-122911-08e5cf20/run.json": "c7f14033722bc4d088017c16d0ac7583dac38cc7629cf6480293c10acf5b12ad"
   },
-  "spec_sha256": "1a842f144351b395f409f780047fbe17a4e30291ec7eaf91bd7e60851b9064a3",
+  "spec_sha256": "c4ed3f53cd6a3704294d746610c843f6d975adea17c890f7dcee894f0000719c",
   "text_blocks": [
     {
       "box": [
@@ -158,10 +158,10 @@
         6.9,
         2.15
       ],
-      "lines": 4,
+      "lines": 5,
       "name": "takeaway",
       "size": 22,
-      "used_in": 1.691
+      "used_in": 2.064
     }
   ],
   "values": {

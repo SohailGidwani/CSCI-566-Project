@@ -20,7 +20,7 @@ caption:
   - - "Run 037, one seed, {{c_train_n}} / {{c_id_n}} graphs at depths 1–4. Shortcut screen failed; depths 7–12 sealed."
 worked:
   - - {bold: "Worked: "}
-    - "a separate depth-one model, given the query binding, solved {{r_orig}}/{{r_orig_n}} new graphs."
+    - "a separate depth-one model, given the binding, solved {{r_orig}}/{{r_orig_n}} new graphs."
 end: So stopping was never trained. The question is still open.
 
 # Page 2 (backup): how the task works

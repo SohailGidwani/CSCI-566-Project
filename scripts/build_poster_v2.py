@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import sys
 
-from scripts.build_poster import ASSET_DPI,H,MIN_CONTRAST,MIN_PT,PREVIEW_DPI,W,Layout,contrast,dig,image,overlaps
+from scripts.build_poster import ASSET_DPI,H,MIN_CONTRAST,MIN_PT,PREVIEW_DPI,W,Layout,contrast,dig,image,overlaps,pdf_page_sizes
 from scripts.final_figures import Evidence,sha
 import matplotlib
 matplotlib.use('Agg')
@@ -230,9 +230,7 @@ def check_v2(root=ROOT,out_dir=None):
     metrics=json.loads((root/f'runs/{RUNS["graph"]}/metrics.json').read_text())
     for row in m['chart_values']:
         if dig(metrics,row['pointer'].strip('/').split('/'))!=row['value']:raise ValueError('Chart value mismatch')
-    from pypdf import PdfReader
-    pages=PdfReader(out_dir/'poster_v2.pdf').pages
-    if len(pages)!=3 or any([round(float(x)) for x in p.mediabox[2:]]!=[1152,720] for p in pages):raise ValueError('Expected three 16 x 10 in pages')
+    if pdf_page_sizes(out_dir/'poster_v2.pdf')!=[(1152.0,720.0)]*3:raise ValueError('Expected three 16 x 10 in pages')
     print(f'PASS: three 16 x 10 in pages, {len(m["values"])} text values + {len(m["chart_values"])} chart values from run metrics, '
           f'{len(m["gates"])} gate claims, text >= {m["min_text_pt"]} pt and contrast >= {m["min_contrast"]}:1, '
           f'{m["page1_words"]} words on page 1. No model execution.')
