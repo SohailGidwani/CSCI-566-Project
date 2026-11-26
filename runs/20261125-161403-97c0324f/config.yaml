@@ -1,0 +1,16 @@
+stage: progress_update_build
+seed: null
+source_runs:
+  midterm: 20261024-213605-a0d7347c
+  serialization: 20261116-234225-0c2c9075
+  query: 20261117-000350-f55e8602
+  multi: 20261117-110723-60d6b0a7
+  readout: 20261118-104512-3c19de3c
+  structured: 20261118-202943-68fbf2ce
+  retrieval: 20261118-210158-b3642ee4
+  audit: 20261119-121842-6ff8f7dd
+  graph: 20261120-121102-80d334cb
+  unmasked: 20261121-195422-885e9313
+  masked: 20261124-121455-5cfff76c
+  sequence: 20261124-122911-08e5cf20
+output: report/progress_update/progress_update.pdf

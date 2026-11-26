@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/report/progress_update/build.py", line 100, in main
+    pages=render(html,HERE/'progress_update.pdf')
+  File "/Users/sohail/Documents/CSCI-566-Project/report/progress_update/build.py", line 92, in render
+    if len(document.pages)!=2:raise ValueError(f'Update must be exactly 2 pages, got {len(document.pages)}')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Update must be exactly 2 pages, got 3

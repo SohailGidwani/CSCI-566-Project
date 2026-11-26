@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress since the midterm · CSCI 566</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.7in 0.6in 0.7in;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8.5pt Helvetica, Arial, sans-serif; color: #61666c; } }
+html { font: 10pt/1.36 Georgia, "Times New Roman", serif; color: #20242a; }
+h1 { font-size: 17pt; margin: 0 0 2pt; font-weight: normal; }
+.sub { font: 9pt Helvetica, Arial, sans-serif; color: #4a4f55; margin: 0 0 9pt; }
+h2 { font: bold 10.5pt Helvetica, Arial, sans-serif; margin: 9pt 0 3pt; color: #20242a; }
+p { margin: 0 0 5pt; }
+.row { display: flex; gap: 14pt; align-items: flex-start; }
+.row .text { flex: 1; }
+figure { margin: 0; }
+figcaption { font: 8pt/1.3 Helvetica, Arial, sans-serif; color: #4a4f55; margin-top: 2pt; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; font: 8.4pt/1.3 Helvetica, Arial, sans-serif; margin: 2pt 0 5pt; }
+th { text-align: left; border-bottom: 1px solid #20242a; padding: 2pt 4pt; font-weight: bold; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+td { border-bottom: 1px solid #dcdfe2; padding: 2.4pt 4pt; vertical-align: top; }
+td.run { white-space: nowrap; color: #4a4f55; }
+.fail { color: #b84a0e; font-weight: bold; }
+.pass { color: #0072b2; font-weight: bold; }
+ul, ol { margin: 0 0 5pt; padding-left: 15pt; }
+li { margin-bottom: 2pt; }
+.note { font: 8pt Helvetica, Arial, sans-serif; color: #61666c; }
+</style>
+</head>
+<body>
+<h1>Progress since the midterm</h1>
+<p class="sub">CSCI 566 · Can a Neural Network Learn How Long to Think? · November 25, 2026<br>Sohail Haresh Gidwani, Manaswi Kalyan, Aditya Raj Vepamaninti, Tyler Davis</p>
+
+<h2>Summary</h2>
+<p>We asked whether a looped (recurrent) Transformer learns to spend different amounts of computation on two composition rules applied to the same graphs: an associative rule (S3 permutation composition) and a non-associative Latin-square rule. The plan was to train a learned stopping policy once a fixed-loop solver had learned the task. Since the midterm we have run a series of small pilots, each with a learning gate declared before it ran, to find out why the solver was not learning. The model fits its training data but does not generalize composition, even when we give it the query binding explicitly. A separate model given that binding does solve fresh depth-one questions perfectly. Because no solver passed its learning gate, we never trained the stopping policy, and our original question is still open.</p>
+
+<div class="row" style="margin-top: 4pt;">
+<figure style="width: 2.3in;"><img src="../../poster/overview/operator_example.png" style="width: 2.3in; display: block;" alt="Illustrative example: the gold answer combines path labels left to right; regrouping leaves S3 unchanged but changes the Latin answer."></figure>
+<div class="text">
+<h2 style="margin-top: 0;">Task</h2>
+<p>Each puzzle is a graph with 24 nodes, 32 labeled directed edges and a query (s, t) with exactly one path. The answer is the path's labels combined left to right under the rule (example at left: regrouping changes only the Latin answer), one of six classes. Graph and query are paired across the two rules, so only the rule changes. Path length (depth) and distractor counts are never model inputs. Pilots train and validate on depths 1–4; depths 7–12 are a sealed test set that has never been evaluated.</p>
+</div>
+</div>
+
+<h2>Where the midterm stopped (November 5)</h2>
+<p>The original model reads the puzzle as 100 tokens and applies one shared Transformer layer in a loop, re-injecting the input each time. Its final checkpoints reached {{mt_s3_train}} (S3) and {{mt_lat_train}} (Latin) training accuracy, but only {{mt_s3_id}} and {{mt_lat_id}} on held-out graphs at the same depths, against a six-class chance level of 16.7%. Depth-one retrieval, which needs no composition at all, failed in the same way.</p>
+
+<h2>What we ran after the midterm</h2>
+<table>
+<colgroup><col style="width: 0.62in;"><col style="width: 2.6in;"><col></colgroup>
+<thead><tr><th>Run</th><th>What changed</th><th>Outcome</th></tr></thead>
+<tr><td class="run">025</td><td>Depth one, original model: edge order and entity names re-shuffled during training</td><td><span class="fail">Gate failed</span> on a fresh acceptance set.</td></tr>
+<tr><td class="run">026</td><td>Swap the query's endpoints on trained 025 models (no training)</td><td>{{q_fixed}}/{{q_fixed_n}} and {{q_aug}}/{{q_aug_n}} predictions stayed the same although every correct answer changed. The model barely reads the query.</td></tr>
+<tr><td class="run">029, 031</td><td>Depth one: two queries per graph; then a query-conditioned readout</td><td><span class="fail">Both gates failed.</span></td></tr>
+<tr><td class="run">033 → 034</td><td>New structured input: 32 edge records + 1 query record, with explicit flags marking which edges touch the query endpoints. Trained on depth one only</td><td><span class="pass">Passed.</span> Fresh confirmation: both queries correct in {{r_orig}}/{{r_orig_n}} new graph families, and again with entities renamed and edges reordered. Correct after one loop.</td></tr>
+<tr><td class="run">035</td><td>Leakage audit of the structured input: can simple classifiers predict depth?</td><td>Over depths 1–6, yes: {{aud_log}} (logistic) vs 16.7% chance. <span class="fail">Screen failed.</span> One known visible cue: a direct s→t edge marks depth one. Over depths 2–6 the tested features showed no signal ({{aud_multi_log}} vs 20% chance).</td></tr>
+<tr><td class="run">037</td><td>Structured input, mixed depths 1–4, S3 vs Latin (figure below)</td><td>Final training {{c_s3_final_train}} / {{c_lat_final_train}}; held-out {{c_s3_final_id}} / {{c_lat_final_id}} against a constant-class baseline of {{c_s3_const}} / {{c_lat_const}}. <span class="fail">Gate failed.</span></td></tr>
+<tr><td class="run">038–040</td><td>Auxiliary check without graph search: path relations given in order</td><td>Tiny-set fit failed ({{u_correct}}/{{u_n}}) until padding was masked ({{m_s3}}/{{m_n}} in {{m_steps}} updates). Full pilot, held-out: S3 {{s_s3_id}} (baseline {{s_s3_const}}), Latin {{s_lat_id}} (baseline {{s_lat_const}}). <span class="fail">Both gates failed.</span></td></tr>
+</table>
+
+<figure style="margin: 2pt 0 6pt;"><img src="graph_037.png" style="width: 100%; display: block;">
+<figcaption>Run 037, structured input with supplied binding (one seed, 8 loops; 1,200 training and 400 held-out graphs at depths 1–4). Selected = lowest validation loss (step 250); final = step 2,000. Bar labels rounded to whole percent; exact values in the table. Dotted lines: constant-class baseline chosen from training labels.</figcaption></figure>
+<h2>What this shows, and what it does not</h2>
+<ul>
+<li>On graphs, fitting the training data was not the bottleneck; generalizing composition was. The query-swap probe (026) shows one concrete failure: the original model's selected checkpoints largely ignored the query.</li>
+<li>With the binding supplied explicitly, a model learned depth-one retrieval; with the same kind of input, mixed-depth composition still failed.</li>
+<li>The 034 success and 037's weak depth-one accuracy ({{c_s3_k1}}/{{c_k1_n}} for S3 at the final checkpoint) come from different models trained on different data. We did not run a matched comparison.</li>
+<li>No learned stopping policy was trained, so we have no result on adaptive computation and no S3 vs Latin compute comparison.</li>
+<li>Limits: one seed per pilot; validation data was also used to select checkpoints; the structured input failed the full-depth shortcut screen.</li>
+</ul>
+
+<h2>Proposed final scope</h2>
+<p>A controlled study of what has to work before learned adaptive computation can be tested: the paired benchmark and leakage audits, the diagnosis above, and a precise account of why the stopping experiment was gated, with its protocol as future work. We do not plan new training runs unless you advise one. The remaining time goes to the poster (November 30) and the final report (due December 7).</p>
+
+<h2>Questions for you</h2>
+<ol>
+<li>Is this scope acceptable for the final report, given that the stopping policy itself was never trained?</li>
+<li>Is there one analysis or bounded experiment you would consider essential before submission, for example a second seed of the composition pilot (037)?</li>
+<li>For the poster session, is leading with the composition failure as our main finding the right emphasis?</li>
+</ol>
+<p class="note">Run numbers refer to our logged experiment records; every number in this update is filled in from those records when the document is built.</p>
+</body>
+</html>
