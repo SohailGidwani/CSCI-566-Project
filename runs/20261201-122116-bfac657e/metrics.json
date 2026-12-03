@@ -1,0 +1,50 @@
+{
+  "examples": {
+    "held_out": {
+      "bank_row": 2,
+      "gold": {
+        "Latin": 2,
+        "S3": 5
+      },
+      "labels": [
+        1,
+        1,
+        5
+      ],
+      "loop8": {
+        "Latin": {
+          "final": 0,
+          "selected": 0
+        },
+        "S3": {
+          "final": 1,
+          "selected": 1
+        }
+      }
+    },
+    "training": {
+      "bank_row": 6,
+      "gold": {
+        "Latin": 4,
+        "S3": 3
+      },
+      "labels": [
+        3,
+        3,
+        4
+      ],
+      "loop8": {
+        "Latin": {
+          "final": 4,
+          "selected": 1
+        },
+        "S3": {
+          "final": 3,
+          "selected": 5
+        }
+      }
+    }
+  },
+  "model_executions": 0,
+  "new_model_predictions": 0
+}

@@ -1,0 +1,238 @@
+name,kind,file,pointer,raw,display,formula
+AssocS,derived,src/data/operators.py,TABLES,0,0,"properties(TABLES[""parallel""])[""associativity_failures""] over 216 triples"
+AssocL,derived,src/data/operators.py,TABLES,169,169,"properties(TABLES[""sequential""])[""associativity_failures""] over 216 triples"
+AssocSub,derived,src/data/operators.py,TABLES,144,144,"properties(TABLES[""sub""])[""associativity_failures""] over 216 triples"
+AssocAdd,derived,src/data/operators.py,TABLES,0,0,"properties(TABLES[""add""])[""associativity_failures""] over 216 triples"
+AuditLogistic,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/logistic/accuracy,0.16916666666666666,16.9,"100*x, half-up to 0.1"
+AuditLogisticLo,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/logistic/bootstrap_95/0,0.14833333333333334,14.8,"100*x, half-up to 0.1"
+AuditLogisticHi,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/logistic/bootstrap_95/1,0.19,19.0,"100*x, half-up to 0.1"
+AuditLogisticP,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/logistic/permutation_p,0.38,0.38,
+SAuditAllLogistic,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/logistic/accuracy,0.33666666666666667,33.7,"100*x, half-up to 0.1"
+SAuditAllLogisticLo,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/logistic/bootstrap_95/0,0.31,31.0,"100*x, half-up to 0.1"
+SAuditAllLogisticHi,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/logistic/bootstrap_95/1,0.3641666666666667,36.4,"100*x, half-up to 0.1"
+SAuditAllLogisticP,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/logistic/permutation_p,0.01,0.01,
+SAuditMultiLogistic,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/logistic/accuracy,0.204,20.4,"100*x, half-up to 0.1"
+SAuditMultiLogisticLo,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/logistic/bootstrap_95/0,0.179,17.9,"100*x, half-up to 0.1"
+SAuditMultiLogisticHi,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/logistic/bootstrap_95/1,0.226,22.6,"100*x, half-up to 0.1"
+SAuditMultiLogisticP,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/logistic/permutation_p,0.37,0.37,
+AuditForest,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/forest/accuracy,0.16916666666666666,16.9,"100*x, half-up to 0.1"
+AuditForestLo,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/forest/bootstrap_95/0,0.1483125,14.8,"100*x, half-up to 0.1"
+AuditForestHi,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/forest/bootstrap_95/1,0.19,19.0,"100*x, half-up to 0.1"
+AuditForestP,copied,runs/20261024-223415-34ca3a84/metrics.json,/nuisance/forest/permutation_p,0.38,0.38,
+SAuditAllForest,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/forest/accuracy,0.325,32.5,"100*x, half-up to 0.1"
+SAuditAllForestLo,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/forest/bootstrap_95/0,0.30083333333333334,30.1,"100*x, half-up to 0.1"
+SAuditAllForestHi,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/forest/bootstrap_95/1,0.35085416666666663,35.1,"100*x, half-up to 0.1"
+SAuditAllForestP,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/all_depths/forest/permutation_p,0.01,0.01,
+SAuditMultiForest,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/forest/accuracy,0.186,18.6,"100*x, half-up to 0.1"
+SAuditMultiForestLo,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/forest/bootstrap_95/0,0.161,16.1,"100*x, half-up to 0.1"
+SAuditMultiForestHi,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/forest/bootstrap_95/1,0.20802499999999996,20.8,"100*x, half-up to 0.1"
+SAuditMultiForestP,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/screens/multi_edge/forest/permutation_p,0.82,0.82,
+SAuditFeatures,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/feature_count,284,284,
+SAuditDirect,copied,runs/20261119-121842-6ff8f7dd/metrics.json,/direct_edge_control/correct,2400,"2,400",
+ParamsOriginal,copied,runs/20261020-234554-3b19a205/metrics.json,/unique_parameters,265863,"265,863",
+SecondsPerStep,copied,runs/20261020-234554-3b19a205/metrics.json,/seconds_per_step,0.056081330488203095,0.056,
+ParamsStructured,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/unique_parameters,286215,"286,215",
+GraphWall,copied,runs/20261120-121102-80d334cb/run.json,/wall_seconds,140.66345704102423,141,
+DepthCIHalf,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/validation_id/loops/8/accuracy,7.98324144693119,8,"100*1.96*sqrt(p(1-p)/100), normal approximation, 100 puzzles per depth"
+GraphPresentations,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/steps and /conditions/parallel/final/train/examples,53.333333333333336,53,steps x batch 32 / training examples
+ParamsLocal,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/edge/unique_parameters,331655,"331,655",
+ParamsReadout,copied,runs/20261118-104512-3c19de3c/metrics.json,/phases/pilot/query/unique_parameters,298631,"298,631",
+OverfitSteps,copied,runs/20261024-225005-6b4b2551/metrics.json,/conditions/parallel/steps,100,100,
+PilotSSelTrain,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/parallel/selected/training/accuracy_by_loop/7,0.2991666793823242,29.9,"100*x, half-up to 0.1"
+PilotSSelID,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/parallel/selected/validation_id/accuracy_by_loop/7,0.1550000011920929,15.5,"100*x, half-up to 0.1"
+PilotSFinTrain,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/parallel/final/training/accuracy_by_loop/7,0.940833330154419,94.1,"100*x, half-up to 0.1"
+PilotSFinID,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/parallel/final/validation_id/accuracy_by_loop/7,0.17749999463558197,17.8,"100*x, half-up to 0.1"
+DataSTrain,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/parallel/training_accuracy_by_loop/7,0.1915999948978424,19.2,"100*x, half-up to 0.1"
+DataSID,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/parallel/validation_id/accuracy_by_loop/7,0.17000000178813934,17.0,"100*x, half-up to 0.1"
+DataSStep,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/parallel/selection/best_step,1000,"1,000",
+PilotLSelTrain,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/sequential/selected/training/accuracy_by_loop/7,0.29750001430511475,29.8,"100*x, half-up to 0.1"
+PilotLSelID,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/sequential/selected/validation_id/accuracy_by_loop/7,0.17000000178813934,17.0,"100*x, half-up to 0.1"
+PilotLFinTrain,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/sequential/final/training/accuracy_by_loop/7,0.9574999809265137,95.8,"100*x, half-up to 0.1"
+PilotLFinID,copied,runs/20261024-213605-a0d7347c/metrics.json,/conditions/sequential/final/validation_id/accuracy_by_loop/7,0.20000000298023224,20.0,"100*x, half-up to 0.1"
+DataLTrain,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/sequential/training_accuracy_by_loop/7,0.1624000072479248,16.2,"100*x, half-up to 0.1"
+DataLID,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/sequential/validation_id/accuracy_by_loop/7,0.16249999403953552,16.3,"100*x, half-up to 0.1"
+DataLStep,copied,runs/20261026-201158-5295f871/metrics.json,/conditions/sequential/selection/best_step,1000,"1,000",
+DataSConst,copied,runs/20261026-201158-5295f871/analysis.json,/conditions/parallel/training_selected_constant_id_accuracy,0.1525000035762787,15.3,
+DataLConst,copied,runs/20261026-201158-5295f871/analysis.json,/conditions/sequential/training_selected_constant_id_accuracy,0.20999999344348907,21.0,
+DepthOneSelTrain,copied,runs/20261026-211304-27430798/metrics.json,/conditions/parallel/selected_checkpoint_train_accuracy,0.28333333134651184,28.3,"100*x, half-up to 0.1"
+DepthOneSelID,copied,runs/20261026-211304-27430798/metrics.json,/conditions/parallel/validation_id/accuracy_by_loop/7,0.18000000715255737,18.0,"100*x, half-up to 0.1"
+DepthOneFinTrain,copied,runs/20261026-211304-27430798/metrics.json,/conditions/parallel/final_checkpoint_train_accuracy,0.8799999952316284,88.0,"100*x, half-up to 0.1"
+DepthOneFinID,copied,runs/20261026-211304-27430798/metrics.json,/conditions/parallel/final_checkpoint_validation_accuracy,0.1850000023841858,18.5,"100*x, half-up to 0.1"
+DepthOneConst,copied,runs/20261026-211304-27430798/metrics.json,/conditions/parallel/constant_baseline/id_accuracy,0.20250000059604645,20.3,"100*x, half-up to 0.1"
+ProbeOriginal,copied,runs/20261103-131355-6ce73048/metrics.json,/checkpoints/final/training/original/accuracy,0.90625,90.6,"100*x, half-up to 0.1"
+ProbeQuery,copied,runs/20261103-131355-6ce73048/metrics.json,/checkpoints/final/training/query_relation/accuracy,0.0625,6.3,"100*x, half-up to 0.1"
+ProbeQueryAgree,copied,runs/20261103-131355-6ce73048/metrics.json,/checkpoints/final/training/query_relation/prediction_agreement,0.9375,93.8,"100*x, half-up to 0.1"
+ProbeOrderAgree,copied,runs/20261103-131355-6ce73048/metrics.json,/checkpoints/final/training/edge_order/prediction_agreement,0.265625,26.6,"100*x, half-up to 0.1"
+ProbeNameAgree,copied,runs/20261103-131355-6ce73048/metrics.json,/checkpoints/final/training/entity_names/prediction_agreement,0.28125,28.1,"100*x, half-up to 0.1"
+LocalPointSelTrain,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/pointwise/selected/training/accuracy_by_loop/7,0.27000001072883606,27.0,"100*x, half-up to 0.1"
+LocalPointSelID,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/pointwise/selected/validation_id/accuracy_by_loop/7,0.1850000023841858,18.5,"100*x, half-up to 0.1"
+LocalPointFinTrain,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/pointwise/final/training/accuracy_by_loop/7,0.862500011920929,86.3,"100*x, half-up to 0.1"
+LocalPointFinID,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/pointwise/final/validation_id/accuracy_by_loop/7,0.19499999284744263,19.5,"100*x, half-up to 0.1"
+LocalEdgeSelTrain,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/edge/selected/training/accuracy_by_loop/7,0.35749998688697815,35.8,"100*x, half-up to 0.1"
+LocalEdgeSelID,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/edge/selected/validation_id/accuracy_by_loop/7,0.20000000298023224,20.0,"100*x, half-up to 0.1"
+LocalEdgeFinTrain,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/edge/final/training/accuracy_by_loop/7,0.9683333039283752,96.8,"100*x, half-up to 0.1"
+LocalEdgeFinID,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/edge/final/validation_id/accuracy_by_loop/7,0.19249999523162842,19.3,"100*x, half-up to 0.1"
+LocalConst,copied,runs/20261103-175655-7c556da4/metrics.json,/arms/pointwise/constant_baseline/id_accuracy,0.20250000059604645,20.3,"100*x, half-up to 0.1"
+SerialFixedSel,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/fixed/selected/selection/accuracy_by_loop/7,0.18,18.0,"100*x, half-up to 0.1"
+SerialFixedAcc,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/fixed/selected/acceptance/original/correct_by_loop/7,80,80,
+SerialFixedStep,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/fixed/selected_step,250,250,
+SerialAugSel,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/augmented/selected/selection/accuracy_by_loop/7,0.2725,27.3,"100*x, half-up to 0.1"
+SerialAugAcc,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/augmented/selected/acceptance/original/correct_by_loop/7,93,93,
+SerialAugStep,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/augmented/selected_step,750,750,
+SerialConst,copied,runs/20261116-234225-0c2c9075/metrics.json,/arms/fixed/constant_baseline/selection_accuracy,0.2025,20.3,"100*x, half-up to 0.1"
+SwapFixedUnchanged,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/fixed/pools/selection/unchanged_predictions,391,391,
+SwapFixedBoth,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/fixed/pools/selection/both_correct,0,0,
+SwapFixedCorrect,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/fixed/pools/selection/original_correct,72,72,
+SwapFixedRetained,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/fixed/pools/selection/originally_correct_retained_now_wrong,70,70,
+SwapFixedAgree,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/fixed/pools/selection/prediction_agreement,0.9775,97.8,"100*x, half-up to 0.1"
+SwapAugUnchanged,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/augmented/pools/selection/unchanged_predictions,395,395,
+SwapAugBoth,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/augmented/pools/selection/both_correct,0,0,
+SwapAugCorrect,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/augmented/pools/selection/original_correct,109,109,
+SwapAugRetained,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/augmented/pools/selection/originally_correct_retained_now_wrong,107,107,
+SwapAugAgree,copied,runs/20261117-000350-f55e8602/metrics.json,/arms/augmented/pools/selection/prediction_agreement,0.9875,98.8,"100*x, half-up to 0.1"
+MQMultiBoth,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/multi/selected/acceptance/original/both_correct,0,0,
+MQMultiUnch,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/multi/selected/acceptance/original/unchanged_predictions,393,393,
+MQMultiSel,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/multi/selected/selection/accuracy,0.23375,23.4,"100*x, half-up to 0.1"
+MQSingleBoth,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/single/selected/acceptance/original/both_correct,2,2,
+MQSingleUnch,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/single/selected/acceptance/original/unchanged_predictions,392,392,
+MQSingleSel,copied,runs/20261117-110723-60d6b0a7/metrics.json,/arms/single/selected/selection/accuracy,0.24375,24.4,"100*x, half-up to 0.1"
+ROConstBoth,copied,runs/20261118-104512-3c19de3c/metrics.json,/phases/pilot/constant/selected/selection_views/original/both_correct,0,0,
+ROConstSel,copied,runs/20261118-104512-3c19de3c/metrics.json,/phases/pilot/constant/selected/selection_views/original/accuracy,0.24,24.0,"100*x, half-up to 0.1"
+ROQueryBoth,copied,runs/20261118-104512-3c19de3c/metrics.json,/phases/pilot/query/selected/selection_views/original/both_correct,2,2,
+ROQuerySel,copied,runs/20261118-104512-3c19de3c/metrics.json,/phases/pilot/query/selected/selection_views/original/accuracy,0.2275,22.8,"100*x, half-up to 0.1"
+StructTrainBoth,copied,runs/20261118-202943-68fbf2ce/metrics.json,/phases/pilot/selected/train/both_correct,1200,"1,200",
+ConfOrig,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/original/both_correct,400,400,
+ConfOrigQ,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/original/correct,800,800,
+ConfNames,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/entity_names/both_correct,400,400,
+ConfNamesQ,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/entity_names/correct,800,800,
+ConfOrder,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/edge_order/both_correct,400,400,
+ConfOrderQ,copied,runs/20261118-210158-b3642ee4/metrics.json,/views/edge_order/correct,800,800,
+GSSelTrainCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/train/loops/8/correct over /conditions/parallel/selected/train/examples,"[471, 1200]","471/1,200",
+GSSelTrain,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/train/loops/8/correct over /conditions/parallel/selected/train/examples,0.3925,39.3,"100*correct/total, half-up to 0.1"
+GSSelIDCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/validation_id/loops/8/correct over /conditions/parallel/selected/validation_id/examples,"[72, 400]",72/400,
+GSSelID,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/validation_id/loops/8/correct over /conditions/parallel/selected/validation_id/examples,0.18,18.0,"100*correct/total, half-up to 0.1"
+GSSelIDLong,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/validation_id/loops/16/accuracy,0.185,18.5,"100*x, half-up to 0.1"
+GSSelProxy,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected/pseudo_ood/loops/8/accuracy,0.19,19.0,"100*x, half-up to 0.1"
+GSFinTrainCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/train/loops/8/correct over /conditions/parallel/final/train/examples,"[1188, 1200]","1,188/1,200",
+GSFinTrain,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/train/loops/8/correct over /conditions/parallel/final/train/examples,0.99,99.0,"100*correct/total, half-up to 0.1"
+GSFinIDCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/validation_id/loops/8/correct over /conditions/parallel/final/validation_id/examples,"[84, 400]",84/400,
+GSFinID,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/validation_id/loops/8/correct over /conditions/parallel/final/validation_id/examples,0.21,21.0,"100*correct/total, half-up to 0.1"
+GSFinIDLong,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/validation_id/loops/16/accuracy,0.2025,20.3,"100*x, half-up to 0.1"
+GSFinProxy,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/pseudo_ood/loops/8/accuracy,0.145,14.5,"100*x, half-up to 0.1"
+GSConst,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/final/validation_id/constant_accuracy,0.1725,17.3,"100*x, half-up to 0.1"
+GSConstClass,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/constant_baseline/selected_class,3,3,
+GSStep,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/parallel/selected_step,250,250,
+GLSelTrainCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/train/loops/8/correct over /conditions/sequential/selected/train/examples,"[485, 1200]","485/1,200",
+GLSelTrain,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/train/loops/8/correct over /conditions/sequential/selected/train/examples,0.4041666666666667,40.4,"100*correct/total, half-up to 0.1"
+GLSelIDCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/validation_id/loops/8/correct over /conditions/sequential/selected/validation_id/examples,"[75, 400]",75/400,
+GLSelID,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/validation_id/loops/8/correct over /conditions/sequential/selected/validation_id/examples,0.1875,18.8,"100*correct/total, half-up to 0.1"
+GLSelIDLong,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/validation_id/loops/16/accuracy,0.185,18.5,"100*x, half-up to 0.1"
+GLSelProxy,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected/pseudo_ood/loops/8/accuracy,0.175,17.5,"100*x, half-up to 0.1"
+GLFinTrainCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/train/loops/8/correct over /conditions/sequential/final/train/examples,"[1174, 1200]","1,174/1,200",
+GLFinTrain,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/train/loops/8/correct over /conditions/sequential/final/train/examples,0.9783333333333334,97.8,"100*correct/total, half-up to 0.1"
+GLFinIDCount,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/validation_id/loops/8/correct over /conditions/sequential/final/validation_id/examples,"[73, 400]",73/400,
+GLFinID,derived,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/validation_id/loops/8/correct over /conditions/sequential/final/validation_id/examples,0.1825,18.3,"100*correct/total, half-up to 0.1"
+GLFinIDLong,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/validation_id/loops/16/accuracy,0.1925,19.3,"100*x, half-up to 0.1"
+GLFinProxy,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/pseudo_ood/loops/8/accuracy,0.11,11.0,"100*x, half-up to 0.1"
+GLConst,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/final/validation_id/constant_accuracy,0.17,17.0,"100*x, half-up to 0.1"
+GLConstClass,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/constant_baseline/selected_class,0,0,
+GLStep,copied,runs/20261120-121102-80d334cb/metrics.json,/conditions/sequential/selected_step,250,250,
+DSSelA,copied,poster/depth/depth_037.json,/results/parallel/selected/validation_id/1/correct,17,17,
+DSFinA,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/1/correct,24,24,
+DSConstA,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/1/baseline_correct,15,15,
+DSTrainA,copied,poster/depth/depth_037.json,/results/parallel/final/train/1/correct,296,296,
+DSSelB,copied,poster/depth/depth_037.json,/results/parallel/selected/validation_id/2/correct,26,26,
+DSFinB,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/2/correct,23,23,
+DSConstB,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/2/baseline_correct,17,17,
+DSTrainB,copied,poster/depth/depth_037.json,/results/parallel/final/train/2/correct,299,299,
+DSSelC,copied,poster/depth/depth_037.json,/results/parallel/selected/validation_id/3/correct,16,16,
+DSFinC,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/3/correct,20,20,
+DSConstC,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/3/baseline_correct,19,19,
+DSTrainC,copied,poster/depth/depth_037.json,/results/parallel/final/train/3/correct,296,296,
+DSSelD,copied,poster/depth/depth_037.json,/results/parallel/selected/validation_id/4/correct,13,13,
+DSFinD,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/4/correct,17,17,
+DSConstD,copied,poster/depth/depth_037.json,/results/parallel/final/validation_id/4/baseline_correct,18,18,
+DSTrainD,copied,poster/depth/depth_037.json,/results/parallel/final/train/4/correct,297,297,
+DLSelA,copied,poster/depth/depth_037.json,/results/sequential/selected/validation_id/1/correct,21,21,
+DLFinA,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/1/correct,22,22,
+DLConstA,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/1/baseline_correct,23,23,
+DLTrainA,copied,poster/depth/depth_037.json,/results/sequential/final/train/1/correct,297,297,
+DLSelB,copied,poster/depth/depth_037.json,/results/sequential/selected/validation_id/2/correct,17,17,
+DLFinB,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/2/correct,16,16,
+DLConstB,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/2/baseline_correct,17,17,
+DLTrainB,copied,poster/depth/depth_037.json,/results/sequential/final/train/2/correct,297,297,
+DLSelC,copied,poster/depth/depth_037.json,/results/sequential/selected/validation_id/3/correct,18,18,
+DLFinC,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/3/correct,20,20,
+DLConstC,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/3/baseline_correct,13,13,
+DLTrainC,copied,poster/depth/depth_037.json,/results/sequential/final/train/3/correct,288,288,
+DLSelD,copied,poster/depth/depth_037.json,/results/sequential/selected/validation_id/4/correct,19,19,
+DLFinD,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/4/correct,15,15,
+DLConstD,copied,poster/depth/depth_037.json,/results/sequential/final/validation_id/4/baseline_correct,15,15,
+DLTrainD,copied,poster/depth/depth_037.json,/results/sequential/final/train/4/correct,292,292,
+UnmaskedCorrect,copied,runs/20261121-195422-885e9313/metrics.json,/conditions/parallel/overfit/measurement/correct_by_loop/3,14,14,
+UnmaskedSteps,copied,runs/20261121-195422-885e9313/metrics.json,/conditions/parallel/overfit/steps,1500,"1,500",
+MaskedSteps,copied,runs/20261124-121455-5cfff76c/metrics.json,/conditions/parallel/overfit/steps,100,100,
+QSSelTrainCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/train/correct_by_loop/7 over /conditions/parallel/selected/train/examples,"[432, 1050]","432/1,050",
+QSSelTrain,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/train/correct_by_loop/7 over /conditions/parallel/selected/train/examples,0.4114285714285714,41.1,"100*correct/total, half-up to 0.1"
+QSSelIDCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/selection/correct_by_loop/7 over /conditions/parallel/selected/selection/examples,"[79, 252]",79/252,
+QSSelID,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/selection/correct_by_loop/7 over /conditions/parallel/selected/selection/examples,0.3134920634920635,31.3,"100*correct/total, half-up to 0.1"
+QSSelIDLong,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/selection/accuracy_by_loop/15,0.27380952380952384,27.4,"100*x, half-up to 0.1"
+QSFinTrainCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/final/train/correct_by_loop/7 over /conditions/parallel/final/train/examples,"[912, 1050]","912/1,050",
+QSFinTrain,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/final/train/correct_by_loop/7 over /conditions/parallel/final/train/examples,0.8685714285714285,86.9,"100*correct/total, half-up to 0.1"
+QSFinIDCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/final/selection/correct_by_loop/7 over /conditions/parallel/final/selection/examples,"[118, 252]",118/252,
+QSFinID,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/final/selection/correct_by_loop/7 over /conditions/parallel/final/selection/examples,0.46825396825396826,46.8,"100*correct/total, half-up to 0.1"
+QSFinIDLong,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/final/selection/accuracy_by_loop/15,0.4126984126984127,41.3,"100*x, half-up to 0.1"
+QSConst,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected/selection/constant_accuracy,0.12301587301587301,12.3,"100*x, half-up to 0.1"
+QSStep,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/parallel/selected_step,500,500,
+QLSelTrainCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/train/correct_by_loop/7 over /conditions/sequential/selected/train/examples,"[212, 1050]","212/1,050",
+QLSelTrain,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/train/correct_by_loop/7 over /conditions/sequential/selected/train/examples,0.2019047619047619,20.2,"100*correct/total, half-up to 0.1"
+QLSelIDCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/selection/correct_by_loop/7 over /conditions/sequential/selected/selection/examples,"[41, 252]",41/252,
+QLSelID,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/selection/correct_by_loop/7 over /conditions/sequential/selected/selection/examples,0.1626984126984127,16.3,"100*correct/total, half-up to 0.1"
+QLSelIDLong,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/selection/accuracy_by_loop/15,0.15873015873015872,15.9,"100*x, half-up to 0.1"
+QLFinTrainCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/final/train/correct_by_loop/7 over /conditions/sequential/final/train/examples,"[656, 1050]","656/1,050",
+QLFinTrain,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/final/train/correct_by_loop/7 over /conditions/sequential/final/train/examples,0.6247619047619047,62.5,"100*correct/total, half-up to 0.1"
+QLFinIDCount,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/final/selection/correct_by_loop/7 over /conditions/sequential/final/selection/examples,"[22, 252]",22/252,
+QLFinID,derived,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/final/selection/correct_by_loop/7 over /conditions/sequential/final/selection/examples,0.0873015873015873,8.7,"100*correct/total, half-up to 0.1"
+QLFinIDLong,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/final/selection/accuracy_by_loop/15,0.09126984126984126,9.1,"100*x, half-up to 0.1"
+QLConst,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected/selection/constant_accuracy,0.1746031746031746,17.5,"100*x, half-up to 0.1"
+QLStep,copied,runs/20261124-122911-08e5cf20/metrics.json,/conditions/sequential/selected_step,250,250,
+ExHRow,copied,report/final/worked_example.json,/examples/held_out/bank_row,2,2,
+ExHSGold,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/gold,5,5,
+ExHSPred,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/predictions/final/by_loop/7,1,1,
+ExHSPredSel,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/predictions/selected/by_loop/7,1,1,
+ExHSRight,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/right_grouping,5,5,
+ExHSMid,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/left_fold_steps/1,0,0,
+ExHSProbGold,copied,report/final/worked_example.json,/examples/held_out/rules/parallel/predictions/final/prob_gold_loop8,0.0007057478651404381,0.001,
+ExHLGold,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/gold,2,2,
+ExHLPred,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/predictions/final/by_loop/7,0,0,
+ExHLPredSel,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/predictions/selected/by_loop/7,0,0,
+ExHLRight,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/right_grouping,5,5,
+ExHLMid,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/left_fold_steps/1,0,0,
+ExHLProbGold,copied,report/final/worked_example.json,/examples/held_out/rules/sequential/predictions/final/prob_gold_loop8,1.992716897802893e-05,0.000,
+ExHLabA,copied,report/final/worked_example.json,/examples/held_out/labels/0,1,1,
+ExHLabB,copied,report/final/worked_example.json,/examples/held_out/labels/1,1,1,
+ExHLabC,copied,report/final/worked_example.json,/examples/held_out/labels/2,5,5,
+ExHNodeA,copied,report/final/worked_example.json,/examples/held_out/path_nodes/0,17,17,
+ExHNodeB,copied,report/final/worked_example.json,/examples/held_out/path_nodes/1,13,13,
+ExHNodeC,copied,report/final/worked_example.json,/examples/held_out/path_nodes/2,11,11,
+ExHNodeD,copied,report/final/worked_example.json,/examples/held_out/path_nodes/3,3,3,
+ExTRow,copied,report/final/worked_example.json,/examples/training/bank_row,6,6,
+ExTSGold,copied,report/final/worked_example.json,/examples/training/rules/parallel/gold,3,3,
+ExTSPred,copied,report/final/worked_example.json,/examples/training/rules/parallel/predictions/final/by_loop/7,3,3,
+ExTSPredSel,copied,report/final/worked_example.json,/examples/training/rules/parallel/predictions/selected/by_loop/7,5,5,
+ExTSRight,copied,report/final/worked_example.json,/examples/training/rules/parallel/right_grouping,3,3,
+ExTSMid,copied,report/final/worked_example.json,/examples/training/rules/parallel/left_fold_steps/1,4,4,
+ExTSProbGold,copied,report/final/worked_example.json,/examples/training/rules/parallel/predictions/final/prob_gold_loop8,0.9998446702957153,1.000,
+ExTLGold,copied,report/final/worked_example.json,/examples/training/rules/sequential/gold,4,4,
+ExTLPred,copied,report/final/worked_example.json,/examples/training/rules/sequential/predictions/final/by_loop/7,4,4,
+ExTLPredSel,copied,report/final/worked_example.json,/examples/training/rules/sequential/predictions/selected/by_loop/7,1,1,
+ExTLRight,copied,report/final/worked_example.json,/examples/training/rules/sequential/right_grouping,1,1,
+ExTLMid,copied,report/final/worked_example.json,/examples/training/rules/sequential/left_fold_steps/1,4,4,
+ExTLProbGold,copied,report/final/worked_example.json,/examples/training/rules/sequential/predictions/final/prob_gold_loop8,0.999930739402771,1.000,
+ExTLabA,copied,report/final/worked_example.json,/examples/training/labels/0,3,3,
+ExTLabB,copied,report/final/worked_example.json,/examples/training/labels/1,3,3,
+ExTLabC,copied,report/final/worked_example.json,/examples/training/labels/2,4,4,
+ExTNodeA,copied,report/final/worked_example.json,/examples/training/path_nodes/0,5,5,
+ExTNodeB,copied,report/final/worked_example.json,/examples/training/path_nodes/1,22,22,
+ExTNodeC,copied,report/final/worked_example.json,/examples/training/path_nodes/2,9,9,
+ExTNodeD,copied,report/final/worked_example.json,/examples/training/path_nodes/3,14,14,

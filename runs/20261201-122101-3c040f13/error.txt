@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 120, in main
+    rec=build()
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 96, in build
+    examples={pool:example(bank,traces,pool) for pool in POOLS},sources=sources(root),builder_sha256=sha(__file__),model_executions=0)
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 78, in example
+    table=TABLES[key];steps=[labels[0]]
+          ~~~~~~^^^^^
+KeyError: 's3'

@@ -1,0 +1,6 @@
+stage: worked_example
+seed: null
+source_runs:
+  graph: 20261120-121102-80d334cb
+output: report/final/worked_example.json
+rule: first depth-3 row per pool with differing S3/Latin gold

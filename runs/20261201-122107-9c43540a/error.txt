@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 120, in main
+    rec=build()
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 96, in build
+    examples={pool:example(bank,traces,pool) for pool in POOLS},sources=sources(root),builder_sha256=sha(__file__),model_executions=0)
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/worked_example.py", line 81, in example
+    if steps[-1]!=fold(labels,table) or steps[-1]!=solve(visible,table) or steps[-1]!=gold[c]:raise ValueError(f'{name}: gold answer mismatch')
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: S3: gold answer mismatch

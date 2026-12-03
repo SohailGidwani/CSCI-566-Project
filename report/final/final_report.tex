@@ -1,0 +1,387 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,graphicx,booktabs,tabularx,array,xcolor,enumitem,microtype}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Can a Neural Network Learn How Long to Think? A Diagnostic Study of Looped Transformers},
+  pdfauthor={Sohail Haresh Gidwani; Manaswi Kalyan; Aditya Raj Vepamaninti; Tyler Davis}}
+\input{values.tex}
+\definecolor{sblue}{HTML}{0072B2}\definecolor{lorange}{HTML}{B84A0E}\definecolor{ink}{HTML}{20242A}\definecolor{mid}{HTML}{6B7075}
+\newcommand{\Sthree}{$S_3$}
+\newcommand{\op}{\mathbin{\odot}}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newif\ifdraft\drafttrue % set \draftfalse for the submitted PDF
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Can a Neural Network Learn How Long to Think?\\[2pt]
+\large A Diagnostic Study of Looped Transformers on Associative and Non-Associative Path Composition}\\[10pt]
+{\normalsize Sohail Haresh Gidwani \quad Manaswi Kalyan \quad Aditya Raj Vepamaninti \quad Tyler Davis}\\[2pt]
+{\small University of Southern California \quad \texttt{\{sgidwani, mkalyan, vepamani, twdavis\}@usc.edu}}\\[2pt]
+{\small Final report, CSCI 566: Deep Learning, Fall 2026}
+\end{center}
+
+\begin{abstract}\noindent
+A looped Transformer applies the same layer repeatedly, so it can in principle spend more computation on harder inputs. We asked whether such a model learns to spend more loops when the rule for combining a sequence of steps cannot be regrouped. We built a matched benchmark: each puzzle is a graph with one path between two queried nodes, and the answer combines the path's edge labels from left to right using either the associative group \Sthree{} or a non-associative Latin square. The two conditions share every graph, query and label. Our plan was to train a fixed-loop solver first and add a learned stopping rule only after the solver reached 90\% held-out accuracy at every path depth. That gate was never met. The final structured solver fit its training graphs (\GSFinTrain\% for \Sthree, \GLFinTrain\% for Latin) but scored \GSFinID\% and \GLFinID\% on fresh graphs, close to always answering the most common class (\GSConst\% and \GLConst\%), at every depth including a single edge. A sequence of thirteen experiments locates the failure: the original model largely ignored which nodes were queried (\SwapFixedUnchanged/400 answers unchanged when the query changed), supplying the node matching solved one-edge lookups (\ConfOrigQ/\ConfOrigQ{} on fresh graphs) but not multi-edge composition, and giving the labels already in path order produced partial learning for \Sthree{} (\QSSelID\% vs.\ \QSConst\% for the constant class) and none for Latin (\QLSelID\% vs.\ \QLConst\%). The adaptive-computation question therefore remains open; we report what failed and what a reliable solver would need.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Most neural networks spend the same computation on every input. Adaptive-computation methods let a recurrent model decide how many steps to take \cite{graves2016,dehghani2019,banino2021}, and looped (weight-shared) Transformers make the number of steps a dial that can be turned at test time \cite{giannou2023,saunshi2025,fan2025,geiping2025}. A natural question is whether the amount of computation such a model learns to use follows the \emph{structure} of the problem, and not only its size.
+
+We study one structural property: associativity. When an operation is associative, a chain $r_1\op r_2\op\cdots\op r_k$ can be combined in any grouping, for example in pairs and then pairs of pairs, which takes about $\log_2 k$ rounds of parallel work \cite{ladner1980}. Transformers are known to exploit such shortcuts for group composition \cite{liu2023}. When the operation is not associative, the left-to-right order matters, and this regrouping shortcut is no longer available. We do not claim that a non-associative chain \emph{requires} $k$ sequential steps from a neural network; we only remove one known shortcut. Our hypothesis, written before any experiment, was:
+
+\begin{itemize}
+\item[\textbf{H1}] On graphs with the same path depth, a looped model's useful computation grows faster with depth for a non-associative rule (Latin) than for an associative one (\Sthree).
+\item[\textbf{H2}] An allocation pattern learned on depths 1--6 carries over to unseen depths 7--12.
+\item[\textbf{H3}] A learned stopping rule gives a better accuracy--computation trade-off than fixed loops or a confidence rule.
+\end{itemize}
+
+Testing any of these requires a solver that is \emph{correct} first: a stopping rule trained on a model that cannot solve the task learns nothing about the task's difficulty. We therefore committed in advance to a two-stage plan. Stage~1 trains a fixed-loop solver and requires at least 90\% held-out accuracy at every path depth, for both rules. Only then does stage~2 train a stopping head. Stage~1 never passed. The rest of the project became a diagnosis of why.
+
+\paragraph{Contributions.}
+(1) A matched benchmark in which \Sthree{} and Latin puzzles share every graph, query and label sequence, with independent solvers and leakage audits (\S\ref{sec:task}).
+(2) A sequence of thirteen controlled experiments that locate where a looped Transformer fails on this task: reading the queried edge, then composing labels (\S\ref{sec:diagnosis}, Table~\ref{tab:chain}).
+(3) A path-depth analysis of the final solver showing memorization at every depth (\S\ref{sec:main}), and two real benchmark puzzles that show concretely what the model gets right and wrong (Figure~\ref{fig:loops}).
+(4) A record of every run, with the selected and final checkpoints and a constant-class baseline reported for each; all numbers in this report are generated from logged metric files.
+
+\section{The task, with a worked example}
+\label{sec:task}
+\paragraph{What a puzzle is.}
+Each puzzle is a directed acyclic graph with 24 nodes and 32 edges. Every edge carries a label from $\{0,\dots,5\}$. A query names a source node $s$ and a target node $t$; the generator guarantees exactly one directed path from $s$ to $t$. The answer is obtained by walking that path and combining its labels from left to right with a fixed $6 \times 6$ table: if the labels are $r_1,r_2,\dots,r_k$, the answer is $(\cdots((r_1\op r_2)\op r_3)\cdots)\op r_k$, a class in $\{0,\dots,5\}$. We call $k$, the number of edges on the answer path, the \textbf{path depth}.
+
+\paragraph{A real example.}
+Figure~\ref{fig:graph} shows held-out puzzle \#\ExHRow{} from our main experiment, chosen by a rule fixed before we looked at any prediction (the first depth-three held-out puzzle whose two answers differ; Appendix~\ref{app:example}). The query asks for the path from node \ExHNodeA{} to node \ExHNodeD. The unique path is $\ExHNodeA\to\ExHNodeB\to\ExHNodeC\to\ExHNodeD$, with labels $(\ExHLabA,\ExHLabB,\ExHLabC)$. The remaining edges are distractors. One of them also leaves the source and another also enters the target, but neither lies on a path from $s$ to $t$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/example_graph.pdf}
+\caption{Held-out benchmark puzzle \#\ExHRow{} (run 037), drawn left to right by longest path from a source node. Numbers in circles are node names; boxed numbers are edge labels, shown only on the answer path (every edge has a label). The model sees all 32 edges as an unordered list plus the query $(s,t)=(\ExHNodeA,\ExHNodeD)$; it never sees this drawing, the path or the depth.}
+\label{fig:graph}
+\end{figure}
+
+\paragraph{What the model receives, infers and is scored on.}
+The model receives the 32 edges as $(\text{source},\text{label},\text{target})$ triples in shuffled order, followed by \texttt{QUERY} $s$ $t$ \texttt{READOUT}: 100 tokens in all. It does not receive the path, the depth, or which edges matter. To answer, it must (i)~find the edge leaving $s$ that lies on the path, (ii)~follow the path to $t$ while reading labels in order, and (iii)~combine them with the table. It outputs one of six classes, and we score accuracy against the gold class.
+
+\paragraph{Two combining rules on the same path.}
+Figure~\ref{fig:tables} shows both tables. Under \Sthree, $\ExHLabA\op\ExHLabB=\ExHSMid$ and then $\ExHSMid\op\ExHLabC=\ExHSGold$, so the answer is class \ExHSGold. Under the Latin square, the same two lookups give $\ExHLMid$ and then class \ExHLGold. The graph, the query and the labels are identical; only the table differs. The difference that motivates the study is regrouping. With \Sthree, combining the last two labels first gives the same answer, $\ExHLabA\op(\ExHLabB\op\ExHLabC)=\ExHSRight$. With the Latin square it gives \ExHLRight, not \ExHLGold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/operator_tables.pdf}
+\caption{The two combining tables, with the two lookups for Figure~\ref{fig:graph} highlighted (step numbers in the corner). Both tables are Latin squares: every class appears once in each row and each column, so in both rules every label changes the answer at every step.}
+\label{fig:tables}
+\end{figure}
+
+\paragraph{Why these two tables.}
+\Sthree{} is the group of the six ways to rearrange three objects; each label names one rearrangement, and $a\op b$ means ``do $a$, then $b$''. Like every group it is associative: none of the 216 triples $(a,b,c)$ violates $(a\op b)\op c=a\op(b\op c)$. It is also not commutative, so the model cannot ignore the order of the labels. The Latin table is a fixed, hand-chosen Latin square for which \AssocL{} of the 216 triples violate associativity. Both tables are frozen and hashed. We also prepared addition and subtraction mod 6 as controls (subtraction fails associativity on \AssocSub{} triples, yet its fold reduces to $r_1-\sum_{i\ge2}r_i$, so non-associativity alone does not make a chain sequential); these controls were never trained, because the solver gate was not met.
+
+\paragraph{Path depth versus loops.}
+The model applies one shared Transformer layer repeatedly; each application is a \textbf{loop}. Path depth is a property of the puzzle; the number of loops is a property of the computation. H1 asks how useful loops grow with depth.
+
+\paragraph{Data and splits.}
+The generator samples graph families with matched node degrees so that simple graph statistics do not reveal depth; an audit trained logistic-regression and random-forest classifiers on visible token counts, node degrees and query-node degrees, and both predicted depth at \AuditLogistic\% on held-out families, near the $1/6$ chance level (bootstrap 95\% interval [\AuditLogisticLo, \AuditLogisticHi]\%; Appendix~\ref{app:audits}). Splits are made by graph family, before any renaming or reordering; Appendix~\ref{app:data} gives generator details and the meaning of each \Sthree{} label. Our pilots train on depths 1--4 (300 puzzles per depth), validate on 100 fresh puzzles per depth, and use depths 5--6 as a ``pseudo-out-of-distribution'' (pseudo-OOD) check. Depths 7--12 were sealed for the final evaluation of H2 and never opened.
+
+\section{Related work}
+\label{sec:related}
+\paragraph{Adaptive computation.}
+Adaptive Computation Time (ACT) \cite{graves2016} learns a halting probability for each recurrent step; Universal Transformers \cite{dehghani2019} apply it to a weight-shared Transformer; PonderNet \cite{banino2021} treats halting as a probabilistic stopping time with a geometric prior. Our planned stage~2 used the PonderNet objective (Appendix~\ref{app:halting}).
+
+\paragraph{Looped and recurrent-depth models.}
+Weight-shared loops can emulate programmable computers \cite{giannou2023} and can match much deeper non-looped models on reasoning tasks \cite{saunshi2025}. Recurrent networks trained on easy instances can solve harder ones by running more steps \cite{schwarzschild2021}, although extra steps can also degrade answers (``overthinking''), which re-injecting the input mitigates \cite{bansal2022}; we re-inject the input at every loop. Looped Transformers with an adaptive number of steps improve length generalization when the task has a known iterative solution \cite{fan2025}, and recurrent-depth language models improve with more test-time loops \cite{geiping2025}. Closest to us, Kohli et al.\ \cite{kohli2026} show that recurrent-depth Transformers compose stored facts across multiple hops and can extrapolate in depth. We instead supply the graph in the input and hold it fixed while changing only the combining rule.
+
+\paragraph{Composition, associativity and shortcuts.}
+Associative operations admit logarithmic-depth parallel prefix computation \cite{ladner1980}, and shallow Transformers learn such shortcuts for automata and group word problems \cite{liu2023}. Expressivity results tie state tracking over permutation groups to circuit-depth limits \cite{merrill2024}. Empirically, Transformers often solve compositional tasks by matching memorized sub-patterns rather than by systematic composition, and accuracy falls as the number of steps grows \cite{dziri2023}. On small algorithmic datasets, networks can memorize long before they generalize \cite{power2022}. Our results fit both of these observations. CLRS \cite{velickovic2022} offers standard algorithmic tasks; we planned a fixed-size breadth- and depth-first search extension but did not reach it.
+
+\section{Models and training protocol}
+\label{sec:model}
+\paragraph{The looped Transformer.}
+Each input token is embedded with a token and a position embedding, giving $e$. The hidden state starts at $h_0=0$ and is updated by one shared pre-norm \cite{xiong2020} Transformer layer $F_\theta$ \cite{vaswani2017}, where LN is layer normalization:
+\begin{equation}
+h_t = F_\theta\big(\mathrm{LN}(h_{t-1}+W_{\mathrm{in}}\,e)\big),\qquad t=1,2,\dots
+\end{equation}
+The input is re-injected at every loop. Attention is bidirectional. There is no loop counter, so the layer does not know which loop it is on. After loop $t$, a linear layer reads the \texttt{READOUT} token and predicts the class. The layer has width 128, 4 heads and a feed-forward width of 512. Training samples a horizon uniformly from 1--8 for each batch and minimizes cross-entropy at that loop. We use AdamW \cite{loshchilov2019} (learning rate $3 \times 10^{-4}$, weight decay 0.01), batch size 32, gradient clipping at 1, FP32 and seed 566, on an Apple M4 Pro GPU (\SecondsPerStep{} s per update at 8 loops). All accuracies are read after loop 8, and we also run every model to 16 loops to see whether extra loops help. A halting head exists in the code but was never trained (Figure~\ref{fig:model}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=ink,rounded corners=2pt,align=center,inner sep=4pt,line width=.6pt,font=\footnotesize},
+  note/.style={font=\footnotesize,text=mid,align=center},
+  arr/.style={-{Stealth[length=5pt]},line width=.7pt,draw=ink}]
+\node[box,text width=4.6cm] (atomic) {\textbf{Original (atomic)}\\100 tokens: 32 edge triples, then \texttt{QUERY} $s$ $t$ \texttt{READOUT}};
+\node[box,text width=4.6cm,below=.3cm of atomic] (struct) {\textbf{Structured (033--037)}\\33 records: one per edge, one for the query; 4 endpoint-match flags per edge};
+\node[box,text width=4.6cm,below=.3cm of struct] (seq) {\textbf{Ordered labels (038--040)}\\the path's labels in order; no graph, no query};
+\node[box,minimum width=3.2cm,minimum height=1.2cm,right=1.2cm of struct] (layer) {\textbf{Shared Transformer layer}\\same weights every loop};
+\node[box,text width=2.4cm,right=1.1cm of layer] (out) {Read the \texttt{READOUT}\\(or query) state\\$\to$ 6 classes};
+\draw[arr] (atomic.east) -- ++(.5,0) |- ([yshift=4pt]layer.west);
+\draw[arr] (struct.east) -- (layer.west);
+\draw[arr] (seq.east) -- ++(.5,0) |- ([yshift=-4pt]layer.west);
+\draw[arr] (layer.east) -- node[above,font=\footnotesize]{loop 8} (out.west);
+\draw[arr] ([xshift=-.6cm]layer.south) .. controls +(-.2,-.9) and +(.2,-.9) .. node[below,font=\footnotesize]{$h_{t-1}\to h_t$; input re-injected} ([xshift=.6cm]layer.south);
+\node[note,below=.15cm of out,text width=2.6cm] (halt) {halting head:\\\emph{built, never trained}};
+\end{tikzpicture}
+\caption{The three input formats, all feeding the same kind of looped layer. Table~\ref{tab:models} lists which experiments used which.}
+\label{fig:model}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Which model is which. All variants keep one shared layer looped up to 16 times; they differ in what the input looks like.}
+\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.9cm}rY@{}}
+\toprule
+Model & Input & Parameters & Used in\\
+\midrule
+Original (atomic) & 100 tokens; the model must match node names itself & \ParamsOriginal & mixed-depth pilots, 10k pool, depth one, probes, 025--026, 029\\
++ local binding & a small multilayer perceptron (MLP) over each edge triple (and query) before the loop & \ParamsLocal & 022 (depth one)\\
++ query readout & answer read from the query position by attention & \ParamsReadout & 031 (depth one)\\
+Structured & 33 records with flags saying whether an edge's endpoints equal $s$ or $t$ (``supplied binding'') & \ParamsStructured & 033, 034 (depth one); 037 (depths 1--4)\\
+Ordered labels & the path's labels in order, padded to 100 slots & \ParamsOriginal & 038--040 (no graph)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Checkpoints and baselines.}
+We save a checkpoint every 250 updates. The \textbf{selected} checkpoint is the one with the lowest held-out cross-entropy at loop 8 (earliest on ties); the \textbf{final} checkpoint is the last one. We report both: the selected checkpoint is the honest model choice, and the final checkpoint shows how far training-set fitting went. The \textbf{constant-class baseline} always answers the class that is most frequent among that rule's \emph{training} labels; its accuracy on held-out puzzles is the bar a solver must clear to show it has learned anything. Uniform guessing gives $1/6 \approx 16.7\%$.
+
+\paragraph{The gate.}
+Before any stopping head, both rules had to reach at least 90\% held-out accuracy at every trained depth with the selected checkpoint. Every experiment below was a bounded pilot with one seed, a fixed update budget, and pre-written pass/fail criteria.
+
+\section{Main result: the solver memorizes at every depth}
+\label{sec:main}
+Our last and best-equipped graph experiment (run 037) used the structured model with supplied binding, trained on 1,200 puzzles (depths 1--4) for 2000 updates per rule. Table~\ref{tab:main} and Figure~\ref{fig:depth} summarize it.
+
+\begin{table}[t]
+\centering\small
+\caption{Run 037, structured model with supplied binding, depths 1--4. Accuracy (\%) at loop 8 unless noted. Training: 1,200 puzzles; held-out: 400 fresh puzzles (100 per depth); pseudo-OOD: 200 puzzles at depths 5--6.}
+\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Rule & Checkpoint & Training & Held-out & Held-out, 16 loops & Pseudo-OOD & Constant class\\
+\midrule
+\Sthree & selected (step \GSStep) & \GSSelTrain{} (\GSSelTrainCount) & \GSSelID{} (\GSSelIDCount) & \GSSelIDLong & \GSSelProxy & \GSConst\\
+\Sthree & final (step 2000) & \GSFinTrain{} (\GSFinTrainCount) & \GSFinID{} (\GSFinIDCount) & \GSFinIDLong & \GSFinProxy & \GSConst\\
+Latin & selected (step \GLStep) & \GLSelTrain{} (\GLSelTrainCount) & \GLSelID{} (\GLSelIDCount) & \GLSelIDLong & \GLSelProxy & \GLConst\\
+Latin & final (step 2000) & \GLFinTrain{} (\GLFinTrainCount) & \GLFinID{} (\GLFinIDCount) & \GLFinIDLong & \GLFinProxy & \GLConst\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/depth_037.pdf}
+\caption{Run 037 by path depth. Training accuracy of the final checkpoint (solid gray) is near 100\% at every depth, while its accuracy on fresh graphs (solid blue) stays between \DLFinD{} and \DSFinA{} out of 100, close to the constant class (orange); the selected checkpoint (dashed) is no better. The thin gray line is uniform chance. The star is a \emph{different} model (033, confirmed in 034) that was trained only on depth-one puzzles; it is shown for reference, not as a matched comparison.}
+\label{fig:depth}
+\end{figure}
+
+\paragraph{What the numbers say.}
+By the final checkpoint the model fits training puzzles almost perfectly at every depth (\DSTrainA--\DSTrainB{} of 300 for \Sthree, \DLTrainC--\DLTrainA{} for Latin). On fresh graphs it gets \DSFinA, \DSFinB, \DSFinC{} and \DSFinD{} of 100 right at depths 1--4 under \Sthree, against \DSConstA, \DSConstB, \DSConstC{} and \DSConstD{} for the constant class; under Latin it gets \DLFinA, \DLFinB, \DLFinC{} and \DLFinD{} against \DLConstA, \DLConstB, \DLConstC{} and \DLConstD. The selected checkpoints, chosen by held-out loss, are no better (\GSSelID\% and \GLSelID\%). Held-out accuracy does not fall with depth, because there is little above chance to lose. Even at depth one, where the answer is just the label of the edge from $s$ to $t$, the Latin model gets \DLFinA{} of 100 against \DLConstA{} for the constant class.
+
+Running the model to 16 loops instead of 8 changes held-out accuracy by at most about one point in either direction (Table~\ref{tab:main}; per-loop curves in Figure~\ref{fig:loops037}, Appendix~\ref{app:figures}). Because no condition learned the task, the loops-versus-depth curves that H1 asks about cannot be measured: there is no useful computation to allocate.
+
+\paragraph{The worked example, as the model sees it.}
+Figure~\ref{fig:loops} shows the final checkpoints' answer after every loop on the held-out puzzle of Figure~\ref{fig:graph} and on a training puzzle chosen by the same rule (puzzle \#\ExTRow, path labels $(\ExTLabA,\ExTLabB,\ExTLabC)$, gold class \ExTSGold{} under \Sthree{} and \ExTLGold{} under Latin). On the training puzzle both models give the right answer from the first loop onward, with probability \ExTSProbGold{} at loop 8. On the held-out puzzle both models are wrong at every loop. At loop 8 the \Sthree{} model answers class \ExHSPred{} (gold \ExHSGold; probability on the gold class \ExHSProbGold), and the Latin model answers class \ExHLPred{} (gold \ExHLGold) at all 16 loops; for comparison, the Latin constant-class baseline always answers class \GLConstClass. Being right from the first loop on a depth-three training puzzle, while being wrong at every loop on a fresh one, is hard to reconcile with step-by-step computation; it fits a model that recalls training puzzles as wholes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/example_loops.pdf}
+\caption{Answer after each loop, final checkpoints of run 037 (green: correct). Training puzzle \#\ExTRow{} and held-out puzzle \#\ExHRow{} were chosen by a rule fixed before any prediction was read. Loop 8 is the scored answer. Selected checkpoints are shown in Appendix~\ref{app:figures}; they are wrong on all four rows at loop 8.}
+\label{fig:loops}
+\end{figure}
+
+\section{Diagnosis: where the solver fails}
+\label{sec:diagnosis}
+Run 037 was the last of thirteen experiments. Table~\ref{tab:chain} lists them in order, each with the change it made, its result and what it lets us conclude. They fall into three threads.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The diagnostic sequence. Accuracies (\%) at loop 8 on held-out puzzles unless noted; ``const.'' is the training-selected constant class. Each row states what was changed relative to the setup before it. Run identifiers are in Table~\ref{tab:register} (Appendix~\ref{app:register}).}
+\label{tab:chain}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}YYY@{}}
+\toprule
+Experiment & What changed & What happened & What it lets us conclude\\
+\midrule
+1. First pilot (original model) & Baseline: depths 1--4, 1,200 training puzzles, 2000 updates. & Final: training \PilotSFinTrain{} / \PilotLFinTrain{} (\Sthree{} / Latin), held-out \PilotSFinID{} / \PilotLFinID. Selected: held-out \PilotSSelID{} / \PilotLSelID. & The model memorizes training puzzles and does not generalize.\\
+2. Larger pool & 10,000 training puzzles, same 2000 updates. & Selected (step \DataSStep): held-out \DataSID{} / \DataLID{} vs.\ const.\ \DataSConst{} / \DataLConst. & More data at a fixed update budget did not help; more optimization was not tested.\\
+3. Depth one only & One edge to read; \Sthree{} and Latin answers coincide. & Final: training \DepthOneFinTrain, held-out \DepthOneFinID{} vs.\ const.\ \DepthOneConst. & The failure is already present when no composition is needed.\\
+4. Input probe & Edited the queried edge's label in 64 training puzzles (depth one, final checkpoint, no training). & Correct on original \ProbeOriginal; on the edited puzzles the answer stayed the same in \ProbeQueryAgree{} and was right in \ProbeQuery. Renaming nodes or reordering edges changed most answers (agreement \ProbeNameAgree{} / \ProbeOrderAgree). & The model keyed on surface form (names, positions), not on the queried edge.\\
+5. Local binding (022) & An MLP over each edge triple before the loop; matched parameters. & Final: training \LocalEdgeFinTrain, held-out \LocalEdgeFinID{} vs.\ const.\ \LocalConst. & Grouping each edge's tokens did not fix retrieval.\\
+6. Shuffled presentation (025) & Rename nodes and reorder edges at every presentation. & Selected held-out \SerialAugSel{} vs.\ \SerialFixedSel{} (fixed); fresh test \SerialAugAcc/400 vs.\ \SerialFixedAcc/400. & Less memorization, a small gain, far from 90\%.\\
+7. Query swap (026) & Asked a different query on the same graph, so the gold answer changes (no training). & Answer unchanged on \SwapFixedUnchanged/400 and \SwapAugUnchanged/400 graphs; both queries right on \SwapFixedBoth/400 and \SwapAugBoth/400. & The model largely ignores which nodes are queried (Figure~\ref{fig:query}a).\\
+8. Two queries per graph (029) & Trained on two queries with different answers for each graph. & Both answers right on \MQMultiBoth/400 fresh graphs. & Contrastive supervision alone did not create query dependence.\\
+9. Query readout (031) & Read the answer from the query position by attention. & Both answers right on \ROQueryBoth/400 (\ROConstBoth/400 for the standard readout). & The readout was not the bottleneck.\\
+10. Supplied binding (033/034) & Structured records with flags marking edges whose endpoints equal $s$ or $t$; depth one. & \StructTrainBoth/1,200 training graphs; on 400 fresh graphs \ConfOrigQ/\ConfOrigQ{} answers right, also after renaming and reordering. & One-edge lookup is learnable once node matching is supplied (Figure~\ref{fig:query}b).\\
+11. Input audit (035) & Can simple features of the structured input predict depth? & Depths 1--6: \SAuditAllLogistic{} (above chance; the flags reveal depth one). Depths 2--6: \SAuditMultiLogistic, near the 20\% chance. & Depth one is visibly special in this input; we report it separately.\\
+12. Mixed depth with binding (037) & Structured model trained on depths 1--4. & Final: training \GSFinTrain{} / \GLFinTrain, held-out \GSFinID{} / \GLFinID{} vs.\ const.\ \GSConst{} / \GLConst, at every depth. & With mixed depths, neither retrieval nor composition generalizes (\S\ref{sec:main}).\\
+13. Ordered labels (038--040) & No graph: the labels arrive in path order (lengths 1--4). & Without a padding mask, could not fit 64 strings (\UnmaskedCorrect/64); with it, 64/64 (039). Selected held-out (040): \Sthree{} \QSSelID{} vs.\ const.\ \QSConst; Latin \QLSelID{} vs.\ \QLConst. & Composition alone is partly learnable for \Sthree{} and not for Latin; neither passes 90\%.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Thread 1: the original model did not use the query.}
+Experiments 3--9 all point the same way. Restricting to one edge (experiment 3) removes composition entirely, yet held-out accuracy stays at the constant-class level. Editing the label of the queried edge leaves the answer unchanged in \ProbeQueryAgree\% of training puzzles (experiment 4). The cleanest test is the query swap (experiment 7, Figure~\ref{fig:query}a): we keep the graph and ask about a different valid pair of nodes, so the correct answer changes. The model's answer stays the same on \SwapFixedUnchanged{} of 400 graphs, and on no graph does it answer both queries correctly. Shuffling node names and edge order during training reduces memorization slightly but does not change this picture. Changing the training signal (two queries per graph, experiment 8) or the readout (experiment 9) did not either.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/query_retrieval.pdf}
+\caption{(a) Query swap (026), original atomic model trained on depth one; 400 held-out graph families, no training. Changing the query changes the gold answer, yet the model's answer stays the same; it never gets both queries right. (b) The structured model with supplied endpoint binding (033), tested on 400 fresh depth-one graphs (034): both queries right on every graph, also after renaming nodes or reordering edges. Different models; not a matched comparison.}
+\label{fig:query}
+\end{figure}
+
+\paragraph{Thread 2: supplying the binding fixes lookup, not composition.}
+If the model cannot learn to match the query's node names to edge endpoints, we can give it that match. The structured model receives one record per edge plus four flags saying whether the edge's source or target equals $s$ or $t$. Trained on depth one only, it answered all \ConfOrigQ{} questions on 400 fresh graphs correctly, also with renamed nodes and reordered edges (Figure~\ref{fig:query}b). This shows that a looped Transformer can learn one-edge lookup here, but only because we supplied the matching. Trained on depths 1--4 together (run 037, \S\ref{sec:main}), the same architecture fit its training set and did not generalize, even at depth one. The two runs used different training data, so we cannot say whether mixing depths \emph{caused} the depth-one failure; we note only that it did not survive.
+
+\paragraph{Thread 3: composition alone is hard, and harder for Latin.}
+To isolate composition, we removed the graph and gave the model the path's labels in order (experiments 13, Figure~\ref{fig:sequence}). The first attempt could not even memorize 64 strings; hiding the padding slots from attention, with everything else unchanged, fixed that (64/64 after \MaskedSteps{} updates, versus \UnmaskedCorrect/64 after \UnmaskedSteps). With 8000 updates on 1,050 training strings, the selected \Sthree{} model reached \QSSelID\% (\QSSelIDCount) on held-out strings of lengths 3--4, more than twice its constant class (\QSConst\%). The final \Sthree{} checkpoint reached \QSFinID\% (\QSFinIDCount). The Latin model never beat its constant class (\QLSelID\% selected, \QLFinID\% final, vs.\ \QLConst\%). This is the only place in the project where the two rules separate, and it goes in the direction the associativity argument predicts. But the comparison concerns learnability, not the number of loops used, and it comes from one seed and a validation set that was also used to select checkpoints. We therefore treat it as suggestive only. Held-out loss for both rules reached its minimum early and then rose while training accuracy kept improving (Figure~\ref{fig:seqextra}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/sequence.pdf}
+\caption{Ordered-label experiments (no graph). (a) Training accuracy on 64 \Sthree{} strings: without a padding mask (038) the model stays near 20\%; with the mask (039) it fits all 64 by update 100. (b) Run 040, 8000 updates: training (hatched) and held-out accuracy at loop 8; dotted lines are each rule's constant class. (c) Held-out accuracy by string length (36 strings of length 3, 216 of length 4); the dotted line is the 90\% gate.}
+\label{fig:sequence}
+\end{figure}
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+\paragraph{What we can conclude.}
+Under our budgets, a single-layer looped Transformer trained from scratch on 1,200 graphs memorized its training puzzles and did not learn the procedure of finding the path and combining its labels. The first obstacle is binding the query to the right edge: the original model barely reacted to the query, and supplying that binding made one-edge lookup perfect. The second obstacle is composition: with binding supplied and several depths mixed, held-out accuracy stayed at the constant-class level, and with labels supplied in order, \Sthree{} was partly learnable while Latin was not. Because the solver never passed its gate, we cannot say anything about H1--H3. In particular, we have no evidence for or against the claim that models learn to use more loops for non-associative chains.
+
+\paragraph{What we cannot conclude.}
+These are negative results under fixed, modest budgets, and several explanations remain open. (i) \emph{Data and optimization.} With 1,200 training graphs and 2000 updates, the model saw each puzzle about \GraphPresentations{} times. Networks on small algorithmic datasets can generalize long after memorizing \cite{power2022}; our 10,000-puzzle run kept the update count fixed and so does not rule this out. (ii) \emph{Supervision.} The model received only the final answer. Nothing told it to find the path or to compute intermediate values, so a shortcut such as recalling whole puzzles was as cheap to learn as the procedure. (iii) \emph{Architecture.} Global attention over 100 tokens must discover which tokens are node names and how to chain them; graph networks or pointer-style attention build this in. (iv) \emph{Capacity.} The model fit \GSFinTrain\% of its training puzzles, so it could represent many answers, but we did not try wider layers or several layers per loop.
+
+\paragraph{Limitations of the evidence.}
+Every neural result uses one seed (566), so we cannot estimate variation across training runs. The held-out validation sets were also used to select checkpoints and to decide on the next experiment, so they are not untouched test sets; only experiments 6 and 8 (fresh acceptance sets) and 10 (fresh confirmation set) used data reserved for a single final check. The structured input makes depth one visibly special (experiment 11), so depth-one results with that input may reflect a cue rather than lookup. The ordered-label runs remove the graph entirely and are not a version of the graph benchmark. All runs were on one machine; the timing numbers we logged measure training throughput, not adaptive-inference savings, because no early exit was ever executed. Depths 7--12 were never evaluated. Each pilot was small by design (run 037 took \GraphWall{} s of wall-clock time for both rules), and with 100 held-out puzzles per depth a 95\% interval around 20\% accuracy is roughly $\pm\DepthCIHalf$ points, so per-depth differences of a few points are not meaningful. We compared only against the constant-class baseline, not against a non-looped Transformer or a graph network, and we used a single synthetic task family; the arithmetic controls and the CLRS-derived task that would have addressed external validity were prepared or planned but gated on the solver and never run.
+
+\section{Conclusion and future work}
+\label{sec:conclusion}
+We set out to test whether a looped Transformer learns to spend more computation when a chain of steps cannot be regrouped. We built a matched benchmark that isolates this property and an evaluation protocol that would have measured it, but the prerequisite, a solver that generalizes, was not reached. The diagnostic work narrows the failure to two learnable-in-principle skills that the model did not acquire from final-answer training: binding the query to the right edge, and composing labels in order. With more time, we would build the solver in stages that can each be checked:
+\begin{enumerate}
+\item \emph{Train and check each skill separately, then combine them.} Start from the depth-one lookup that already works with supplied binding; then teach composition on ordered labels with a curriculum from length 1 upward, gated at 90\% per length; then put them together on graphs.
+\item \emph{Supervise intermediate steps.} Ask the model, after loop $j$, to predict the fold of the first $j$ labels (or the $j$-th node on the path). This makes the procedure cheaper to learn than memorization, and it aligns loops with steps.
+\item \emph{Use much more fresh data.} Generate new puzzles online so that memorizing is impossible, and train for longer, watching held-out accuracy rather than stopping at the lowest early loss.
+\item \emph{Build in graph structure.} A message-passing layer, or attention restricted to edges that share a node, would give the model the binding we had to supply by hand.
+\item \emph{Only then add stopping.} Train the PonderNet head on a frozen, verified solver and compare it with fixed loops and a confidence rule across three seeds, before opening depths 7--12.
+\end{enumerate}
+The generator, the frozen tables, the audits and the logged baselines can be reused unchanged for such an attempt.
+
+\bibliographystyle{abbrvnat}
+\setlength{\bibsep}{2pt}
+{\small\bibliography{references}}
+
+\clearpage
+\section*{Contribution statement}
+\addcontentsline{toc}{section}{Contribution statement}
+\ifdraft\noindent\emph{Draft for team review: all four members must read and agree to this statement before submission.}\fi
+
+\noindent Responsibilities followed the role split in our project brief; the items below list what each member did.
+
+\paragraph{Sohail Haresh Gidwani (project lead).}
+Responsible for the models, training, and the stopping-head design; ran every training, calibration and at-scale evaluation job on his M4 Pro machine. Designed and carried out the diagnostic experiments after the first pilots: the 10,000-puzzle pool, the depth-one diagnostic, the matched local-binding experiment, the presentation, query-swap, multi-query and readout experiments, the structured-input recovery and its audit, run 037, and the ordered-label study (038--040), together with the run-037 depth analysis. Reviewed and merged all pull requests, and assembled the midterm report, the progress update, the poster and this report.
+
+\paragraph{Manaswi Kalyan.}
+Responsible for the data pipeline: operator tables, puzzle generator, independent solver, encoder and grouped splits. Made the generator faster without changing any puzzle (with regression tests for identical output), added dataset-statistics tooling, reviewed the data for the input-binding experiments, found the cause of a cross-environment replay difference, and added a logged binding-data check and replay scripts.
+
+\paragraph{Aditya Raj Vepamaninti.}
+Responsible for the leakage audit, evaluation and plotting. Built the failure-role summary that reports the selected checkpoint, the final checkpoint and the training-selected constant-class baseline side by side, which became the reporting standard for every learning result in this report; implemented the first input-binding probe and the plotting tools for measured runs, and hardened their provenance checks.
+
+\paragraph{Tyler Davis.}
+Responsible for run infrastructure: run logger, seeding and environment capture, continuous integration, the YAML run queue, the notes protocol, and calibration and latency code. Integrated the latency benchmark with the evaluation interface, and implemented the addition and subtraction (mod 6) controls and decoy analysis, which were tested but deferred because the solver gate was not met.
+
+\clearpage
+\appendix
+\section{Benchmark details}
+\label{app:data}
+\paragraph{Generator.}
+Graphs come from the \texttt{degree-matched-flow-v3} generator: it builds a 24-node, 32-edge acyclic graph whose node degrees are matched across depths, then chooses the query among node pairs joined by exactly one directed path of the requested depth (graphs without such a pair are redrawn). An independent path counter and solver, written separately from the generator, recheck every puzzle. Renaming nodes or reordering edges never changes a gold answer (checked symbolically). Graph families are assigned to splits by a hash before any augmentation.
+
+\paragraph{The \Sthree{} labels.}
+Label $i$ is the $i$-th permutation of $(0,1,2)$ in lexicographic order. Read as rearrangements of three cups A, B, C, they are: 0 = ABC (no change), 1 = ACB (swap the last two), 2 = BAC (swap the first two), 3 = BCA (shift left), 4 = CAB (shift right), 5 = CBA (swap the outer two). Composition $a\op b$ means rearranging by $a$, then by $b$; the resulting table is the left panel of Figure~\ref{fig:tables}, with 0 as the identity and every element having an inverse. The Latin table (right panel) is a fixed hand-chosen Latin square; associativity fails on \AssocL{} of 216 triples (\AssocS{} for \Sthree, \AssocAdd{} for addition mod 6, \AssocSub{} for subtraction mod 6).
+
+\section{Leakage audits}
+\label{app:audits}
+Figure~\ref{fig:audits} shows the two depth-leakage audits. For the original token input, logistic regression and a random forest trained on visible counts predicted depth at chance (permutation $p=\AuditLogisticP$). For the structured input (035, \SAuditFeatures{} features), the same classifiers reached \SAuditAllLogistic\% and \SAuditAllForest\% over depths 1--6 ($p=\SAuditAllLogisticP$), because a depth-one query is exactly a query whose edge has both endpoint flags set (\SAuditDirect{} of 2,400 held-out depth-one checks). Restricted to depths 2--6 the classifiers were at chance (\SAuditMultiLogistic\% and \SAuditMultiForest\%, $p=\SAuditMultiLogisticP$ and $\SAuditMultiForestP$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/audits.pdf}
+\caption{Held-out depth-classification accuracy with 95\% graph-family bootstrap intervals. Dotted line: chance with six depths; dashed line: chance with five depths. Orange marks the screen that detected a cue. A classifier at chance does not prove that no other cue exists.}
+\label{fig:audits}
+\end{figure}
+
+\section{Additional figures}
+\label{app:figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/loops_037.pdf}
+\caption{Run 037: accuracy after loops 1, 2, 4, 6, 8, 12 and 16 (the loops recorded during evaluation). Extra loops beyond the training horizon of 8 neither help nor hurt much on any split.}
+\label{fig:loops037}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/sequence_extra.pdf}
+\caption{Run 040 (ordered labels). (a) Held-out cross-entropy (average of lengths 3 and 4) during training; open circles mark the selected checkpoints (\Sthree{} step \QSStep, Latin step \QLStep). Loss rises after the early minimum while training accuracy keeps improving. (b, c) Held-out accuracy at each loop; the vertical line is loop 8.}
+\label{fig:seqextra}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/example_loops_all.pdf}
+\caption{Figure~\ref{fig:loops} with the selected (step 250) checkpoints added.}
+\label{fig:loopsall}
+\end{figure}
+
+\section{Worked-example selection}
+\label{app:example}
+Before reading any prediction we recorded this rule in the project log: take the first puzzle in the run-037 held-out pool, in stored order, with path depth 3 whose \Sthree{} and Latin answers differ, and the first training puzzle meeting the same condition; report both checkpoints' answers at every loop, whatever they are. The answers come from saved prediction files; no model was run to make Figures~\ref{fig:graph}, \ref{fig:loops} or~\ref{fig:loopsall}. Gold answers were recomputed with the independent solver.
+
+\section{Planned stopping objective (not run)}
+\label{app:halting}
+With hazards $\lambda_t$ from the halting head, the probability of stopping at loop $t<T$ is $p_t=\lambda_t\prod_{j<t}(1-\lambda_j)$, and the remaining mass goes to the cap $T$. The planned loss was $\sum_t p_t\,\mathrm{CE}(q_t,y)+\beta\,\mathrm{KL}(p\,\Vert\,g)$ with a truncated geometric prior $g$ \cite{banino2021}, trained on a frozen solver that had passed the gate, with safeguards against collapse to the first loop or to the cap. None of this was executed.
+
+\section{Experiment register and reproducibility}
+\label{app:register}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Run identifiers for the experiments in Table~\ref{tab:chain}. Each identifier names a directory under \texttt{runs/} and a note under \texttt{notes/runs/}.}
+\label{tab:register}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.4cm}Y@{}}
+\toprule
+Experiment (Table~\ref{tab:chain}) & Run identifier & Note\\
+\midrule
+Generator audit & \texttt{20261024-223415-34ca3a84} & atomic input, depths 1--6\\
+1. First pilot & \texttt{20261021-000948-0b8e5e48}, replay \texttt{20261024-213605-a0d7347c} & selected/final replayed on full pools\\
+2. Larger pool & \texttt{20261026-201158-5295f871} & \\
+3. Depth one & \texttt{20261026-211304-27430798} & \\
+4. Input probe & \texttt{20261103-131355-6ce73048} & first 64 training puzzles\\
+5. Local binding (022) & \texttt{20261103-175655-7c556da4} & \\
+6. Shuffled presentation (025) & \texttt{20261116-234225-0c2c9075} & fresh acceptance set used once\\
+7. Query swap (026) & \texttt{20261117-000350-f55e8602} & no training\\
+8. Two queries (029) & \texttt{20261117-110723-60d6b0a7} & fresh acceptance set used once\\
+9. Query readout (031) & \texttt{20261118-104512-3c19de3c} & \\
+10. Supplied binding (033/034) & \texttt{20261118-202943-68fbf2ce}, \texttt{20261118-210158-b3642ee4} & fresh confirmation used once\\
+11. Input audit (035) & \texttt{20261119-121842-6ff8f7dd} & \\
+12. Mixed depth (037) & \texttt{20261120-121102-80d334cb}; depth analysis \texttt{20261126-150358-78135247} & \\
+13. Ordered labels & \texttt{20261121-195422-885e9313} (038), \texttt{20261124-121455-5cfff76c} (039), \texttt{20261124-122911-08e5cf20} (040) & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reproducibility.}
+Each run directory stores its configuration, seed, software versions, a copy of the source code, metrics and saved predictions; each has a matching note in the project log. All numbers and figures in this report are generated by \texttt{scripts/final\_report.py} from those files (\texttt{report/final/evidence.csv} lists the file and JSON pointer of every number), and the worked examples by \texttt{scripts/worked\_example.py}. Neither script loads or runs a model.
+
+\paragraph{Use of AI tools.}
+We used AI coding assistants (OpenAI Codex and Anthropic Claude Code) for implementation, figure scripts and drafting. Each experiment's protocol and pass/fail criteria were approved by the project lead before the run, and every number in this report is generated by script from logged metric files.
+
+\end{document}

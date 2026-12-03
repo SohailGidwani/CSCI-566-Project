@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/final_report.py", line 596, in main
+    man=build(compile_pdf='--no-pdf' not in sys.argv)
+  File "/Users/sohail/Documents/CSCI-566-Project/scripts/final_report.py", line 563, in build
+    if bad:raise ValueError(f'Unbound numbers in the manuscript: {bad}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unbound numbers in the manuscript: ['29 @ labels $(,,)$. The other 29 edges are']

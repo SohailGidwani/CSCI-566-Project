@@ -21,3 +21,5 @@ runs/**/manifest.jsonl
 *.parquet
 *.lock
 !.github/**
+/report/final/.build-log.txt
+/report/final/*.log
