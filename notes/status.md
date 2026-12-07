@@ -1,4 +1,4 @@
-# Current state · December 6, 2026 · final report frozen; ready for Gradescope
+# Current state · December 7, 2026 · final report frozen (Group 46); upload `report/final/CSCI566_Final_Report_Group46.pdf`
 
 ## Immediate handoff
 

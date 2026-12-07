@@ -33,6 +33,7 @@ from src.runtime import ROOT,LEAD,Run,write_json
 OUT=ROOT/'report/final'
 FIG=OUT/'figures'
 TEX=OUT/'final_report.tex'
+SUBMISSION=OUT/'CSCI566_Final_Report_Group46.pdf'   # the file uploaded to Gradescope; identical bytes to final_report.pdf
 
 RUNS=dict(
     audit='20261024-223415-34ca3a84',      # A  repaired generator audit (atomic inputs)
@@ -70,7 +71,8 @@ STYLE={'font.family':'DejaVu Sans','font.size':8,'axes.titlesize':8.5,'axes.labe
 # Numbers that may appear in the manuscript without a macro: structural constants of the task/protocol and dates.
 NUMBER_ALLOWLIST={'0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','24','32','33','64','100','128','512',
     '200','250','300','400','600','800','1000','1050','1200','2000','2400','8000','252','36','216','90','566','2016','2019','2020',
-    '2021','2022','2023','2024','2025','2026','1980','566','0.01','0.1','20','16.7','95','10000',
+    '2021','2022','2023','2024','2025','2026','1980','566','46',   # 46: course group number
+    '0.01','0.1','20','16.7','95','10000',
     # run numbers used as names
     '022','025','026','029','031','033','034','035','037','038','039','040'}
 
@@ -572,6 +574,7 @@ def build(compile_pdf=True):
         log=(OUT/'final_report.log').read_text(errors='replace')
         problems=[l for l in log.splitlines() if re.search(r'undefined|Overfull|multiply defined|Citation .* undefined',l)]
         manifest['latex_warnings']=problems;manifest['pdf_sha256']=sha(OUT/'final_report.pdf')
+        shutil.copyfile(OUT/'final_report.pdf',SUBMISSION);manifest['submission_pdf']=SUBMISSION.name
         manifest['tex_sha256']=sha(TEX);manifest['bib_sha256']=sha(OUT/'references.bib')
     write_json(OUT/'manifest.json',manifest);return manifest
 
@@ -589,6 +592,7 @@ def check():
     bad=lint(TEX.read_text())
     if bad:raise ValueError(f'Unbound numbers in the manuscript: {bad}')
     if 'pdf_sha256' in man and sha(OUT/'final_report.pdf')!=man['pdf_sha256']:raise ValueError('PDF changed since build')
+    if 'submission_pdf' in man and sha(OUT/man['submission_pdf'])!=man['pdf_sha256']:raise ValueError('Submission PDF differs from the built PDF')
     if 'tex_sha256' in man and sha(TEX)!=man['tex_sha256']:raise ValueError('TeX changed since build; rebuild')
     print(f'PASS: final report; {len(v.rows)} bound values, {man["figure_values"]} figure values, {len(man["figures"])} figures; number lint clean. No model execution.')
 
