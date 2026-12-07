@@ -4,49 +4,49 @@
   "figure_values": 438,
   "figures": {
     "audits": {
-      "pdf": "51444c29a2add8d30a44ff39e8d20a801e0c59ef492ef98fdedbd0e6e982e2ed",
+      "pdf": "12d3ef9bc1b0e8d41240024ea670958d29af97d81f6373cbffd73c24a9db4943",
       "png": "eda60af7862c98d9559f8045b7efc9d27a26eb5371283c8eb0f9eb3816383836"
     },
     "depth_037": {
-      "pdf": "081f3a265b01a0db30bacefd89405649319078711084918b06ed48c97775cde3",
+      "pdf": "b8e26332ffe1245e43f61399be657766c094fb97da712c361ff2f0e6f87eadb2",
       "png": "31343156c13930ad743fa343986df85b4241b3e423139b680d3e01d0595968eb"
     },
     "example_graph": {
-      "pdf": "69210695871e93c001bb5920c8a1c39dd63265638e6485b8160bd80414c4509e",
+      "pdf": "b69cd356b49d4526397ee3b0d8fc14342a72c9938be8a3a15d3ff8d00b570519",
       "png": "b7742c659fa27626c55ca03bc6ad7b79e72c836c8a9cae5d86ba4828b8846439"
     },
     "example_loops": {
-      "pdf": "d6c2b691d7ebdd25562a0d288f55a8047de60355d233ae805027b95dfdbb8105",
+      "pdf": "f1589975ae1d4c40da134c54a4ced3204415dbf67f5e14954a4fd04e9653e474",
       "png": "fa6bf30aa1a390ccdd26d06e10eecf93310b5a831e8a4cfba820324bf0623edc"
     },
     "example_loops_all": {
-      "pdf": "e04d69143775c8e4f4ef678801e45eca7335fe42bc4789edaf849ea12aa1f878",
+      "pdf": "97355e884afbaffb17309a74b508629816400dce62e19512936124c8467e309c",
       "png": "e7a91b1362ef1a56390dc476ccb074afaa6f9893ad3a73e9b67ce0c5171dc638"
     },
     "loops_037": {
-      "pdf": "f159a3e18f5a83b0f8c63dbdb1e7bdef413cf00b34c2c6b5248798d17651a01f",
+      "pdf": "b0959893d571fc8084b971de441fa220c2b6e0d60a37d42f004deec78c4cfb85",
       "png": "4123a43a1d1b36200a100bbb88ff831a81eb77c7ef7a4ffc1f75af540079db80"
     },
     "operator_tables": {
-      "pdf": "5349eac5bf2230f7f9ed89df360b057fe884c443c5519c65044919cc9450c2b3",
+      "pdf": "28086d940bb913ef5176c881feaf4193303061acb76bb8e38434e49fa3975003",
       "png": "ec5bf3f3584164cfb62f4d96867621b3e750a44fb9388c3ef58cb9bdf8288129"
     },
     "query_retrieval": {
-      "pdf": "4b2344853e98962296f2020776c4b5a8723a002a29e6172ffff9da55f841cf5d",
+      "pdf": "b2a9d10c5e249d99a9a5c018408e6e4a84bf293de7ec84a3f011e31c40d390c6",
       "png": "56297b17455f0d834fcec7bddaf486fbbc00cb6a20219649b83b71190bcb2891"
     },
     "sequence": {
-      "pdf": "34e1a2d099484c5cb60f061fb6cdf3cb8d14fb57f1cc11f9b8dc0f24d759b738",
+      "pdf": "000d2ab27436ce09e80fc139aa38c18c882bbef3130d60601fe5089013c2af55",
       "png": "9e99b391355216e96fb88effa6133be070331fd069f77ba9e5e813281fde46cd"
     },
     "sequence_extra": {
-      "pdf": "331c72e4aaa2aef36ba1f5a9d418f2da0b7287e46d4cb0f0ea1554ef9b118786",
+      "pdf": "700117e5ee201df3677804a24aa34a9c6cb5083a6c0cea42a5f78b600af8a786",
       "png": "b2457271e8cafe5dae4bb5f962a982ba3cde977034e2b949e4f23fc9a9bbed3a"
     }
   },
   "latex_warnings": [],
   "model_executions": 0,
-  "pdf_sha256": "81acc3e2bb2409eb9e15cd80fe72ffa816bcd3663eaea7cf3da5396d1f8ba3a9",
+  "pdf_sha256": "12d5a3b3cb6758f07992ae37c453ab56270cb4898fd6500d85da97652ecb784e",
   "sources": {
     "notes/runs/20261020-234554-3b19a205.md": "21009b8294fc54c1b58344908ad399a638dbccf7c4031697637a1e91f3737904",
     "notes/runs/20261024-213605-a0d7347c.md": "2eeff69fe19f446b9f3e344917930939bf7385c8f6e102d4e13c6ae74efd9d8f",
@@ -109,6 +109,6 @@
     "runs/20261124-122911-08e5cf20/metrics.json": "b4606921d95b0fd74d04ea7095d6d7e3756b265addaf7bfa9edb6f44af99b667",
     "runs/20261124-122911-08e5cf20/run.json": "c7f14033722bc4d088017c16d0ac7583dac38cc7629cf6480293c10acf5b12ad"
   },
-  "tex_sha256": "5a5584a79909e02ec5f5e4bb0bd7e1251ea213f10160f85e0aec096f4725b1f5",
+  "tex_sha256": "bfdf1ab3ac5691035559ae5134da51e1380dd4265bf7f6088bc99bc6ed8803c9",
   "values": 237
 }

@@ -1,0 +1,20 @@
+{
+  "figure_values": 438,
+  "figures": [
+    "audits",
+    "depth_037",
+    "example_graph",
+    "example_loops",
+    "example_loops_all",
+    "loops_037",
+    "operator_tables",
+    "query_retrieval",
+    "sequence",
+    "sequence_extra"
+  ],
+  "latex_warnings": [],
+  "model_executions": 0,
+  "new_model_predictions": 0,
+  "pdf_sha256": "79471137973ba9735e745640c8f6535b442f29df21fb6fb1db8cf558c8db5988",
+  "values": 237
+}

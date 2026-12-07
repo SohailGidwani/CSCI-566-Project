@@ -21,7 +21,7 @@
 \makeatletter\setlength{\@fptop}{0pt}\makeatother
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newif\ifdraft\drafttrue % set \draftfalse for the submitted PDF
+\newif\ifdraft\draftfalse % submitted version: all four members agreed to the contribution statement (December 6)
 \begin{document}
 
 \begin{center}
@@ -282,7 +282,7 @@ The generator, the frozen tables, the audits and the logged baselines can be reu
 \clearpage
 \section*{Contribution statement}
 \addcontentsline{toc}{section}{Contribution statement}
-\ifdraft\noindent\emph{Draft for team review: all four members must read and agree to this statement before submission.}\fi
+\ifdraft\noindent\emph{Draft for team review: all four members must read and agree to this statement before submission.}\else\noindent\emph{All four team members have read this statement and agree with it.}\fi
 
 \noindent Responsibilities followed the role split in our project brief; the items below list what each member did.
 
