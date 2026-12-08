@@ -6,11 +6,11 @@ Sohail Haresh Gidwani (lead), Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler D
 
 We study whether useful recurrent computation responds differently to parallel-friendly and sequential-favoring composition on matched graph inputs. The graph, query, relation labels and visible input length are paired across conditions; the answer-generating operator changes.
 
-**Current stage — November 24, 2026:** the bounded graph and auxiliary sequence studies are closed after failed solver-learning gates. Explicit endpoint binding succeeded on fresh depth-one retrieval, but reliable composition learning remains unresolved. **No learned stopping policy was trained; the headline question is unanswered by our experiments. Depths 7–12 stay sealed.**
+**Status, December 7, 2026: complete.** The final report is finished and frozen, and the poster was presented on November 30. The bounded graph and auxiliary sequence studies closed after failed solver-learning gates. Explicit endpoint binding succeeded on fresh depth-one retrieval, but reliable composition learning remains unresolved. **No learned stopping policy was trained, so the headline question is unanswered by our experiments. Depths 7–12 were never opened.**
 
-[Midterm report (PDF)](report/midterm.pdf) · [Measured results](notes/results.md) · [Current status](notes/status.md) · [Final evidence outline](notes/final-evidence-outline.md) · [Poster assembly plan](notes/poster-plan.md)
+[Final report (PDF)](report/final/CSCI566_Final_Report_Group46.pdf) · [Poster (PDF)](poster/poster_v2.pdf) · [Midterm report (PDF)](report/midterm.pdf) · [Measured results](notes/results.md) · [Status](notes/status.md)
 
-The submitted midterm is a historical snapshot; its figures and report sources remain unchanged. See [report reproduction](report/README.md). The current delivery work is the November 30 poster and final report.
+The final report is built from logged runs by `python3 -m scripts.final_report` (check with `--check`); every number in it is bound to a run file in [report/final/evidence.csv](report/final/evidence.csv). The midterm is a historical snapshot; its figures and report sources remain unchanged. See [report reproduction](report/README.md).
 
 ## Current findings and poster figures
 
@@ -26,14 +26,14 @@ The main graph result above is [structured pilot 037](notes/runs/20261120-121102
 
 [Auxiliary masked-sequence pilot 040](notes/runs/20261124-122911-08e5cf20.md) selected S3/Latin checkpoints at updates 500/250 by minimum equal-length macro cross-entropy. Cap-8 ID selection accuracy was **31.35% / 16.27%** on 252 unseen strings at lengths 3–4. Both learning and stopping-opportunity gates failed. These are ordered-relation inputs, not graph results; selected and final roles remain separate. No confirmation or halting phase was activated.
 
-The poster for November 30 is [poster/poster_v2.pdf](poster/poster_v2.pdf) (dark, question-first; pages 2–3 are backups), built from [poster/poster_v2_text.yaml](poster/poster_v2_text.yaml) by `python3 -m scripts.build_poster_v2`. The earlier white version is [poster/poster.pdf](poster/poster.pdf), built from [poster/poster_text.yaml](poster/poster_text.yaml) by `python3 -m scripts.build_poster`. Its chart, worked example and structured-model sketch are in [poster/overview](poster/overview/README.md). The [offline figure gallery](poster/figures/index.html) contains ten separate charts, with [captions and vector exports](poster/figures/README.md), [numeric source pointers](poster/figures/evidence.csv) and [source hashes](poster/figures/source_manifest.json). It also covers query sensitivity, the matched padding-mask tiny-fit intervention, per-length/per-loop accuracy and the structured-input depth audit. No model is executed to build these figures:
+The poster presented on November 30 is [poster/poster_v2.pdf](poster/poster_v2.pdf) (dark, question-first; pages 2–3 are backups), built from [poster/poster_v2_text.yaml](poster/poster_v2_text.yaml) by `python3 -m scripts.build_poster_v2`. The earlier white version is [poster/poster.pdf](poster/poster.pdf), built from [poster/poster_text.yaml](poster/poster_text.yaml) by `python3 -m scripts.build_poster`. Its chart, worked example and structured-model sketch are in [poster/overview](poster/overview/README.md). The [offline figure gallery](poster/figures/index.html) contains ten separate charts, with [captions and vector exports](poster/figures/README.md), [numeric source pointers](poster/figures/evidence.csv) and [source hashes](poster/figures/source_manifest.json). It also covers query sensitivity, the matched padding-mask tiny-fit intervention, per-length/per-loop accuracy and the structured-input depth audit. No model is executed to build these figures:
 
 ```sh
 python3 -m scripts.final_figures
 python3 -m scripts.final_figures --check
 ```
 
-The team is booked for **November 30, 6–7 PM Pacific, SGM 124**. Sohail will assemble the digital poster using the [MacBook layout and wording plan](notes/poster-plan.md); the figure gallery is supporting material, not a finished poster. Group-distance readability and team scientific review remain pending.
+The team presented the digital poster on **November 30, 6–7 PM Pacific, in SGM 124**, following the [MacBook layout and wording plan](notes/poster-plan.md). The figure gallery is supporting material, not the poster itself.
 
 ## A worked puzzle
 
@@ -150,4 +150,4 @@ python3 -m report.check
 
 The builder performs **zero model executions**. It exports matching PDF/SVG/PNG figures, source-bound CSV/JSON, the HTML/PDF report and ignored page previews, with an additive build run note. Review the rendered pages and scientific claims before submission. Optional renderer dependencies stay separate from the training environment.
 
-The latest approved study stopped when solver-learning and stopping-opportunity gates failed. There is no pending training request. Reliable held-out learning would be a prerequisite for a newly approved halting study; unused compute is not permission to bypass the stop rule. Arithmetic training and CLRS-derived extensions remain deferred, not benchmark results. Remaining work is source-bound analysis, TA scope feedback, the poster and final report; see [status](notes/status.md) and [final evidence outline](notes/final-evidence-outline.md).
+The latest approved study stopped when solver-learning and stopping-opportunity gates failed. There is no pending training request. Reliable held-out learning would be a prerequisite for a newly approved halting study; unused compute is not permission to bypass the stop rule. Arithmetic training and CLRS-derived extensions remain deferred, not benchmark results. No further work is planned; the [final report](report/final/CSCI566_Final_Report_Group46.pdf) records what a reliable solver would need.
